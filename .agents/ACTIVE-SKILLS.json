@@ -1,0 +1,21 @@
+{
+  "project": "momentitos",
+  "activatedAt": "2026-12-10",
+  "mode": "core-plus-qualified-frontend",
+  "coreSuite": [
+    "caveman", "ponytail", "spec-kit", "token-savings", "harness", "agent-harness",
+    "claude-mem", "rtk", "graphify", "archify", "skill-seekers", "skill-vault",
+    "all-deploy", "context-mode", "aprende-skill", "agentshield", "modo-tdah",
+    "agentic-awesome-skills", "gsd-core", "i-have-adhd", "penetration-testing-with-strix",
+    "jev-agent", "agentmemory", "memU", "understand-anything", "skills-cli",
+    "skill-inspector", "using-superpowers", "obra-superpowers-writing-plans",
+    "obra-superpowers-executing-plans", "obra-superpowers-systematic-debugging",
+    "obra-superpowers-code-review"
+  ],
+  "qualifiedForMvp": [
+    "nextjs", "react", "typescript", "gsap", "zustand", "zod",
+    "accessibility", "responsive-design", "motion-design", "vitest", "playwright"
+  ],
+  "deferredUntilNeeded": ["threejs", "react-three-fiber", "drei", "remotion", "neon", "drizzle", "rive", "howler", "lenis"],
+  "selectionReason": "MVP M01 is a client-rendered React/Next vertical with GSAP motion, deterministic planner links, explicit redemption simulation, and automated verification."
+}
