@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState, type ComponentType } from "react";
+import { useEffect, useMemo, useState, type ComponentType } from "react";
+import { MomentitoCommitBar } from "@/components/MomentitoCommitBar";
 import { M01Experience } from "@/components/M01Experience";
 import { experienceRegistry } from "@/lib/experiences";
 import { qualifiedManifests } from "@/modules/qualified-manifests";
@@ -27,6 +28,7 @@ import { M21Experience } from "@/modules/M21/M21Experience";
 import { M22Experience } from "@/modules/M22/M22Experience";
 import M23Experience from "@/modules/M23/M23Experience";
 import M24Experience from "@/modules/M24/M24Experience";
+import { useMomentitoSession } from "@/store/useMomentitoSession";
 import styles from "./page.module.css";
 
 const experienceComponents: Record<string, ComponentType> = {
@@ -58,23 +60,45 @@ const experienceComponents: Record<string, ComponentType> = {
 
 export default function ModulesPage() {
   const [selectedId, setSelectedId] = useState("M01");
+  const selectModule = useMomentitoSession((state) => state.selectModule);
+  useEffect(() => {
+    const syncFromUrl = () => {
+      const requestedId = new URLSearchParams(window.location.search).get("module");
+      const moduleId = requestedId && experienceRegistry.some((experience) => experience.id === requestedId) ? requestedId : "M01";
+      setSelectedId(moduleId);
+      selectModule(moduleId);
+    };
+    const hydration = useMomentitoSession.persist?.rehydrate?.();
+    if (hydration) {
+      void hydration.then(syncFromUrl).catch(syncFromUrl);
+    } else {
+      syncFromUrl();
+    }
+    window.addEventListener("popstate", syncFromUrl);
+    return () => window.removeEventListener("popstate", syncFromUrl);
+  }, [selectModule]);
   const selected = useMemo(
     () => experienceRegistry.find((experience) => experience.id === selectedId) ?? experienceRegistry[0],
     [selectedId],
   );
   const Component = experienceComponents[selected.id];
   const manifest = qualifiedManifests.find((module) => module.id === selected.id);
+  const openModule = (moduleId: string) => {
+    setSelectedId(moduleId);
+    selectModule(moduleId);
+    window.history.pushState(null, "", `./?module=${encodeURIComponent(moduleId)}`);
+  };
 
   return (
     <main className={styles.page}>
       <header className={styles.header}>
-        <a className={styles.wordmark} href="/">momenti<span>tos</span></a>
+        <a className={styles.wordmark} href="../">momenti<span>tos</span></a>
         <div>
           <p className={styles.kicker}>Laboratorio local · 24 módulos</p>
           <h1>Escoge un momentito<br /><em>y hazlo suceder.</em></h1>
           <p className={styles.intro}>Cada módulo conserva su escena, su planner y su fallback accesible. Todo lo que ves aquí funciona localmente: no hay reservas, envíos ni datos inventados.</p>
         </div>
-        <a className={styles.backLink} href="/">← Volver a la colección</a>
+        <a className={styles.backLink} href="../">← Volver a la colección</a>
       </header>
 
       <div className={styles.layout}>
@@ -90,7 +114,7 @@ export default function ModulesPage() {
                 key={experience.id}
                 type="button"
                 aria-current={experience.id === selected.id ? "true" : undefined}
-                onClick={() => setSelectedId(experience.id)}
+                onClick={() => openModule(experience.id)}
               >
                 <span>{experience.id}</span>
                 <span>{experience.title}</span>
@@ -113,6 +137,8 @@ export default function ModulesPage() {
           <div className={styles.experienceFrame}>
             {Component ? <Component /> : <p>Este módulo todavía está preparando su escena.</p>}
           </div>
+
+          <MomentitoCommitBar moduleId={selected.id} title={selected.title} />
 
           <div className={styles.metaGrid}>
             <article>
