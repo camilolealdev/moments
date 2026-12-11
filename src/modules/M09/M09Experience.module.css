@@ -1,0 +1,406 @@
+.module {
+  --m09-ink: #253d33;
+  --m09-cream: #fffaf0;
+  --m09-surface: #fff5e5;
+  --m09-accent: #5d76c7;
+  --m09-line: #253d3326;
+  display: grid;
+  gap: 1.25rem;
+  color: var(--m09-ink);
+  font-family: inherit;
+}
+
+.scene,
+.editor,
+.planner {
+  border: 1px solid var(--m09-line);
+  border-radius: 1.5rem;
+  background: var(--m09-surface);
+}
+
+.scene {
+  display: grid;
+  gap: 1rem;
+  overflow: hidden;
+  padding: 1.25rem;
+}
+
+.sceneHeader,
+.plannerHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #50655c;
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0.4rem 0 0;
+  max-width: 25rem;
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  letter-spacing: -0.07em;
+  line-height: 0.92;
+}
+
+.sceneHint {
+  margin: 0.75rem 0 0;
+  max-width: 30rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  opacity: 0.78;
+}
+
+.statusPill,
+.duration {
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: #5d76c733;
+  padding: 0.55rem 0.7rem;
+  color: var(--m09-ink);
+  font-size: 0.66rem;
+  font-weight: 900;
+  text-transform: lowercase;
+}
+
+.sceneCanvas {
+  display: grid;
+  place-items: center;
+  min-height: 18rem;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  background: #e9efff;
+}
+
+.sceneSvg {
+  display: block;
+  width: min(100%, 42rem);
+  height: auto;
+  overflow: visible;
+}
+
+.curtain,
+.ticketGroup {
+  transform-box: fill-box;
+}
+
+.sceneStatus {
+  margin: 0;
+  padding: 0.75rem 0.85rem;
+  border-left: 0.25rem solid var(--m09-accent);
+  border-radius: 0 0.75rem 0.75rem 0;
+  background: #5d76c718;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.fallback {
+  margin: 0;
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.85rem;
+  background: #fffdf8;
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.editor {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: #fffdf9;
+}
+
+.sectionHeading h3,
+.plannerHeader h3 {
+  margin: 0.4rem 0 0;
+  font-size: 1.45rem;
+  letter-spacing: -0.05em;
+}
+
+.sectionHeading p:last-child {
+  margin: 0.65rem 0 0;
+  max-width: 38rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  opacity: 0.72;
+}
+
+.formGrid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.fieldLabel {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--m09-ink);
+  font-size: 0.72rem;
+  font-weight: 850;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  border: 1px solid var(--m09-line);
+  border-radius: 0.8rem;
+  background: var(--m09-cream);
+  color: var(--m09-ink);
+  padding: 0.7rem 0.75rem;
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+.textarea {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: #50655c99;
+}
+
+.modeFieldset {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.modeFieldset legend {
+  margin-bottom: 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.modeGrid {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.modeOption {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.65rem;
+  align-items: start;
+  min-height: 3.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--m09-line);
+  border-radius: 0.85rem;
+  background: #fffaf3;
+  cursor: pointer;
+  font-size: 0.78rem;
+}
+
+.modeOption span {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.modeOption small {
+  font-size: 0.7rem;
+  line-height: 1.35;
+  opacity: 0.7;
+}
+
+.modeOptionSelected {
+  border-color: var(--m09-accent);
+  background: #5d76c718;
+  box-shadow: inset 0 0 0 1px var(--m09-accent);
+}
+
+.modeOption input,
+.consent input {
+  accent-color: var(--m09-accent);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.primaryButton,
+.prepareButton,
+.secondaryButton {
+  min-height: 2.8rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.77rem;
+  font-weight: 900;
+}
+
+.primaryButton,
+.prepareButton {
+  background: var(--m09-ink);
+  color: var(--m09-cream);
+}
+
+.secondaryButton {
+  border: 1px solid var(--m09-line);
+  background: transparent;
+  color: var(--m09-ink);
+}
+
+.primaryButton:disabled,
+.prepareButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.primaryButton:focus-visible,
+.prepareButton:focus-visible,
+.secondaryButton:focus-visible,
+.input:focus-visible,
+.textarea:focus-visible,
+.modeOption input:focus-visible,
+.consent input:focus-visible,
+.searchLink:focus-visible {
+  outline: 3px solid #5d76c766;
+  outline-offset: 2px;
+}
+
+.searchNote,
+.localNotice {
+  margin: 0;
+  padding: 0.8rem;
+  border-radius: 0.85rem;
+  background: #5d76c714;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.searchNote p {
+  margin: 0;
+}
+
+.searchLink {
+  display: inline-block;
+  margin-top: 0.55rem;
+  color: #354a9b;
+  font-size: 0.76rem;
+  font-weight: 850;
+}
+
+.consent {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.55rem;
+  align-items: start;
+  font-size: 0.74rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.consent input {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.1rem;
+}
+
+.planner {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: #fffaf3;
+}
+
+.plannerGrid {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.plannerBlock {
+  margin: 0;
+  padding: 0.85rem;
+  border-radius: 0.85rem;
+  background: #ffffffaa;
+}
+
+.plannerBlock h4 {
+  margin: 0 0 0.4rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.plannerBlock p,
+.plannerBlock ul,
+.plannerBlock ol {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.plannerBlock p + p {
+  margin-top: 0.5rem;
+}
+
+.plannerBlock ul,
+.plannerBlock ol {
+  padding-left: 1rem;
+}
+
+.plannerBlock li + li {
+  margin-top: 0.3rem;
+}
+
+.disclaimer {
+  margin: 0;
+  font-size: 0.68rem;
+  line-height: 1.45;
+  opacity: 0.72;
+}
+
+@media (min-width: 760px) {
+  .module {
+    grid-template-columns: minmax(18rem, 0.9fr) minmax(24rem, 1.1fr);
+    align-items: start;
+  }
+
+  .scene {
+    position: sticky;
+    top: 1.5rem;
+    min-height: 35rem;
+  }
+
+  .editor,
+  .planner {
+    padding: 1.5rem;
+  }
+
+  .planner {
+    grid-column: 2;
+  }
+
+  .formGrid,
+  .modeGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .modeFieldset {
+    grid-column: 1 / -1;
+  }
+
+  .plannerGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain,
+  .ticketGroup {
+    transition: none !important;
+  }
+}

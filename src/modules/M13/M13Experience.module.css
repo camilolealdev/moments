@@ -1,0 +1,563 @@
+.module {
+  --m13-ink: #30294a;
+  --m13-cream: #fffaf1;
+  --m13-surface: #f4efff;
+  --m13-accent: #8b78c9;
+  --m13-line: #30294a26;
+  display: grid;
+  gap: 1.25rem;
+  color: var(--m13-ink);
+  font-family: inherit;
+}
+
+.scene,
+.editor,
+.planner {
+  border: 1px solid var(--m13-line);
+  border-radius: 1.5rem;
+  background: var(--m13-surface);
+}
+
+.scene {
+  display: grid;
+  gap: 1rem;
+  overflow: hidden;
+  padding: 1.25rem;
+}
+
+.sceneHeader,
+.sectionHeading,
+.plannerHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #655d7c;
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.title {
+  max-width: 28rem;
+  margin: 0.4rem 0 0;
+  font-size: clamp(2rem, 8vw, 3.6rem);
+  letter-spacing: -0.07em;
+  line-height: 0.92;
+}
+
+.title em {
+  color: var(--m13-accent);
+  font-style: normal;
+}
+
+.lede,
+.helper {
+  max-width: 38rem;
+  margin: 0.75rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  opacity: 0.78;
+}
+
+.statusPill,
+.localBadge,
+.duration {
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: #8b78c933;
+  padding: 0.55rem 0.7rem;
+  color: var(--m13-ink);
+  font-size: 0.64rem;
+  font-weight: 900;
+  text-transform: lowercase;
+}
+
+.localBadge {
+  max-width: 9rem;
+  text-align: right;
+}
+
+.sceneCanvas {
+  display: grid;
+  min-height: 18rem;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  background: #ebe5ff;
+}
+
+.sceneSvg {
+  display: block;
+  width: min(100%, 42rem);
+  height: auto;
+  overflow: visible;
+}
+
+.personBody {
+  fill: #d9a1b7;
+  stroke: var(--m13-ink);
+  stroke-width: 3;
+}
+
+.personRight .personBody {
+  fill: #9c91d6;
+}
+
+.personHead {
+  fill: #f5c6a4;
+  stroke: var(--m13-ink);
+  stroke-width: 3;
+}
+
+.personHair {
+  fill: #6b4e69;
+}
+
+.personRight .personHair {
+  fill: #3d5277;
+}
+
+.personEye {
+  fill: var(--m13-ink);
+}
+
+.personSmile {
+  fill: none;
+  stroke: var(--m13-ink);
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.personCheek {
+  fill: #df8b91;
+  opacity: 0.72;
+}
+
+.personShadow {
+  fill: var(--m13-ink);
+  opacity: 0.12;
+}
+
+.personLabel {
+  fill: var(--m13-ink);
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.bubble,
+.clock {
+  transform-box: fill-box;
+}
+
+.bubbleLeft,
+.bubbleRight {
+  fill: #fffdf8;
+  stroke: var(--m13-ink);
+  stroke-opacity: 0.12;
+  stroke-width: 2;
+}
+
+.bubbleRight {
+  fill: #f1edff;
+}
+
+.bubbleText,
+.bubbleHint {
+  fill: var(--m13-ink);
+  font-weight: 900;
+}
+
+.bubbleText {
+  font-size: 12px;
+}
+
+.bubbleHint {
+  font-size: 8px;
+  opacity: 0.6;
+}
+
+.sceneStatus,
+.fallback,
+.modePanel,
+.proposalStatus,
+.disclaimer {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.sceneStatus {
+  padding: 0.75rem 0.85rem;
+  border-left: 0.25rem solid var(--m13-accent);
+  border-radius: 0 0.75rem 0.75rem 0;
+  background: #8b78c918;
+  font-size: 0.78rem;
+}
+
+.fallback {
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.85rem;
+  background: #fffdf8;
+  font-size: 0.72rem;
+}
+
+.timerPanel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem;
+  border-radius: 1rem;
+  background: #fffdf8;
+}
+
+.timerPanel > div:first-child {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.timerLabel {
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.65;
+}
+
+.timerValue {
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.6rem, 7vw, 2.4rem);
+  letter-spacing: -0.06em;
+}
+
+.timerActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.45rem;
+}
+
+.editor,
+.planner {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: #fffdf9;
+}
+
+.sectionHeading h3,
+.plannerHeader h3 {
+  margin: 0.4rem 0 0;
+  font-size: 1.45rem;
+  letter-spacing: -0.05em;
+}
+
+.formGrid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.fieldLabel {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--m13-ink);
+  font-size: 0.72rem;
+  font-weight: 850;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  border: 1px solid var(--m13-line);
+  border-radius: 0.8rem;
+  background: var(--m13-cream);
+  color: var(--m13-ink);
+  padding: 0.7rem 0.75rem;
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+.textarea {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: #655d7c99;
+}
+
+.promptFieldset,
+.modeFieldset {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.promptFieldset legend,
+.modeFieldset legend {
+  margin-bottom: 0.1rem;
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.promptList,
+.modeGrid {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.promptCard {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.65rem;
+  align-items: center;
+  min-height: 4.25rem;
+  padding: 0.75rem;
+  border: 1px solid var(--m13-line);
+  border-radius: 0.9rem;
+  background: #fffaf3;
+}
+
+.promptCardRevealed {
+  border-color: var(--m13-accent);
+  background: #f1edff;
+}
+
+.promptNumber {
+  display: grid;
+  width: 1.7rem;
+  height: 1.7rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #8b78c933;
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+.promptCard strong {
+  display: block;
+  font-size: 0.78rem;
+}
+
+.promptCard p {
+  margin: 0.2rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  opacity: 0.72;
+}
+
+.promptButton,
+.primaryButton,
+.secondaryButton,
+.textButton,
+.prepareButton {
+  min-height: 2.6rem;
+  border-radius: 999px;
+  padding: 0.65rem 0.85rem;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.promptButton,
+.primaryButton,
+.prepareButton {
+  border: 0;
+  background: var(--m13-ink);
+  color: var(--m13-cream);
+}
+
+.secondaryButton,
+.textButton {
+  border: 1px solid var(--m13-line);
+  background: transparent;
+  color: var(--m13-ink);
+}
+
+.textButton {
+  border-color: transparent;
+  padding-inline: 0.55rem;
+}
+
+.promptButton:disabled,
+.primaryButton:disabled,
+.secondaryButton:disabled,
+.prepareButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.modeOption {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.65rem;
+  align-items: start;
+  min-height: 3.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--m13-line);
+  border-radius: 0.85rem;
+  background: #fffaf3;
+  cursor: pointer;
+  font-size: 0.78rem;
+}
+
+.modeOption span {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.modeOption small {
+  font-size: 0.7rem;
+  line-height: 1.35;
+  opacity: 0.7;
+}
+
+.modeOptionSelected {
+  border-color: var(--m13-accent);
+  background: #f1edff;
+  box-shadow: inset 0 0 0 1px var(--m13-accent);
+}
+
+.modeOption input,
+.consent input {
+  accent-color: var(--m13-accent);
+}
+
+.consent {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.55rem;
+  align-items: start;
+  font-size: 0.74rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.consent input {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.1rem;
+}
+
+.proposalStatus,
+.modePanel {
+  padding: 0.75rem 0.85rem;
+  border-radius: 0.85rem;
+  background: #8b78c914;
+  font-size: 0.74rem;
+}
+
+.planner {
+  background: #fffaf3;
+}
+
+.plannerGrid {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.plannerCard {
+  margin: 0;
+  padding: 0.85rem;
+  border-radius: 0.85rem;
+  background: #ffffffaa;
+}
+
+.plannerCard h4 {
+  margin: 0 0 0.4rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.plannerCard p,
+.plannerCard ul,
+.plannerCard ol {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.plannerCard p + p {
+  margin-top: 0.5rem;
+}
+
+.plannerCard ul,
+.plannerCard ol {
+  padding-left: 1rem;
+}
+
+.plannerCard li + li {
+  margin-top: 0.3rem;
+}
+
+.disclaimer {
+  font-size: 0.68rem;
+  opacity: 0.72;
+}
+
+.primaryButton:focus-visible,
+.secondaryButton:focus-visible,
+.textButton:focus-visible,
+.promptButton:focus-visible,
+.prepareButton:focus-visible,
+.input:focus-visible,
+.textarea:focus-visible,
+.modeOption input:focus-visible,
+.consent input:focus-visible {
+  outline: 3px solid #8b78c966;
+  outline-offset: 2px;
+}
+
+@media (min-width: 760px) {
+  .module {
+    grid-template-columns: minmax(18rem, 0.9fr) minmax(24rem, 1.1fr);
+    align-items: start;
+  }
+
+  .scene {
+    position: sticky;
+    top: 1.5rem;
+    min-height: 35rem;
+  }
+
+  .editor,
+  .planner {
+    padding: 1.5rem;
+  }
+
+  .planner {
+    grid-column: 2;
+  }
+
+  .formGrid,
+  .modeGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .modeFieldset {
+    grid-column: 1 / -1;
+  }
+
+  .plannerGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble,
+  .clock,
+  .promptCard,
+  .timerValue {
+    transition: none !important;
+  }
+}

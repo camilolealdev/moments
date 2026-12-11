@@ -1,0 +1,562 @@
+.root {
+  --m05-cream: #fff7e8;
+  --m05-surface: #fffdf7;
+  --m05-ink: #253d33;
+  --m05-accent: #f0b45b;
+  --m05-coral: #e47760;
+  --m05-line: rgb(37 61 51 / 16%);
+  display: grid;
+  gap: 2rem;
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  color: var(--m05-ink);
+  background: var(--m05-cream);
+  border: 1px solid var(--m05-line);
+  border-radius: 2rem;
+}
+
+.intro,
+.sceneAndSteps,
+.planner {
+  min-width: 0;
+}
+
+.intro {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 43rem;
+}
+
+.eyebrow,
+.sceneKicker {
+  margin: 0;
+  color: color-mix(in srgb, var(--m05-ink) 63%, transparent);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.intro h2,
+.stepsHeading h3,
+.plannerHeading h3 {
+  margin: 0;
+  letter-spacing: -0.07em;
+  line-height: 0.95;
+}
+
+.intro h2 {
+  max-width: 15ch;
+  font-size: clamp(2.6rem, 7vw, 5.6rem);
+}
+
+.lede,
+.helperText,
+.statusNote,
+.reducedMotionNote,
+.proposalStatus {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.lede {
+  max-width: 34rem;
+  font-size: 1rem;
+}
+
+.statusNote,
+.reducedMotionNote,
+.proposalStatus {
+  color: color-mix(in srgb, var(--m05-ink) 72%, transparent);
+  font-size: 0.78rem;
+}
+
+.statusNote {
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--m05-accent);
+}
+
+.sceneAndSteps {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.scene,
+.stepsPanel,
+.planner {
+  border: 1px solid var(--m05-line);
+  border-radius: 1.5rem;
+  background: rgb(255 253 247 / 72%);
+}
+
+.scene {
+  position: relative;
+  min-height: 26rem;
+  overflow: hidden;
+  padding: 1.2rem;
+}
+
+.sceneHeader,
+.stepsHeading,
+.plannerHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sceneState,
+.duration {
+  flex: 0 0 auto;
+  padding: 0.45rem 0.65rem;
+  border-radius: 999px;
+  background: rgb(240 180 91 / 28%);
+  font-size: 0.68rem;
+  font-weight: 900;
+}
+
+.tableIllustration {
+  position: relative;
+  min-height: 18rem;
+  margin-top: 0.75rem;
+}
+
+.sun {
+  position: absolute;
+  top: 1.25rem;
+  right: 9%;
+  width: 4.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(240 180 91 / 36%);
+}
+
+.tableTop {
+  position: absolute;
+  right: 3%;
+  bottom: 1.5rem;
+  left: 3%;
+  min-height: 11rem;
+  border: 2px solid var(--m05-ink);
+  border-radius: 50% 50% 1.25rem 1.25rem;
+  background: #efd09d;
+  box-shadow: 0 1rem 0 rgb(37 61 51 / 10%);
+}
+
+.tableCloth {
+  position: absolute;
+  right: 8%;
+  bottom: -1.4rem;
+  left: 8%;
+  height: 2.5rem;
+  border-radius: 0 0 1rem 1rem;
+  background: repeating-linear-gradient(90deg, var(--m05-coral) 0 0.55rem, #f4a070 0.55rem 1.1rem);
+  opacity: 0.76;
+}
+
+.placeSetting {
+  position: absolute;
+  top: 2.1rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  width: 5rem;
+}
+
+.placeSetting:first-child {
+  left: 12%;
+}
+
+.placeSetting:nth-child(3) {
+  right: 12%;
+}
+
+.plate {
+  display: block;
+  width: 3.5rem;
+  height: 1.05rem;
+  border: 2px solid var(--m05-ink);
+  border-radius: 50%;
+  background: #fffdf7;
+}
+
+.cup {
+  display: block;
+  width: 1.6rem;
+  height: 1.2rem;
+  border: 2px solid var(--m05-ink);
+  border-radius: 0 0 0.65rem 0.65rem;
+  background: var(--m05-coral);
+}
+
+.centerpiece {
+  position: absolute;
+  top: 1.7rem;
+  left: 50%;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.2rem;
+  transform: translateX(-50%);
+}
+
+.centerpiece span {
+  display: block;
+  width: 0.55rem;
+  height: 1.15rem;
+  border: 1px solid var(--m05-ink);
+  border-radius: 80% 0 80% 0;
+  background: #7ca878;
+  transform: rotate(-22deg);
+}
+
+.centerpiece span:nth-child(2) {
+  height: 1.5rem;
+  background: #e47760;
+  transform: rotate(15deg);
+}
+
+.centerpiece span:nth-child(3) {
+  transform: rotate(35deg);
+}
+
+.tableElement {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  min-height: 2.7rem;
+  padding: 0.25rem;
+  border: 1px dashed rgb(37 61 51 / 34%);
+  border-radius: 0.8rem;
+  color: color-mix(in srgb, var(--m05-ink) 56%, transparent);
+  text-align: center;
+  opacity: 0.6;
+}
+
+.tableElement[data-slot="base"] {
+  bottom: 2.8rem;
+  left: 23%;
+}
+
+.tableElement[data-slot="fruit"] {
+  right: 24%;
+  bottom: 2.8rem;
+}
+
+.tableElement[data-slot="drink"] {
+  top: 5.3rem;
+  left: 40%;
+}
+
+.tableElement[data-slot="detail"] {
+  right: 7%;
+  bottom: 6.4rem;
+}
+
+.tableElementVisible {
+  border-style: solid;
+  background: #fffdf7;
+  color: var(--m05-ink);
+  opacity: 1;
+}
+
+.tableElement span {
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.tableElement small {
+  max-width: 8ch;
+  font-size: 0.52rem;
+  line-height: 1.1;
+}
+
+.liveStatus {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.85rem;
+  background: rgb(255 253 247 / 88%);
+  font-size: 0.78rem;
+  font-weight: 850;
+  line-height: 1.35;
+}
+
+.stepsPanel {
+  display: grid;
+  gap: 1rem;
+  padding: 1.2rem;
+}
+
+.stepsHeading h3,
+.plannerHeading h3 {
+  font-size: clamp(1.65rem, 4vw, 2.5rem);
+}
+
+.resetButton {
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  padding: 0.2rem 0;
+  background: transparent;
+  color: var(--m05-ink);
+  cursor: pointer;
+  font-size: 0.7rem;
+  font-weight: 850;
+}
+
+.helperText {
+  max-width: 36rem;
+  color: color-mix(in srgb, var(--m05-ink) 75%, transparent);
+  font-size: 0.82rem;
+}
+
+.stepsList {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stepItem {
+  min-width: 0;
+}
+
+.stepButton {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  border: 1px solid var(--m05-line);
+  border-radius: 1rem;
+  padding: 0.65rem;
+  background: transparent;
+  color: var(--m05-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.stepButton:focus-visible,
+.modeButton:focus-visible,
+.proposalButton:focus-visible,
+.resetButton:focus-visible,
+.consent input:focus-visible {
+  outline: 3px solid var(--m05-coral);
+  outline-offset: 3px;
+}
+
+.stepButton:hover:not(:disabled),
+.stepButtonActive {
+  border-color: var(--m05-accent);
+  background: rgb(240 180 91 / 16%);
+}
+
+.stepButtonDone {
+  border-color: #7ca878;
+  background: rgb(124 168 120 / 16%);
+}
+
+.stepButton:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.stepNumber {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: var(--m05-ink);
+  color: var(--m05-cream);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.stepButton strong,
+.stepButton small {
+  display: block;
+}
+
+.stepButton strong {
+  font-size: 0.82rem;
+}
+
+.stepButton small {
+  margin-top: 0.15rem;
+  color: color-mix(in srgb, var(--m05-ink) 65%, transparent);
+  font-size: 0.67rem;
+}
+
+.planner {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.1rem, 3vw, 1.6rem);
+}
+
+.modePicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.modeButton {
+  border: 1px solid var(--m05-line);
+  border-radius: 999px;
+  padding: 0.6rem 0.85rem;
+  background: transparent;
+  color: var(--m05-ink);
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-weight: 850;
+}
+
+.modeButtonActive {
+  border-color: var(--m05-ink);
+  background: var(--m05-ink);
+  color: var(--m05-cream);
+}
+
+.modePanel {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--m05-accent);
+  background: rgb(240 180 91 / 12%);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.modePanel p,
+.plannerCard p {
+  margin: 0;
+}
+
+.plannerGrid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.plannerCard {
+  min-width: 0;
+  padding: 0.95rem;
+  border: 1px solid var(--m05-line);
+  border-radius: 1rem;
+  background: rgb(255 253 247 / 72%);
+  font-size: 0.76rem;
+  line-height: 1.48;
+}
+
+.plannerCard h4 {
+  margin: 0 0 0.55rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.plannerCard ul,
+.plannerCard ol {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.plannerCard p + p {
+  margin-top: 0.6rem;
+}
+
+.plannerCardSafety {
+  border-color: rgb(228 119 96 / 45%);
+  background: rgb(228 119 96 / 8%);
+}
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.consent input {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.1rem;
+  accent-color: var(--m05-coral);
+}
+
+.proposalButton {
+  justify-self: start;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.8rem 1rem;
+  background: var(--m05-ink);
+  color: var(--m05-cream);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.proposalButton:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (min-width: 760px) {
+  .sceneAndSteps {
+    grid-template-columns: minmax(0, 1.1fr) minmax(19rem, 0.9fr);
+    align-items: start;
+  }
+
+  .scene {
+    position: sticky;
+    top: 1rem;
+  }
+
+  .plannerGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .plannerCardSafety {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1080px) {
+  .plannerGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .plannerCardSafety {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    scroll-behavior: auto;
+    transition-duration: 0.001ms;
+    animation-duration: 0.001ms;
+    animation-iteration-count: 1;
+  }
+}

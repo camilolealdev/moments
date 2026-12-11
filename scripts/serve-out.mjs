@@ -9,7 +9,9 @@ const mime = { ".css": "text/css", ".html": "text/html", ".js": "text/javascript
 
 const server = createServer(async (request, response) => {
   const pathname = decodeURIComponent(new URL(request.url ?? "/", "http://localhost").pathname);
-  const candidate = normalize(join(root, pathname === "/" ? "index.html" : pathname));
+  const relativePath = pathname.replace(/^[/\\]+/, "");
+  const filePath = relativePath === "" || relativePath.endsWith("/") ? join(relativePath, "index.html") : relativePath;
+  const candidate = normalize(join(root, filePath));
   const safe = candidate === root || candidate.startsWith(root + sep);
   const file = safe ? candidate : join(root, "404.html");
   try {
@@ -22,5 +24,13 @@ const server = createServer(async (request, response) => {
     response.end("Not found");
   }
 });
+
+const shutdown = () => {
+  server.closeAllConnections?.();
+  server.close(() => process.exit(0));
+  setTimeout(() => process.exit(0), 1000).unref();
+};
+process.once("SIGTERM", shutdown);
+process.once("SIGINT", shutdown);
 
 server.listen(3000, "127.0.0.1", () => console.log("Momentitos static server on http://127.0.0.1:3000"));

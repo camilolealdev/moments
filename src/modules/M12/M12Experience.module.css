@@ -1,0 +1,600 @@
+.root {
+  --m12-accent: #bd6db5;
+  --m12-accent-dark: #7d477b;
+  --m12-ink: #34263d;
+  --m12-muted: #6e5a72;
+  --m12-surface: #fff1f7;
+  --m12-card: rgba(255, 255, 255, 0.76);
+  --m12-line: rgba(52, 38, 61, 0.14);
+  color: var(--m12-ink);
+  display: grid;
+  gap: 1.4rem;
+  margin: 0 auto;
+  max-width: 1120px;
+  padding: clamp(1rem, 4vw, 2.4rem);
+}
+
+.intro {
+  max-width: 760px;
+}
+
+.eyebrow {
+  color: var(--m12-accent-dark);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  margin: 0 0 0.65rem;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: clamp(2.25rem, 8vw, 5rem);
+  letter-spacing: -0.06em;
+  line-height: 0.94;
+  margin: 0;
+  max-width: 700px;
+}
+
+.title em {
+  color: var(--m12-accent);
+  font-style: normal;
+}
+
+.lede,
+.statusNote,
+.helper,
+.fallback,
+.proposalStatus {
+  color: var(--m12-muted);
+  line-height: 1.55;
+}
+
+.lede {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  margin: 1.2rem 0 0;
+  max-width: 680px;
+}
+
+.statusNote {
+  background: #fff9fc;
+  border-left: 3px solid var(--m12-accent);
+  font-size: 0.9rem;
+  margin: 1rem 0 0;
+  padding: 0.7rem 0.8rem;
+}
+
+.workspace {
+  display: grid;
+  gap: 1rem;
+}
+
+.scene,
+.controls,
+.planner {
+  background: var(--m12-surface);
+  border: 1px solid var(--m12-line);
+  border-radius: 1.5rem;
+  box-shadow: 0 18px 50px rgba(72, 41, 67, 0.08);
+}
+
+.scene {
+  background: radial-gradient(circle at 50% 12%, #fff 0 12%, transparent 38%), linear-gradient(145deg, #fff7fb, #f3d7ed);
+  min-height: 420px;
+  overflow: hidden;
+  padding: 1rem;
+  position: relative;
+}
+
+.sceneTopline,
+.sectionHeading,
+.sequenceHeading,
+.plannerHeading {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+
+.sceneTopline {
+  color: var(--m12-muted);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stateBadge {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--m12-line);
+  border-radius: 999px;
+  color: var(--m12-accent-dark);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  padding: 0.35rem 0.55rem;
+}
+
+.illustration {
+  min-height: 300px;
+  position: relative;
+}
+
+.sceneArt {
+  display: block;
+  margin: 0 auto;
+  max-width: 430px;
+  overflow: visible;
+  width: 100%;
+}
+
+.sceneGlow {
+  fill: url("#m12-stage");
+  opacity: 0.78;
+}
+
+.musicLine {
+  fill: none;
+  opacity: 0.3;
+  stroke: var(--m12-accent-dark);
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.stage {
+  fill: rgba(255, 255, 255, 0.68);
+  stroke: rgba(189, 109, 181, 0.25);
+  stroke-width: 3;
+}
+
+.dancerShadow {
+  fill: rgba(52, 38, 61, 0.13);
+}
+
+.momoHead,
+.pipoHead,
+.momoBody,
+.pipoBody {
+  stroke: var(--m12-ink);
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.momoHead,
+.momoBody {
+  fill: #f2d7a5;
+}
+
+.pipoHead,
+.pipoBody {
+  fill: #b9d9cc;
+}
+
+.momoEar,
+.pipoEar {
+  fill: none;
+  stroke: var(--m12-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.momoEar {
+  stroke: #d78b83;
+}
+
+.pipoEar {
+  stroke: #6a9b84;
+}
+
+.eye,
+.cheek {
+  fill: var(--m12-ink);
+}
+
+.cheek {
+  fill: #e99aa9;
+  opacity: 0.75;
+}
+
+.smile,
+.arm,
+.leg,
+.foot {
+  fill: none;
+  stroke: var(--m12-ink);
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.foot {
+  stroke-width: 4;
+}
+
+.spark {
+  fill: #e8a6cf;
+  opacity: 0.95;
+}
+
+.sparkComplete {
+  fill: #e2ae53;
+}
+
+.stepCard {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid var(--m12-line);
+  border-radius: 0.9rem;
+  bottom: 0.2rem;
+  display: flex;
+  gap: 0.55rem;
+  left: 50%;
+  max-width: calc(100% - 2rem);
+  padding: 0.55rem 0.7rem;
+  position: absolute;
+  transform: translateX(-50%);
+  width: max-content;
+}
+
+.stepCount {
+  background: #f1c8e7;
+  border-radius: 999px;
+  color: var(--m12-accent-dark);
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 0.25rem 0.45rem;
+}
+
+.stepCard span:last-child {
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.liveStatus {
+  background: rgba(255, 255, 255, 0.74);
+  border-radius: 0.7rem;
+  font-size: 0.87rem;
+  line-height: 1.4;
+  margin: 0;
+  padding: 0.65rem 0.75rem;
+}
+
+.fallback,
+.helper,
+.proposalStatus {
+  font-size: 0.88rem;
+}
+
+.fallback {
+  margin: 0.65rem 0 0;
+}
+
+.controls,
+.planner {
+  padding: clamp(1rem, 3vw, 1.6rem);
+}
+
+.sectionHeading h3,
+.plannerHeading h3 {
+  font-size: 1.45rem;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+.resetButton,
+.replayButton,
+.modeButton,
+.rhythmButton,
+.proposalButton {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.resetButton,
+.replayButton {
+  background: transparent;
+  color: var(--m12-accent-dark);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.4rem;
+  text-decoration: underline;
+}
+
+.helper {
+  margin: 0.65rem 0 1.2rem;
+}
+
+.rhythmFieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.rhythmFieldset legend {
+  font-size: 0.88rem;
+  font-weight: 800;
+  margin-bottom: 0.65rem;
+}
+
+.rhythmGrid {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.rhythmButton {
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid var(--m12-line);
+  border-radius: 1rem;
+  color: var(--m12-ink);
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.8rem;
+  text-align: left;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.rhythmButton:hover,
+.rhythmButton:focus-visible,
+.rhythmButtonActive {
+  background: #fff;
+  border-color: var(--m12-accent);
+  transform: translateY(-2px);
+}
+
+.rhythmLabel {
+  font-weight: 800;
+}
+
+.rhythmTempo {
+  color: var(--m12-accent-dark);
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.rhythmDescription {
+  color: var(--m12-muted);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.sequence {
+  border-top: 1px dashed var(--m12-line);
+  margin-top: 1.2rem;
+  padding-top: 1.1rem;
+}
+
+.sequenceHeading h4 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.replayButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.stepList {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+}
+
+.stepItem {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 0.85rem;
+  color: var(--m12-muted);
+  display: flex;
+  font-size: 0.84rem;
+  gap: 0.65rem;
+  padding: 0.55rem 0.65rem;
+}
+
+.stepItem[data-state="active"] {
+  background: #fff;
+  border-color: #e6acd9;
+  color: var(--m12-ink);
+  font-weight: 800;
+}
+
+.stepItem[data-state="done"] {
+  background: #fff9fc;
+  color: var(--m12-ink);
+}
+
+.stepNumber {
+  align-items: center;
+  background: #f1c8e7;
+  border-radius: 50%;
+  display: inline-flex;
+  flex: 0 0 1.85rem;
+  font-size: 0.78rem;
+  font-weight: 900;
+  height: 1.85rem;
+  justify-content: center;
+  width: 1.85rem;
+}
+
+.planner {
+  background: #fff9fc;
+}
+
+.duration {
+  background: #f2d3eb;
+  border-radius: 999px;
+  color: var(--m12-accent-dark);
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.45rem 0.65rem;
+  text-align: center;
+}
+
+.modePicker {
+  display: grid;
+  gap: 0.45rem;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 1.2rem;
+}
+
+.modeButton {
+  background: #fff;
+  border: 1px solid var(--m12-line);
+  border-radius: 0.7rem;
+  color: var(--m12-muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 0.65rem 0.4rem;
+}
+
+.modeButtonActive {
+  background: var(--m12-accent);
+  border-color: var(--m12-accent);
+  color: #fff;
+}
+
+.modePanel {
+  background: #fff;
+  border-radius: 0.7rem;
+  color: var(--m12-muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  margin: 0.7rem 0 1rem;
+  padding: 0.75rem;
+}
+
+.plannerGrid {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.plannerCard {
+  background: var(--m12-card);
+  border: 1px solid var(--m12-line);
+  border-radius: 1rem;
+  padding: 0.9rem;
+}
+
+.plannerCard h4 {
+  color: var(--m12-accent-dark);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.55rem;
+  text-transform: uppercase;
+}
+
+.plannerCard p,
+.plannerCard ul,
+.plannerCard ol {
+  color: var(--m12-muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.plannerCard p + p {
+  margin-top: 0.6rem;
+}
+
+.plannerCard ul,
+.plannerCard ol {
+  padding-left: 1.15rem;
+}
+
+.plannerCard li + li {
+  margin-top: 0.4rem;
+}
+
+.plannerCardSafety {
+  background: #fff1f8;
+}
+
+.consent {
+  align-items: flex-start;
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+}
+
+.consent input {
+  accent-color: var(--m12-accent);
+  flex: 0 0 auto;
+  height: 1.1rem;
+  margin-top: 0.1rem;
+  width: 1.1rem;
+}
+
+.consent span {
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.proposalButton {
+  background: var(--m12-accent);
+  border-radius: 0.8rem;
+  color: #fff;
+  font-weight: 800;
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  width: 100%;
+}
+
+.proposalButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.proposalStatus {
+  margin: 0.65rem 0 0;
+}
+
+.resetButton:focus-visible,
+.replayButton:focus-visible,
+.modeButton:focus-visible,
+.rhythmButton:focus-visible,
+.proposalButton:focus-visible,
+.consent input:focus-visible {
+  outline: 3px solid #e7acda;
+  outline-offset: 3px;
+}
+
+@media (min-width: 720px) {
+  .workspace {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  }
+
+  .rhythmGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .plannerGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .plannerCardSafety {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 980px) {
+  .plannerGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .plannerCardSafety {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rhythmButton {
+    transition: none;
+  }
+
+  .rhythmButton:hover,
+  .rhythmButton:focus-visible,
+  .rhythmButtonActive {
+    transform: none;
+  }
+}

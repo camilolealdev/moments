@@ -1,0 +1,116 @@
+.root {
+  --m20-accent: #e08d67;
+  --m20-accent-dark: #9d4f37;
+  --m20-cream: #fff8ed;
+  --m20-ink: #303536;
+  --m20-line: #30353626;
+  --m20-surface: #fffdf9;
+  display: grid;
+  gap: 1.25rem;
+  max-width: 78rem;
+  margin: 0 auto;
+  color: var(--m20-ink);
+}
+
+.intro,
+.workspace,
+.planner,
+.controls,
+.sceneCard,
+.checklist,
+.plannerGrid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.intro { gap: 0.65rem; }
+.eyebrow { margin: 0; color: var(--m20-accent-dark); font-size: 0.68rem; font-weight: 900; letter-spacing: 0.13em; text-transform: uppercase; }
+.intro h2 { max-width: 48rem; margin: 0; font-size: clamp(2.5rem, 8vw, 5.9rem); letter-spacing: -0.09em; line-height: 0.88; }
+.intro h2 em { color: var(--m20-accent-dark); font-style: italic; }
+.lede { max-width: 44rem; margin: 0; font-size: 0.96rem; line-height: 1.55; opacity: 0.82; }
+.statusNote, .fallback, .safetyInline, .contextPanel, .closeStatus { margin: 0; border-radius: 0.85rem; font-size: 0.75rem; line-height: 1.5; }
+.statusNote { max-width: 50rem; padding: 0.72rem 0.85rem; background: #e08d6720; }
+.sceneCard, .controls, .planner { padding: 1rem; border: 1px solid var(--m20-line); border-radius: 1.5rem; background: var(--m20-surface); box-shadow: 0 1.2rem 3rem #3035360d; }
+.sceneCard { overflow: hidden; }
+.sceneTopline, .sectionHeading, .plannerHeading { display: flex; align-items: start; justify-content: space-between; gap: 0.75rem; }
+.sceneTopline { align-items: center; font-size: 0.7rem; font-weight: 800; }
+.sectionHeading h3, .plannerHeading h3 { margin: 0.28rem 0 0; font-size: 1.3rem; letter-spacing: -0.06em; }
+.stateBadge, .localBadge, .counter, .duration { flex: 0 0 auto; border-radius: 999px; font-size: 0.63rem; font-weight: 900; }
+.stateBadge { max-width: 9rem; padding: 0.42rem 0.55rem; border: 1px solid var(--m20-line); color: var(--m20-accent-dark); text-align: center; text-transform: uppercase; }
+.localBadge, .counter, .duration { padding: 0.43rem 0.56rem; background: #e08d6726; color: var(--m20-accent-dark); }
+.sceneSvg { display: block; width: 100%; height: auto; border: 1px solid #e08d6745; border-radius: 1.15rem; background: #fff4e9; }
+.sceneSky { fill: #fff4e9; }
+.sceneTable { fill: none; stroke: #d7a37e; stroke-linecap: round; stroke-width: 28; }
+.sceneTableLeg { fill: none; stroke: #c27a5e; stroke-linecap: round; stroke-width: 8; }
+.sparkles { fill: none; stroke: #e08d67; stroke-linecap: round; stroke-width: 5; }
+.shadow { fill: #30353620; }
+.head, .body { fill: var(--m20-cream); stroke: var(--m20-ink); stroke-linejoin: round; stroke-width: 4; }
+.body { fill: #f9efe0; }
+.headPipo, .bodyPipo { fill: #d7eff0; stroke: #30575a; stroke-linejoin: round; stroke-width: 4; }
+.bodyPipo { fill: #b5dfe1; }
+.scarf { fill: #d96c70; stroke: var(--m20-ink); stroke-width: 3; }
+.ear { fill: #b5dfe1; stroke: #30575a; stroke-linejoin: round; stroke-width: 4; }
+.eye, .hand { fill: var(--m20-ink); }
+.eyePipo, .handPipo { fill: #30575a; }
+.smile, .arm { fill: none; stroke: var(--m20-ink); stroke-linecap: round; stroke-width: 4; }
+.smilePipo, .armPipo { fill: none; stroke: #30575a; stroke-linecap: round; stroke-width: 4; }
+.taskObject rect { fill: #f0c46a; stroke: #9d7040; stroke-width: 4; }
+.taskObject path { fill: none; stroke: #9d7040; stroke-linecap: round; stroke-width: 4; }
+.sceneLabel { fill: var(--m20-ink); font-family: inherit; font-size: 16px; font-weight: 800; text-anchor: middle; }
+.liveStatus { min-height: 1.4rem; margin: 0; color: var(--m20-accent-dark); font-size: 0.76rem; font-weight: 850; line-height: 1.4; }
+.fallback, .safetyInline, .contextPanel { padding: 0.78rem 0.88rem; background: #e08d6714; }
+.controls { align-content: start; gap: 1.05rem; }
+.taskGrid, .modeGrid { display: grid; gap: 0.5rem; }
+.taskButton, .choiceButton, .modeButton, .contextButton, .primaryButton, .secondaryButton { cursor: pointer; font: inherit; }
+.taskButton, .modeButton { display: grid; gap: 0.3rem; padding: 0.8rem; border: 1px solid var(--m20-line); border-radius: 0.9rem; background: transparent; color: inherit; text-align: left; }
+.taskButton span, .modeButton span { font-size: 0.7rem; line-height: 1.4; opacity: 0.73; }
+.taskButtonActive, .modeButtonActive, .choiceButtonActive, .contextButtonActive { border-color: var(--m20-accent); background: #e08d6714; box-shadow: inset 0 0 0 1px var(--m20-accent); }
+.taskButton:disabled, .primaryButton:disabled { cursor: not-allowed; opacity: 0.52; }
+.fieldset { display: grid; gap: 0.55rem; margin: 0; padding: 0; border: 0; }
+.fieldset legend { padding: 0; color: var(--m20-accent-dark); font-size: 0.68rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; }
+.choiceRow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem; }
+.choiceButton, .contextButton { min-height: 2.55rem; padding: 0.55rem 0.65rem; border: 1px solid var(--m20-line); border-radius: 0.75rem; background: transparent; color: inherit; font-size: 0.72rem; font-weight: 900; }
+.modeGrid { grid-template-columns: repeat(2, 1fr); }
+.checklist { padding-top: 0.35rem; }
+.stepList { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; counter-reset: m20-step; }
+.stepItem { padding: 0.75rem; border: 1px solid var(--m20-line); border-radius: 0.9rem; background: #ffffffa8; counter-increment: m20-step; }
+.stepItemDone { border-color: #e08d6788; background: #e08d671a; }
+.stepItem label { display: flex; gap: 0.65rem; align-items: start; font-size: 0.76rem; line-height: 1.4; }
+.stepItem input, .consent input { margin-top: 0.18rem; accent-color: var(--m20-accent-dark); }
+.stepItem strong { display: block; color: var(--m20-accent-dark); font-size: 0.67rem; letter-spacing: 0.05em; text-transform: uppercase; }
+.consent { display: flex; gap: 0.6rem; align-items: start; font-size: 0.73rem; line-height: 1.45; }
+.actionRow { display: grid; gap: 0.55rem; }
+.primaryButton { width: 100%; padding: 0.85rem 1rem; border: 0; border-radius: 999px; background: var(--m20-ink); color: var(--m20-cream); font-size: 0.8rem; font-weight: 900; transition: transform 180ms ease, background 180ms ease; }
+.primaryButton:hover:not(:disabled), .primaryButton:focus-visible { background: var(--m20-accent-dark); transform: translateY(-2px); }
+.secondaryButton { width: 100%; padding: 0.55rem 0.7rem; border: 1px solid var(--m20-line); border-radius: 999px; background: transparent; color: var(--m20-accent-dark); font-size: 0.7rem; font-weight: 900; }
+.closeStatus { color: var(--m20-accent-dark); }
+.planner { gap: 1rem; }
+.duration { max-width: 11rem; white-space: normal; text-align: center; }
+.contextPicker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+.plannerGrid { gap: 0.75rem; }
+.plannerCard { padding: 0.8rem; border: 1px solid var(--m20-line); border-radius: 0.9rem; background: #ffffffa8; }
+.plannerCard h4 { margin: 0 0 0.45rem; color: var(--m20-accent-dark); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.plannerCard ul, .plannerCard ol, .plannerCard p { margin: 0; font-size: 0.73rem; line-height: 1.5; }
+.plannerCard ul, .plannerCard ol { padding-left: 1.1rem; }
+.plannerCard li + li, .plannerCard p + p { margin-top: 0.28rem; }
+.safetyCard { background: #f0c46a18; }
+.taskButton:focus-visible, .choiceButton:focus-visible, .modeButton:focus-visible, .contextButton:focus-visible, .primaryButton:focus-visible, .secondaryButton:focus-visible, .stepItem input:focus-visible, .consent input:focus-visible { outline: 3px solid #f0c46a; outline-offset: 3px; }
+
+@media (min-width: 700px) {
+  .sceneCard, .controls, .planner { padding: 1.35rem; }
+  .taskGrid { grid-template-columns: repeat(2, 1fr); }
+  .plannerGrid { grid-template-columns: repeat(2, 1fr); }
+  .plannerCard:last-child { grid-column: 1 / -1; }
+}
+
+@media (min-width: 1000px) {
+  .workspace { grid-template-columns: minmax(0, 1.05fr) minmax(24rem, 0.95fr); align-items: start; }
+  .sceneCard { position: sticky; top: 1rem; }
+  .plannerGrid { grid-template-columns: repeat(3, 1fr); }
+  .plannerCard:last-child { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryButton { transition: none; }
+  .primaryButton:hover:not(:disabled), .primaryButton:focus-visible { transform: none; }
+}

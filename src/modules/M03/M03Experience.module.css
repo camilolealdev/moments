@@ -1,0 +1,483 @@
+.module {
+  --m03-accent: #4f9f70;
+  --m03-accent-dark: #2f6f4a;
+  --m03-cream: #fff5e5;
+  --m03-ink: #253d33;
+  --m03-line: #253d3329;
+  --m03-surface: #fffaf2;
+  display: grid;
+  gap: 1.25rem;
+  max-width: 76rem;
+  margin: 0 auto;
+  color: var(--m03-ink);
+}
+
+.intro {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--m03-accent-dark);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.intro h2 {
+  max-width: 42rem;
+  margin: 0;
+  font-size: clamp(2.2rem, 6vw, 5.25rem);
+  letter-spacing: -0.08em;
+  line-height: 0.9;
+}
+
+.intro h2 em {
+  color: var(--m03-accent-dark);
+  font-style: italic;
+}
+
+.lede {
+  max-width: 39rem;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  opacity: 0.78;
+}
+
+.layout {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.sceneCard,
+.details,
+.planner {
+  border: 1px solid var(--m03-line);
+  border-radius: 1.5rem;
+  background: var(--m03-surface);
+  box-shadow: 0 1.2rem 3rem #253d3310;
+}
+
+.sceneCard {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  overflow: hidden;
+}
+
+.sceneHeader {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sceneHeader h3 {
+  margin: 0.3rem 0 0;
+  font-size: 1.2rem;
+  letter-spacing: -0.04em;
+}
+
+.status {
+  flex: 0 0 auto;
+  padding: 0.42rem 0.55rem;
+  border: 1px solid var(--m03-line);
+  border-radius: 999px;
+  color: var(--m03-accent-dark);
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.routeFigure {
+  position: relative;
+  min-height: 20rem;
+  margin: 0;
+  border: 1px solid #4f9f7026;
+  border-radius: 1.15rem;
+  background: #edf5df;
+}
+
+.routeSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 20rem;
+}
+
+.routePath {
+  fill: none;
+  stroke: #9fc69c;
+  stroke-linecap: round;
+  stroke-width: 16;
+}
+
+.routeProgress {
+  fill: none;
+  stroke: var(--m03-accent);
+  stroke-linecap: round;
+  stroke-width: 7;
+}
+
+.routeHito {
+  fill: var(--m03-cream);
+  stroke: var(--m03-accent-dark);
+  stroke-width: 4;
+}
+
+.routeHito--active {
+  fill: #f0b45b;
+  stroke: var(--m03-ink);
+}
+
+.hitoNumber {
+  fill: var(--m03-ink);
+  font-size: 15px;
+  font-weight: 900;
+  text-anchor: middle;
+}
+
+.pipo {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pipoBody {
+  fill: #fff5e5;
+  stroke: var(--m03-ink);
+  stroke-linejoin: round;
+  stroke-width: 4;
+}
+
+.pipoScarf {
+  fill: var(--m03-accent);
+  stroke: var(--m03-ink);
+  stroke-width: 3;
+}
+
+.pipoFace {
+  fill: var(--m03-ink);
+}
+
+.routeFallback {
+  margin: 0;
+  padding: 0.8rem 0.9rem;
+  border-radius: 0.85rem;
+  background: #ffffffb8;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.progress {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.progressTrack {
+  height: 0.45rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #4f9f7026;
+}
+
+.progressValue {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--m03-accent);
+  transition: width 350ms ease;
+}
+
+.progressText {
+  margin: 0;
+  color: var(--m03-accent-dark);
+  font-size: 0.7rem;
+  font-weight: 850;
+}
+
+.button {
+  width: 100%;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.85rem 1rem;
+  background: var(--m03-ink);
+  color: var(--m03-cream);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 900;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.button:hover:not(:disabled),
+.button:focus-visible {
+  background: var(--m03-accent-dark);
+  box-shadow: 0 0.7rem 1.3rem #253d3322;
+  transform: translateY(-2px);
+}
+
+.button:focus-visible,
+.modeButton:focus-visible,
+.stopButton:focus-visible {
+  outline: 3px solid #f0b45b;
+  outline-offset: 3px;
+}
+
+.button:disabled {
+  cursor: default;
+  opacity: 0.66;
+}
+
+.details {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.details h3,
+.planner h3 {
+  margin: 0;
+  font-size: 1.55rem;
+  letter-spacing: -0.06em;
+}
+
+.modeGroup {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0;
+  border: 0;
+}
+
+.modeGroup legend {
+  margin-bottom: 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.modeButton {
+  display: grid;
+  gap: 0.2rem;
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--m03-line);
+  border-radius: 0.9rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.modeButton[aria-pressed="true"] {
+  border-color: var(--m03-accent);
+  background: #4f9f7015;
+  box-shadow: inset 0 0 0 1px var(--m03-accent);
+}
+
+.modeLabel {
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+.modeDescription {
+  font-size: 0.68rem;
+  line-height: 1.35;
+  opacity: 0.7;
+}
+
+.locationNote,
+.moduleNotice {
+  margin: 0;
+  padding: 0.75rem 0.85rem;
+  border-radius: 0.85rem;
+  background: #f0b45b1f;
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.stops {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: m03-stop;
+}
+
+.stopItem {
+  counter-increment: m03-stop;
+}
+
+.stopButton {
+  display: grid;
+  grid-template-columns: 1.7rem 1fr;
+  gap: 0.6rem;
+  align-items: start;
+  width: 100%;
+  padding: 0.65rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 0.9rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.stopButton::before {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: #4f9f7024;
+  color: var(--m03-accent-dark);
+  content: counter(m03-stop);
+  font-size: 0.7rem;
+  font-weight: 900;
+}
+
+.stopButton[aria-current="step"] {
+  border-color: #4f9f7055;
+  background: #4f9f7012;
+}
+
+.stopLabel {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.stopDescription {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.7rem;
+  line-height: 1.35;
+  opacity: 0.72;
+}
+
+.planner {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.plannerIntro {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.duration {
+  flex: 0 0 auto;
+  padding: 0.45rem 0.55rem;
+  border-radius: 999px;
+  background: #f0b45b55;
+  font-size: 0.64rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.plannerGrid {
+  display: grid;
+  gap: 1rem;
+}
+
+.plannerSection h4 {
+  margin: 0 0 0.45rem;
+  color: var(--m03-accent-dark);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.plannerSection ul,
+.plannerSection p {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.plannerSection ul {
+  padding-left: 1.1rem;
+}
+
+.plannerSection li + li {
+  margin-top: 0.28rem;
+}
+
+.plannerDetails {
+  border-top: 1px solid var(--m03-line);
+  padding-top: 0.85rem;
+}
+
+.plannerDetails summary {
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+.plannerDetails dl {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0.85rem 0 0;
+}
+
+.plannerDetails dt {
+  color: var(--m03-accent-dark);
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.plannerDetails dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.moduleNotice {
+  background: #253d330b;
+}
+
+@media (min-width: 720px) {
+  .sceneCard,
+  .details,
+  .planner {
+    padding: 1.35rem;
+  }
+
+  .modeGroup {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .plannerGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 980px) {
+  .layout {
+    grid-template-columns: minmax(0, 1.1fr) minmax(19rem, 0.9fr);
+    align-items: start;
+  }
+
+  .sceneCard {
+    position: sticky;
+    top: 1.25rem;
+  }
+
+  .planner {
+    grid-column: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .progressValue {
+    transition-duration: 0.001ms;
+  }
+}

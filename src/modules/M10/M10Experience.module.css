@@ -1,0 +1,697 @@
+.root {
+  --m10-accent: #6aa98a;
+  --m10-accent-dark: #36735a;
+  --m10-cream: #fff7e8;
+  --m10-ink: #263b34;
+  --m10-line: #263b3426;
+  --m10-surface: #fbfdf8;
+  display: grid;
+  gap: 1.25rem;
+  max-width: 78rem;
+  margin: 0 auto;
+  color: var(--m10-ink);
+}
+
+.intro {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--m10-accent-dark);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.intro h2 {
+  max-width: 46rem;
+  margin: 0;
+  font-size: clamp(2.3rem, 7vw, 5.7rem);
+  letter-spacing: -0.09em;
+  line-height: 0.88;
+}
+
+.intro h2 em {
+  color: var(--m10-accent-dark);
+  font-style: italic;
+}
+
+.lede {
+  max-width: 42rem;
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  opacity: 0.8;
+}
+
+.statusNote,
+.fallback,
+.modePanel,
+.boundarySummary,
+.proposalStatus {
+  margin: 0;
+  border-radius: 0.85rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.statusNote {
+  max-width: 48rem;
+  padding: 0.72rem 0.85rem;
+  background: #f0c46a25;
+}
+
+.workspace {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.sceneCard,
+.controls,
+.planner {
+  border: 1px solid var(--m10-line);
+  border-radius: 1.5rem;
+  background: var(--m10-surface);
+  box-shadow: 0 1.2rem 3rem #263b3410;
+}
+
+.sceneCard,
+.controls,
+.planner {
+  padding: 1rem;
+}
+
+.sceneCard {
+  display: grid;
+  gap: 0.9rem;
+  overflow: hidden;
+}
+
+.sceneHeader,
+.sectionHeading,
+.plannerHeading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sceneHeader h3,
+.sectionHeading h3,
+.plannerHeading h3 {
+  margin: 0.28rem 0 0;
+  font-size: 1.35rem;
+  letter-spacing: -0.06em;
+}
+
+.stateBadge {
+  flex: 0 0 auto;
+  padding: 0.42rem 0.55rem;
+  border: 1px solid var(--m10-line);
+  border-radius: 999px;
+  color: var(--m10-accent-dark);
+  font-size: 0.61rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.illustration {
+  margin: 0;
+  border: 1px solid #6aa98a38;
+  border-radius: 1.15rem;
+  overflow: hidden;
+  background: #e8f2e8;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sky {
+  fill: #e8f2e8;
+}
+
+.sun {
+  fill: #f2c66e;
+  opacity: 0.9;
+}
+
+.hillBack {
+  fill: #c7dfc4;
+}
+
+.hillFront {
+  fill: #98c69c;
+}
+
+.desk,
+.picnic,
+.tools,
+.boundary {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.deskTop {
+  fill: #b97950;
+  stroke: var(--m10-ink);
+  stroke-width: 4;
+}
+
+.deskLeg,
+.deskBar {
+  fill: none;
+  stroke: #754d3c;
+  stroke-linecap: round;
+  stroke-width: 12;
+}
+
+.deskBar {
+  stroke-width: 7;
+}
+
+.deskDrawer {
+  fill: #d99a67;
+  stroke: #754d3c;
+  stroke-width: 3;
+}
+
+.blanket {
+  fill: #f0b45b;
+  stroke: var(--m10-ink);
+  stroke-width: 4;
+}
+
+.blanketLine {
+  fill: none;
+  stroke: #d88953;
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+
+.picnicMark {
+  fill: #fff7e8;
+  stroke: #d88953;
+  stroke-width: 3;
+}
+
+.laptop {
+  fill: #78929a;
+  stroke: var(--m10-ink);
+  stroke-width: 4;
+}
+
+.laptopScreen {
+  fill: #d8edf0;
+  stroke: var(--m10-ink);
+  stroke-width: 3;
+}
+
+.laptopBase {
+  fill: #526b73;
+  stroke: var(--m10-ink);
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.cup {
+  fill: #fff7e8;
+  stroke: var(--m10-ink);
+  stroke-width: 3;
+}
+
+.cupHandle,
+.steam,
+.notebookLine {
+  fill: none;
+  stroke: var(--m10-ink);
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.steam {
+  stroke: #ffffff;
+  stroke-width: 4;
+}
+
+.notebook {
+  fill: #d9838a;
+  stroke: var(--m10-ink);
+  stroke-width: 3;
+}
+
+.notebookLine {
+  stroke: #fff7e8;
+  stroke-width: 3;
+}
+
+.boundaryClock {
+  fill: #fff7e8;
+  stroke: var(--m10-accent-dark);
+  stroke-width: 4;
+}
+
+.boundaryHands {
+  fill: none;
+  stroke: var(--m10-ink);
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.boundaryFlag {
+  fill: #f0b45b;
+  stroke: var(--m10-ink);
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.momoShadow {
+  fill: #263b3428;
+}
+
+.momoBody,
+.momoHead {
+  fill: #fff7e8;
+  stroke: var(--m10-ink);
+  stroke-linejoin: round;
+  stroke-width: 4;
+}
+
+.momoScarf {
+  fill: #d96c70;
+  stroke: var(--m10-ink);
+  stroke-width: 3;
+}
+
+.momoEye,
+.momoCheek {
+  fill: var(--m10-ink);
+}
+
+.momoCheek {
+  fill: #e9838c;
+}
+
+.momoSmile,
+.momoArm {
+  fill: none;
+  stroke: var(--m10-ink);
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.fallback {
+  padding: 0.78rem 0.88rem;
+  background: #ffffffb8;
+}
+
+.liveStatus {
+  min-height: 1.4rem;
+  margin: 0;
+  color: var(--m10-accent-dark);
+  font-size: 0.76rem;
+  font-weight: 850;
+  line-height: 1.4;
+}
+
+.progressRow {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.progressTrack {
+  flex: 1;
+  height: 0.48rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #6aa98a2b;
+}
+
+.progressValue {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--m10-accent);
+  transition: width 300ms ease;
+}
+
+.progressText {
+  flex: 0 0 auto;
+  color: var(--m10-accent-dark);
+  font-size: 0.68rem;
+  font-weight: 900;
+}
+
+.controls {
+  display: grid;
+  align-content: start;
+  gap: 0.95rem;
+}
+
+.resetButton,
+.modeButton,
+.checkButton,
+.proposalButton {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.resetButton {
+  flex: 0 0 auto;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--m10-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--m10-accent-dark);
+  font-size: 0.68rem;
+  font-weight: 900;
+}
+
+.helper {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  opacity: 0.75;
+}
+
+.checklist {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checklistItem {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.checkButton {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 0.65rem;
+  align-items: center;
+  width: 100%;
+  padding: 0.72rem 0.78rem;
+  border: 1px solid var(--m10-line);
+  border-radius: 0.9rem;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.checkButton:not(:disabled):hover,
+.checkButton:focus-visible,
+.resetButton:focus-visible,
+.modeButton:focus-visible,
+.proposalButton:focus-visible,
+.boundaryOption:has(input:focus-visible) {
+  outline: 3px solid #f0b45b;
+  outline-offset: 3px;
+}
+
+.checkButtonActive {
+  border-color: var(--m10-accent);
+  background: #6aa98a12;
+  box-shadow: inset 0 0 0 1px var(--m10-accent);
+}
+
+.checkButtonDone {
+  border-color: #6aa98a55;
+  background: #6aa98a1c;
+}
+
+.checkButton:disabled {
+  cursor: default;
+}
+
+.stepNumber {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: #6aa98a2b;
+  color: var(--m10-accent-dark);
+  font-size: 0.74rem;
+  font-weight: 900;
+}
+
+.stepCopy {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.stepCopy strong {
+  font-size: 0.78rem;
+}
+
+.stepCopy small,
+.stepInstruction {
+  font-size: 0.68rem;
+  line-height: 1.4;
+  opacity: 0.7;
+}
+
+.stepInstruction {
+  display: block;
+  padding: 0 0.8rem;
+}
+
+.planner {
+  display: grid;
+  gap: 1rem;
+}
+
+.duration {
+  flex: 0 0 auto;
+  padding: 0.45rem 0.55rem;
+  border-radius: 999px;
+  background: #f0b45b55;
+  font-size: 0.64rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.modePicker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+}
+
+.modeButton {
+  min-height: 2.5rem;
+  padding: 0.55rem 0.6rem;
+  border: 1px solid var(--m10-line);
+  border-radius: 0.75rem;
+  background: transparent;
+  color: inherit;
+  font-size: 0.7rem;
+  font-weight: 900;
+}
+
+.modeButtonActive {
+  border-color: var(--m10-accent);
+  background: #6aa98a18;
+  color: var(--m10-accent-dark);
+}
+
+.modePanel {
+  padding: 0.75rem 0.85rem;
+  background: #6aa98a12;
+}
+
+.plannerGrid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.plannerCard {
+  padding: 0.8rem;
+  border: 1px solid var(--m10-line);
+  border-radius: 0.9rem;
+  background: #ffffff8a;
+}
+
+.plannerCard h4 {
+  margin: 0 0 0.45rem;
+  color: var(--m10-accent-dark);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.plannerCard ul,
+.plannerCard ol,
+.plannerCard p {
+  margin: 0;
+  font-size: 0.73rem;
+  line-height: 1.5;
+}
+
+.plannerCard ul,
+.plannerCard ol {
+  padding-left: 1.1rem;
+}
+
+.plannerCard li + li {
+  margin-top: 0.28rem;
+}
+
+.plannerCard p + p {
+  margin-top: 0.5rem;
+}
+
+.plannerCardSafety {
+  background: #f0b45b14;
+}
+
+.boundaryPicker {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0;
+  border: 0;
+}
+
+.boundaryPicker legend {
+  padding: 0;
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.boundaryHint {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  opacity: 0.72;
+}
+
+.boundaryOptions {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.boundaryOption {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.6rem;
+  align-items: start;
+  padding: 0.7rem;
+  border: 1px solid var(--m10-line);
+  border-radius: 0.85rem;
+  cursor: pointer;
+}
+
+.boundaryOption input {
+  margin-top: 0.17rem;
+  accent-color: var(--m10-accent-dark);
+}
+
+.boundaryOption span {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.boundaryOption strong {
+  font-size: 0.75rem;
+}
+
+.boundaryOption small {
+  font-size: 0.68rem;
+  line-height: 1.4;
+  opacity: 0.72;
+}
+
+.boundaryOptionActive {
+  border-color: var(--m10-accent);
+  background: #6aa98a14;
+}
+
+.boundarySummary {
+  padding: 0.75rem 0.85rem;
+  background: #f0b45b1b;
+}
+
+.consent {
+  display: flex;
+  gap: 0.6rem;
+  align-items: start;
+  font-size: 0.73rem;
+  line-height: 1.45;
+}
+
+.consent input {
+  margin-top: 0.18rem;
+  accent-color: var(--m10-accent-dark);
+}
+
+.proposalButton {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 999px;
+  background: var(--m10-ink);
+  color: var(--m10-cream);
+  font-size: 0.8rem;
+  font-weight: 900;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.proposalButton:hover:not(:disabled),
+.proposalButton:focus-visible {
+  background: var(--m10-accent-dark);
+  box-shadow: 0 0.7rem 1.3rem #263b3422;
+  transform: translateY(-2px);
+}
+
+.proposalButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.proposalStatus {
+  color: var(--m10-accent-dark);
+}
+
+@media (min-width: 700px) {
+  .sceneCard,
+  .controls,
+  .planner {
+    padding: 1.3rem;
+  }
+
+  .plannerGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .boundaryOptions {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 980px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1.12fr) minmax(20rem, 0.88fr);
+    align-items: start;
+  }
+
+  .sceneCard {
+    position: sticky;
+    top: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progressValue,
+  .proposalButton {
+    transition-duration: 0.001ms;
+  }
+}

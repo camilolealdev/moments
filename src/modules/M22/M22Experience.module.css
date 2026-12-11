@@ -1,0 +1,117 @@
+.root {
+  --m22-ink: #263d32;
+  --m22-muted: #687168;
+  --m22-surface: #f3f5e8;
+  --m22-paper: #fffdf7;
+  --m22-accent: #729c72;
+  --m22-accent-dark: #44705a;
+  --m22-line: #d9e1ce;
+  display: grid;
+  gap: 1.25rem;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 1.25rem;
+  color: var(--m22-ink);
+}
+
+.intro { max-width: 49rem; }
+.eyebrow { margin: 0 0 .55rem; color: var(--m22-accent-dark); font-size: .72rem; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
+.title { max-width: 11ch; margin: 0; font-size: clamp(2.35rem, 9vw, 5rem); letter-spacing: -.08em; line-height: .91; }
+.title em { color: var(--m22-accent-dark); font-style: normal; }
+.lede { max-width: 44rem; margin: 1rem 0 0; color: var(--m22-muted); font-size: 1.02rem; line-height: 1.55; }
+.localNote, .fallback, .inlineNote, .status, .reminder, .modePanel { font-size: .82rem; line-height: 1.5; }
+.localNote { max-width: 46rem; margin: 1rem 0 0; padding: .75rem .85rem; border-left: 3px solid var(--m22-accent); background: #e7eedc; }
+
+.workspace { display: grid; gap: 1rem; }
+.scene, .controls, .planner { border: 1px solid var(--m22-line); border-radius: 1.5rem; background: var(--m22-paper); box-shadow: 0 1rem 2.5rem rgba(47, 71, 54, .08); }
+.scene { overflow: hidden; padding: .9rem .9rem .8rem; background: linear-gradient(145deg, #fbfff2, #e8efdf); }
+.sceneTopline, .sectionHeading, .plannerHeading { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
+.sceneTopline { align-items: center; color: var(--m22-muted); font-size: .76rem; font-weight: 800; }
+.stateBadge, .progress, .duration { flex: 0 0 auto; border-radius: 999px; font-size: .67rem; font-weight: 900; }
+.stateBadge { max-width: 10rem; padding: .34rem .55rem; border: 1px solid var(--m22-line); color: var(--m22-accent-dark); text-align: center; text-transform: capitalize; }
+.progress, .duration { padding: .38rem .56rem; background: #e4eedb; color: var(--m22-accent-dark); white-space: nowrap; }
+.sceneSvg { display: block; width: 100%; height: auto; margin: .35rem auto 0; }
+.sceneSky { fill: #eff5e5; stroke: #d6e4c9; stroke-width: 2; }
+.sun { fill: #f4c878; opacity: .82; }
+.cloud { fill: #fffdf7; opacity: .7; }
+.ground { fill: none; stroke: #a8c596; stroke-linecap: round; stroke-width: 22; }
+.shadow { fill: #526c542b; }
+.growth, .character, .leaf { transform-box: fill-box; will-change: transform; }
+.pot { fill: #d99766; stroke: #5b493a; stroke-width: 5; }
+.soil { fill: #765e4d; stroke: #5b493a; stroke-width: 4; }
+.stem { fill: none; stroke: #5f965f; stroke-linecap: round; stroke-width: 9; }
+.leaf { fill: #8fbd78; stroke: #44705a; stroke-width: 5; transform-origin: 50% 75%; }
+.seed { fill: #c8854f; stroke: #5b493a; stroke-width: 4; }
+.growth[data-stage="0"] .stem, .growth[data-stage="0"] .leaf { opacity: 0; }
+.growth[data-stage="1"] .seed { opacity: .5; }
+.growth[data-stage="1"] .leaf { opacity: .62; }
+.growth[data-stage="2"] .seed { opacity: .12; }
+.growth[data-stage="3"] .seed { opacity: .08; }
+.growth[data-stage="3"] .leaf { filter: saturate(1.12); }
+.sparkle { fill: #f0bd5d; }
+.sceneHint { min-height: 1.4rem; margin: .1rem 0 0; color: var(--m22-accent-dark); font-size: .88rem; line-height: 1.4; text-align: center; }
+.fallback { margin: .75rem 0 0; padding: .72rem .8rem; border-left: 3px solid #d4a55d; color: var(--m22-muted); }
+
+.controls { display: grid; gap: 1.35rem; padding: 1.15rem; }
+.controlSection + .controlSection { padding-top: 1.35rem; border-top: 1px dashed var(--m22-line); }
+.controlSection h3, .planner h3 { margin: 0 0 .9rem; font-size: 1.3rem; letter-spacing: -.04em; }
+.choiceGrid, .stageGrid, .stepsList, .plannerGrid { display: grid; gap: .65rem; }
+.choiceButton, .stageButton, .stepButton, .modeButton, .primaryButton, .secondaryButton { font: inherit; }
+.choiceButton, .stageButton { display: grid; gap: .3rem; padding: .85rem; border: 1px solid var(--m22-line); border-radius: 1rem; background: #fbfff5; color: var(--m22-ink); text-align: left; cursor: pointer; transition: border-color .2s ease, background .2s ease, transform .2s ease; }
+.choiceButton:hover, .stageButton:hover, .modeButton:hover { border-color: var(--m22-accent); transform: translateY(-1px); }
+.choiceButton span, .stageButton span { color: var(--m22-muted); font-size: .82rem; line-height: 1.4; }
+.choiceButtonActive, .stageButtonActive { border-color: var(--m22-accent); background: #eaf2e1; box-shadow: inset 0 0 0 2px #729c7225; }
+.inlineNote { margin: .75rem 0 0; padding: .7rem .8rem; border-radius: .8rem; background: #eef4e8; color: var(--m22-muted); }
+.stageGrid { grid-template-columns: repeat(2, 1fr); }
+.stepsList { margin: 0; padding: 0; list-style: none; }
+.step { border: 1px solid var(--m22-line); border-radius: 1rem; }
+.stepComplete { border-color: #9dbc91; background: #f1f8eb; }
+.stepButton { display: flex; align-items: center; gap: .7rem; width: 100%; padding: .78rem; border: 0; background: transparent; color: var(--m22-ink); text-align: left; line-height: 1.4; cursor: pointer; }
+.stepButton:disabled { cursor: not-allowed; opacity: .65; }
+.stepNumber { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 1.85rem; width: 1.85rem; height: 1.85rem; border-radius: 50%; background: #d9e7c9; font-weight: 900; }
+.stepComplete .stepNumber { background: #79a873; color: #fff; }
+.consent { display: flex; align-items: flex-start; gap: .6rem; margin-top: .9rem; color: var(--m22-muted); font-size: .86rem; line-height: 1.45; }
+.consent input { width: 1.1rem; height: 1.1rem; margin: .1rem 0 0; accent-color: var(--m22-accent-dark); }
+.status { min-height: 1.3rem; margin: .8rem 0 0; color: var(--m22-muted); }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .9rem; }
+.primaryButton, .secondaryButton { border-radius: 999px; padding: .75rem 1rem; font-weight: 850; cursor: pointer; }
+.primaryButton { border: 1px solid var(--m22-accent-dark); background: var(--m22-accent-dark); color: #fff; }
+.secondaryButton { border: 1px solid var(--m22-line); background: transparent; color: var(--m22-ink); }
+.primaryButton:disabled { cursor: not-allowed; opacity: .48; }
+.reminder { margin: .85rem 0 0; padding: .8rem; border: 1px solid #b7d0a9; border-radius: .9rem; background: #edf6e7; color: #3f6747; }
+
+.planner { padding: 1.15rem; background: var(--m22-surface); }
+.plannerHeading { align-items: flex-start; margin-bottom: 1rem; }
+.plannerHeading h3 { margin-bottom: 0; }
+.duration { max-width: 15rem; white-space: normal; text-align: right; }
+.modePicker { display: flex; flex-wrap: wrap; gap: .45rem; }
+.modeButton { padding: .5rem .7rem; border: 1px solid var(--m22-line); border-radius: 999px; background: transparent; color: var(--m22-ink); font-size: .82rem; cursor: pointer; }
+.modeButtonActive { border-color: var(--m22-ink); background: var(--m22-ink); color: #fff; }
+.modePanel { margin: .75rem 0; padding: .75rem; border-radius: .9rem; background: #fbfff5; color: var(--m22-muted); }
+.plannerCard { padding: .8rem; border: 1px solid #dce6d1; border-radius: 1rem; background: #ffffffb8; }
+.plannerCard h4 { margin: 0 0 .45rem; font-size: .9rem; }
+.plannerCard p, .plannerCard li { color: var(--m22-muted); font-size: .8rem; line-height: 1.48; }
+.plannerCard p { margin: .4rem 0 0; }
+.plannerCard ul, .plannerCard ol { margin: 0; padding-left: 1.2rem; }
+.plannerCardSafety { border-color: #dfc47b; background: #fff9e9; }
+.choiceButton:focus-visible, .stageButton:focus-visible, .stepButton:focus-visible, .modeButton:focus-visible, .primaryButton:focus-visible, .secondaryButton:focus-visible, .consent input:focus-visible { outline: 3px solid #e9b95f; outline-offset: 3px; }
+
+@media (min-width: 700px) {
+  .root { padding: 2rem; }
+  .choiceGrid { grid-template-columns: repeat(3, 1fr); }
+  .plannerGrid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1000px) {
+  .root { gap: 1.5rem; padding: 3rem 2rem; }
+  .workspace { align-items: start; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+  .scene { position: sticky; top: 1rem; }
+  .planner { padding: 1.5rem; }
+  .plannerGrid { grid-template-columns: repeat(3, 1fr); }
+  .plannerCard:last-child { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .choiceButton, .stageButton, .modeButton { transition: none; }
+  .growth, .character, .leaf { will-change: auto; }
+}

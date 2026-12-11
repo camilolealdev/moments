@@ -1,0 +1,571 @@
+.root {
+  --m08-accent: #d96c45;
+  --m08-accent-dark: #9e432e;
+  --m08-ink: #3c2b24;
+  --m08-muted: #725c51;
+  --m08-surface: #fff4e8;
+  --m08-card: rgba(255, 255, 255, 0.74);
+  --m08-line: rgba(60, 43, 36, 0.14);
+  color: var(--m08-ink);
+  display: grid;
+  gap: 1.4rem;
+  margin: 0 auto;
+  max-width: 1120px;
+  padding: clamp(1rem, 4vw, 2.4rem);
+}
+
+.intro {
+  max-width: 760px;
+}
+
+.eyebrow {
+  color: var(--m08-accent-dark);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  margin: 0 0 0.65rem;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: clamp(2.25rem, 8vw, 5rem);
+  letter-spacing: -0.06em;
+  line-height: 0.94;
+  margin: 0;
+  max-width: 700px;
+}
+
+.title em {
+  color: var(--m08-accent);
+  font-style: normal;
+}
+
+.lede {
+  color: var(--m08-muted);
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  line-height: 1.65;
+  margin: 1.2rem 0 0;
+  max-width: 680px;
+}
+
+.statusNote,
+.helper,
+.fallback,
+.proposalStatus {
+  color: var(--m08-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.statusNote {
+  background: #fffaf3;
+  border-left: 3px solid var(--m08-accent);
+  margin: 1rem 0 0;
+  padding: 0.7rem 0.8rem;
+}
+
+.workspace {
+  display: grid;
+  gap: 1rem;
+}
+
+.scene,
+.controls,
+.planner {
+  background: var(--m08-surface);
+  border: 1px solid var(--m08-line);
+  border-radius: 1.5rem;
+  box-shadow: 0 18px 50px rgba(87, 53, 35, 0.08);
+}
+
+.scene {
+  background: radial-gradient(circle at 65% 18%, #fffdf5 0 12%, transparent 32%), linear-gradient(145deg, #fff7ee, #ffe6d1);
+  min-height: 400px;
+  overflow: hidden;
+  padding: 1rem;
+  position: relative;
+}
+
+.sceneTopline,
+.sectionHeading,
+.assemblyHeading,
+.plannerHeading {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+
+.sceneTopline {
+  color: var(--m08-muted);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stateBadge {
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--m08-line);
+  border-radius: 999px;
+  color: var(--m08-accent-dark);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  padding: 0.35rem 0.55rem;
+}
+
+.illustration {
+  min-height: 290px;
+  position: relative;
+}
+
+.momo {
+  display: block;
+  height: min(280px, 68vw);
+  margin: 0 auto;
+  overflow: visible;
+  width: min(310px, 80vw);
+}
+
+.momoBody,
+.momoHead {
+  fill: #f5e4bf;
+  stroke: var(--m08-ink);
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.momoApron {
+  fill: #fff8ef;
+  stroke: var(--m08-ink);
+  stroke-width: 2.5;
+}
+
+.momoScarf {
+  fill: #c84e48;
+  stroke: var(--m08-ink);
+  stroke-width: 2.5;
+}
+
+.momoEye {
+  fill: var(--m08-ink);
+}
+
+.momoSmile,
+.momoArm,
+.momoHand,
+.spoon {
+  fill: none;
+  stroke: var(--m08-ink);
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.momoCheek {
+  fill: #ef9f92;
+  opacity: 0.8;
+}
+
+.momoShadow {
+  fill: rgba(60, 43, 36, 0.14);
+}
+
+.momoHand,
+.spoon {
+  stroke-width: 2;
+}
+
+.spoonBowl {
+  fill: #f6c16e;
+  stroke: var(--m08-ink);
+  stroke-width: 2;
+}
+
+.celebration {
+  fill: #e5a844;
+  stroke: var(--m08-ink);
+  stroke-width: 1.5;
+}
+
+.plate {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.83);
+  border: 3px solid rgba(217, 108, 69, 0.35);
+  border-radius: 50%;
+  bottom: 0.25rem;
+  box-shadow: inset 0 0 0 7px rgba(255, 247, 232, 0.9), 0 10px 18px rgba(87, 53, 35, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  height: 105px;
+  justify-content: center;
+  left: 50%;
+  padding: 1rem;
+  position: absolute;
+  text-align: center;
+  transform: translateX(-50%);
+  width: 220px;
+}
+
+.plateName {
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.assembledList {
+  color: var(--m08-muted);
+  font-size: 0.7rem;
+  line-height: 1.3;
+}
+
+.liveStatus {
+  background: rgba(255, 255, 255, 0.74);
+  border-radius: 0.7rem;
+  font-size: 0.87rem;
+  line-height: 1.4;
+  margin: 0;
+  padding: 0.65rem 0.75rem;
+  position: relative;
+}
+
+.fallback {
+  margin: 0.65rem 0 0;
+}
+
+.controls,
+.planner {
+  padding: clamp(1rem, 3vw, 1.6rem);
+}
+
+.sectionHeading h3,
+.plannerHeading h3 {
+  font-size: 1.45rem;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+.resetButton,
+.modeButton,
+.recipeButton,
+.ingredientButton,
+.proposalButton {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.resetButton {
+  background: transparent;
+  color: var(--m08-accent-dark);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.4rem;
+  text-decoration: underline;
+}
+
+.helper {
+  margin: 0.65rem 0 1.2rem;
+}
+
+.recipeFieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.recipeFieldset legend {
+  font-size: 0.88rem;
+  font-weight: 800;
+  margin-bottom: 0.65rem;
+}
+
+.recipeGrid {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.recipeButton {
+  background: rgba(255, 255, 255, 0.66);
+  border: 1px solid var(--m08-line);
+  border-radius: 1rem;
+  color: var(--m08-ink);
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.8rem;
+  text-align: left;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.recipeButton:hover,
+.recipeButton:focus-visible,
+.recipeButtonActive {
+  background: #fffdf8;
+  border-color: var(--m08-accent);
+  transform: translateY(-2px);
+}
+
+.recipeLabel {
+  font-weight: 800;
+}
+
+.recipeDescription,
+.ingredientButton small {
+  color: var(--m08-muted);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.assembly {
+  border-top: 1px dashed var(--m08-line);
+  margin-top: 1.2rem;
+  padding-top: 1.1rem;
+}
+
+.assemblyHeading h4 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.assemblyHeading span {
+  color: var(--m08-accent-dark);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.ingredientList {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+}
+
+.ingredientItem {
+  border-radius: 0.9rem;
+}
+
+.ingredientItem[data-state="done"] {
+  background: #fffaf3;
+}
+
+.ingredientItem[data-state="locked"] {
+  opacity: 0.55;
+}
+
+.ingredientButton {
+  align-items: center;
+  background: transparent;
+  color: var(--m08-ink);
+  display: flex;
+  gap: 0.7rem;
+  padding: 0.65rem;
+  text-align: left;
+  width: 100%;
+}
+
+.ingredientButton:disabled {
+  cursor: not-allowed;
+}
+
+.ingredientButton:not(:disabled) {
+  cursor: pointer;
+}
+
+.ingredientButton span:last-child {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.stepNumber {
+  align-items: center;
+  background: #f4c48e;
+  border-radius: 50%;
+  display: inline-flex;
+  flex: 0 0 2rem;
+  font-weight: 800;
+  height: 2rem;
+  justify-content: center;
+  width: 2rem;
+}
+
+.planner {
+  background: #fffaf3;
+}
+
+.duration {
+  background: #ffe0c7;
+  border-radius: 999px;
+  color: var(--m08-accent-dark);
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.45rem 0.65rem;
+  text-align: center;
+}
+
+.modePicker {
+  display: grid;
+  gap: 0.45rem;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 1.2rem;
+}
+
+.modeButton {
+  background: #fff;
+  border: 1px solid var(--m08-line);
+  border-radius: 0.7rem;
+  color: var(--m08-muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 0.65rem 0.4rem;
+}
+
+.modeButtonActive {
+  background: var(--m08-accent);
+  border-color: var(--m08-accent);
+  color: #fff;
+}
+
+.modePanel {
+  background: #fff;
+  border-radius: 0.7rem;
+  color: var(--m08-muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  margin: 0.7rem 0 1rem;
+  padding: 0.75rem;
+}
+
+.plannerGrid {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.plannerCard {
+  background: var(--m08-card);
+  border: 1px solid var(--m08-line);
+  border-radius: 1rem;
+  padding: 0.9rem;
+}
+
+.plannerCard h4 {
+  color: var(--m08-accent-dark);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.55rem;
+  text-transform: uppercase;
+}
+
+.plannerCard p,
+.plannerCard ul,
+.plannerCard ol {
+  color: var(--m08-muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.plannerCard p + p {
+  margin-top: 0.6rem;
+}
+
+.plannerCard ul,
+.plannerCard ol {
+  padding-left: 1.15rem;
+}
+
+.plannerCard li + li {
+  margin-top: 0.4rem;
+}
+
+.plannerCardSafety {
+  background: #fff1e6;
+}
+
+.consent {
+  align-items: flex-start;
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+}
+
+.consent input {
+  accent-color: var(--m08-accent);
+  flex: 0 0 auto;
+  height: 1.1rem;
+  margin-top: 0.1rem;
+  width: 1.1rem;
+}
+
+.consent span {
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.proposalButton {
+  background: var(--m08-accent);
+  border-radius: 0.8rem;
+  color: #fff;
+  font-weight: 800;
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  width: 100%;
+}
+
+.proposalButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.proposalStatus {
+  margin: 0.65rem 0 0;
+}
+
+.resetButton:focus-visible,
+.modeButton:focus-visible,
+.recipeButton:focus-visible,
+.ingredientButton:focus-visible,
+.proposalButton:focus-visible,
+.consent input:focus-visible {
+  outline: 3px solid #f1b65e;
+  outline-offset: 3px;
+}
+
+@media (min-width: 720px) {
+  .workspace {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  }
+
+  .recipeGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .plannerGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .plannerCardSafety {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 980px) {
+  .plannerGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .plannerCardSafety {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recipeButton {
+    transition: none;
+  }
+
+  .recipeButton:hover,
+  .recipeButton:focus-visible,
+  .recipeButtonActive {
+    transform: none;
+  }
+}

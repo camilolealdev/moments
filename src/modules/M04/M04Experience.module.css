@@ -1,0 +1,350 @@
+.module {
+  --m04-cream: #fff5e5;
+  --m04-surface: #fffaf3;
+  --m04-ink: #253d33;
+  --m04-accent: #e9838c;
+  --m04-accent-dark: #b74f67;
+  --m04-gold: #f0b45b;
+  --m04-line: #253d3330;
+  display: grid;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  color: var(--m04-ink);
+}
+
+.sceneCard,
+.detailsCard,
+.plannerCard {
+  border: 1px solid var(--m04-line);
+  background: var(--m04-surface);
+  box-shadow: 0 20px 60px #253d3310;
+}
+
+.sceneCard {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  overflow: hidden;
+  padding: clamp(1rem, 4vw, 2rem);
+  border-radius: 2rem;
+  background:
+    radial-gradient(circle at 50% 32%, #ffffffc4 0 16%, transparent 42%),
+    #f9eee2;
+  text-align: center;
+}
+
+.sceneHeader {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: center;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  opacity: 0.58;
+}
+
+.sceneTitle {
+  max-width: 28rem;
+  margin: 0;
+  font-size: clamp(1.35rem, 5vw, 2.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+}
+
+.sceneTitle em {
+  color: var(--m04-accent-dark);
+  font-style: normal;
+}
+
+.sceneSvg {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.sceneCaption {
+  min-height: 2.7rem;
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.45;
+  font-weight: 750;
+}
+
+.fallback {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border-radius: 1rem;
+  background: #ffffff91;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.sceneControls {
+  display: grid;
+  gap: 0.7rem;
+  justify-items: center;
+}
+
+.button {
+  min-height: 2.8rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75rem 1rem;
+  color: var(--m04-cream);
+  background: var(--m04-ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 850;
+  transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+}
+
+.button:hover:not(:disabled),
+.button:focus-visible:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px #253d3330;
+}
+
+.button:focus-visible,
+.checkbox:focus-visible + .checkLabel {
+  outline: 3px solid #f0b45b;
+  outline-offset: 3px;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+
+.resetButton {
+  border: 0;
+  padding: 0.2rem;
+  color: var(--m04-ink);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+
+.status {
+  min-height: 1.3rem;
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.detailsCard {
+  display: grid;
+  gap: 1.15rem;
+  padding: clamp(1.1rem, 4vw, 2rem);
+  border-radius: 2rem;
+}
+
+.detailsHeading {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.detailsHeading h3 {
+  margin: 0;
+  font-size: clamp(1.8rem, 5vw, 3.4rem);
+  line-height: 0.92;
+  letter-spacing: -0.075em;
+}
+
+.detailsHeading h3 em {
+  color: var(--m04-accent-dark);
+  font-style: normal;
+}
+
+.lede {
+  max-width: 42rem;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  opacity: 0.78;
+}
+
+.consentList {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.consentLegend {
+  margin-bottom: 0.1rem;
+  font-size: 0.77rem;
+  font-weight: 900;
+}
+
+.consentItem {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.7rem;
+  align-items: start;
+  padding: 0.85rem 0.9rem;
+  border: 1px solid var(--m04-line);
+  border-radius: 1rem;
+  background: #ffffff8c;
+  cursor: pointer;
+  font-size: 0.77rem;
+  line-height: 1.4;
+}
+
+.checkbox {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0.08rem 0 0;
+  accent-color: var(--m04-accent-dark);
+}
+
+.checkLabel {
+  border-radius: 0.25rem;
+}
+
+.consentNote {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  opacity: 0.7;
+}
+
+.plannerCard {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 1.25rem;
+  background: #fff9f1;
+}
+
+.plannerHeader {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.plannerHeader h4 {
+  margin: 0;
+  font-size: 1.6rem;
+  letter-spacing: -0.06em;
+}
+
+.duration {
+  width: fit-content;
+  padding: 0.45rem 0.65rem;
+  border-radius: 999px;
+  background: #f0b45b55;
+  font-size: 0.68rem;
+  font-weight: 900;
+}
+
+.plannerGrid {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+
+.plannerGrid section {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.plannerGrid h5 {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.plannerGrid ul,
+.plannerGrid p {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.plannerGrid ul {
+  padding-left: 1.1rem;
+}
+
+.plannerGrid li + li {
+  margin-top: 0.25rem;
+}
+
+.plannerDetails {
+  border-top: 1px solid var(--m04-line);
+  padding-top: 0.85rem;
+}
+
+.plannerDetails summary {
+  cursor: pointer;
+  font-size: 0.77rem;
+  font-weight: 900;
+}
+
+.plannerDetailsGrid {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+
+.plannerDetailsGrid section {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.plannerDetailsGrid h5,
+.plannerDetailsGrid p {
+  margin: 0;
+}
+
+.plannerDetailsGrid h5 {
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.plannerDetailsGrid p {
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 760px) {
+  .module {
+    grid-template-columns: minmax(0, 1.05fr) minmax(20rem, 0.95fr);
+    align-items: start;
+  }
+
+  .sceneCard {
+    position: sticky;
+    top: 1.25rem;
+  }
+
+  .detailsCard {
+    min-width: 0;
+  }
+
+  .plannerGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition-duration: 1ms;
+  }
+}
