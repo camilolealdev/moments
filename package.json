@@ -5,12 +5,16 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "npm run preview:static",
+    "preview:static": "node scripts/serve-out.mjs",
     "lint": "next lint",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": "24.x"
   },
   "dependencies": {
     "gsap": "^3.13.0",

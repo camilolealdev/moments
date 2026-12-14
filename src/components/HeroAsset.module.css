@@ -1,0 +1,12 @@
+.image {
+  width: min(560px, 100%);
+  height: auto;
+  filter: drop-shadow(0 24px 10px #253d3318);
+  animation: float 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    animation: none;
+  }
+}

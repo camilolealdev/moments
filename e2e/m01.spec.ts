@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 test("M01 can be personalized and requested locally", async ({ page }) => {
   await page.goto("/#m01");
   await expect(page.getByRole("heading", { name: /Hay regalos que no caben/i })).toBeVisible();
+  await expect(page.locator('img[src*="momentitos-hero.png"]')).toBeVisible();
   const m01CardLink = page.getByRole("link", { name: "Abrir experiencia →" }).first();
   await expect(m01CardLink).toHaveAttribute("href", /modulos\/\?module=M01/);
   await page.getByLabel("De parte de", { exact: true }).fill("Ana");
