@@ -1,5 +1,6 @@
 "use client";
 
+import { useMomentitoSession } from "../../store/useMomentitoSession";
 import { gsap } from "gsap";
 import { useEffect, useId, useRef, useState, type CSSProperties, type RefObject } from "react";
 import styles from "./M09Experience.module.css";
@@ -115,7 +116,16 @@ function LabeledInput({
 }
 
 export function M09Experience() {
-  const [draft, setDraft] = useState<M09TicketDraft>(initialDraft);
+  const saved = useMomentitoSession((state) => state.saved.M09);
+  const saveCinema = useMomentitoSession((state) => state.saveCinema);
+  const [draft, setDraft] = useState<M09TicketDraft>(() => ({
+    ...initialDraft,
+    from: saved?.sender ?? "",
+    to: saved?.recipient ?? "",
+    title: saved?.cinema?.title ?? "",
+    mode: saved?.cinema?.mode ?? "theater",
+    note: saved?.dedication ?? "",
+  }));
   const [curtainsOpen, setCurtainsOpen] = useState(false);
   const [consented, setConsented] = useState(false);
   const [ready, setReady] = useState(false);
@@ -181,6 +191,12 @@ export function M09Experience() {
 
   const prepareInvite = () => {
     if (!personalized || !curtainsOpen || !consented) return;
+    saveCinema({
+      sender: normalizeM09Text(draft.from, M09_FIELD_LIMITS.name),
+      recipient: normalizeM09Text(draft.to, M09_FIELD_LIMITS.name),
+      dedication: normalizeM09Text(draft.note),
+      cinema: { title: normalizeM09Text(draft.title, M09_FIELD_LIMITS.title), mode: draft.mode },
+    });
     setReady(true);
   };
 
@@ -211,19 +227,19 @@ export function M09Experience() {
         <div className={styles.sectionHeading}>
           <p className={styles.eyebrow}>Personaliza la invitación</p>
           <h3>Una función elegida entre los dos.</h3>
-          <p id={`${titleId}-intro`}>Las entradas son simbólicas: no compran, reservan ni confirman una función real.</p>
+          <p id={`${titleId}-intro`}>Al guardar, los nombres, la película y el mensaje quedan en este navegador. Las entradas son simbólicas.</p>
         </div>
 
         <div className={styles.formGrid}>
-          <LabeledInput id={`m09-from-${instanceId}`} label="De parte de" value={draft.from} maxLength={M09_FIELD_LIMITS.name} placeholder="Tu nombre" onChange={(value) => updateDraft("from", normalizeM09Text(value, M09_FIELD_LIMITS.name))} />
-          <LabeledInput id={`m09-to-${instanceId}`} label="Para" value={draft.to} maxLength={M09_FIELD_LIMITS.name} placeholder="Nombre de quien recibe" onChange={(value) => updateDraft("to", normalizeM09Text(value, M09_FIELD_LIMITS.name))} />
-          <LabeledInput id={`m09-film-${instanceId}`} label="Película o idea de película" value={draft.title} maxLength={M09_FIELD_LIMITS.title} placeholder="La elegimos juntos" onChange={(value) => updateDraft("title", normalizeM09Text(value, M09_FIELD_LIMITS.title))} />
-          <LabeledInput id={`m09-city-${instanceId}`} label="Ciudad (solo para buscar cartelera)" value={draft.city} maxLength={M09_FIELD_LIMITS.city} placeholder="Opcional" onChange={(value) => updateDraft("city", normalizeM09Text(value, M09_FIELD_LIMITS.city))} />
+          <LabeledInput id={`m09-from-${instanceId}`} label="De parte de" value={draft.from} maxLength={M09_FIELD_LIMITS.name} placeholder="Tu nombre" onChange={(value) => updateDraft("from", value)} />
+          <LabeledInput id={`m09-to-${instanceId}`} label="Para" value={draft.to} maxLength={M09_FIELD_LIMITS.name} placeholder="Nombre de quien recibe" onChange={(value) => updateDraft("to", value)} />
+          <LabeledInput id={`m09-film-${instanceId}`} label="Película o idea de película" value={draft.title} maxLength={M09_FIELD_LIMITS.title} placeholder="La elegimos juntos" onChange={(value) => updateDraft("title", value)} />
+          <LabeledInput id={`m09-city-${instanceId}`} label="Ciudad (solo para buscar cartelera)" value={draft.city} maxLength={M09_FIELD_LIMITS.city} placeholder="Opcional" onChange={(value) => updateDraft("city", value)} />
         </div>
 
         <label className={styles.fieldLabel} htmlFor={`m09-note-${instanceId}`}>
           <span>Dedicatoria</span>
-          <textarea id={`m09-note-${instanceId}`} className={styles.textarea} rows={3} maxLength={M09_FIELD_LIMITS.note} value={draft.note} placeholder="Hasta los créditos, sin afán…" onChange={(event) => updateDraft("note", normalizeM09Text(event.target.value, M09_FIELD_LIMITS.note))} />
+          <textarea id={`m09-note-${instanceId}`} className={styles.textarea} rows={3} maxLength={M09_FIELD_LIMITS.note} value={draft.note} placeholder="Hasta los créditos, sin afán…" onChange={(event) => updateDraft("note", event.target.value)} />
         </label>
 
         <fieldset className={styles.modeFieldset}>
@@ -257,9 +273,9 @@ export function M09Experience() {
           <span>Confirmo que preguntaré antes de fijar la función y que la otra persona puede cambiar la película, elegir casa o decir que no.</span>
         </label>
         <button className={styles.prepareButton} type="button" disabled={!personalized || !curtainsOpen || !consented} onClick={prepareInvite}>
-          {ready ? "Invitación lista en esta sesión ✓" : "Dejar lista la invitación"}
+          {ready ? "Invitación guardada aquí ✓" : "Guardar invitación local"}
         </button>
-        {ready && <p className={styles.localNotice} role="status"><strong>Acuerdo local:</strong> {getM09TicketCopy(draft)} {draft.note ? `“${normalizeM09Text(draft.note, M09_FIELD_LIMITS.note)}”` : ""} No se creó una reserva ni se contactó a un cine.</p>}
+        {ready && <p className={styles.localNotice} role="status"><strong>Simulación local.</strong> {getM09TicketCopy(draft)} {draft.note ? `“${normalizeM09Text(draft.note, M09_FIELD_LIMITS.note)}”` : ""} No se creó una reserva ni se contactó a un cine.</p>}
       </div>
 
       <aside className={styles.planner} aria-labelledby={plannerId}>

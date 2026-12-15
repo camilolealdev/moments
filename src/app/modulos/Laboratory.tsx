@@ -139,7 +139,9 @@ export function Laboratory({ experiences }: { experiences: ExperienceManifest[] 
             <SceneBoundary key={selected.id}>
               <Suspense fallback={<p role="status">Preparando tu momentito…</p>}>
                 <div className={styles.experienceFrame} data-scene={selected.id}><Scene /></div>
-                {selected.id !== "M01" && <MomentitoCommitBar moduleId={selected.id} title={selected.title} />}
+                {selected.id !== "M01" && selected.id !== "M09" && (
+                  <MomentitoCommitBar moduleId={selected.id} title={selected.title} />
+                )}
               </Suspense>
             </SceneBoundary>
           ) : selectedId !== null && (

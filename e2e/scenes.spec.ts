@@ -50,10 +50,22 @@ const interactions: Record<string, (scene: Locator) => Promise<void>> = {
     await expect(scene.getByText(/Acuerdo local/).first()).toBeVisible();
   },
   async M09(scene) {
-    await personalize(scene);
-    await scene.getByLabel(/Película o idea/).fill("Una aventura");
-    await scene.getByRole("button", { name: "Abrir las cortinas" }).click();
-    await expect(scene.getByRole("button", { name: /Cortinas abiertas/ })).toBeVisible();
+    await test.step("Personalizar las entradas", async () => {
+      await personalize(scene);
+      await scene.getByRole("textbox", { name: /Película o idea/ }).fill("Una aventura");
+      await scene.getByRole("textbox", { name: "Dedicatoria" }).fill("Nos vemos el viernes");
+    });
+    await test.step("Revelar y guardar la invitación con consentimiento", async () => {
+      const open = scene.getByRole("button", { name: "Abrir las cortinas" });
+      await expect(open).toBeEnabled();
+      await open.click();
+      await expect(scene.getByRole("button", { name: /Cortinas abiertas/ })).toBeVisible();
+      const save = scene.getByRole("button", { name: "Guardar invitación local" });
+      await expect(save).toBeDisabled();
+      await scene.getByRole("checkbox").check();
+      await save.click();
+      await expect(scene.getByRole("status").filter({ hasText: "Simulación local" })).toContainText("Una aventura");
+    });
   },
   async M10(scene) {
     await scene.getByRole("button", { name: /Despejar el escritorio/ }).click();
@@ -103,6 +115,14 @@ for (let n = 2; n <= 24; n++) {
     const scene = page.locator("[data-scene=" + id + "]");
     await expect(scene).toBeVisible();
     await interactions[id](scene);
+    if (id === "M09") {
+      await page.reload();
+      await expect(page.getByLabel("De parte de", { exact: true })).toHaveValue("Ana");
+      await expect(scene.getByRole("textbox", { name: /Película o idea/ })).toHaveValue("Una aventura");
+      await expect(scene.getByRole("textbox", { name: "Dedicatoria" })).toHaveValue("Nos vemos el viernes");
+      await expect(scene.getByRole("checkbox")).not.toBeChecked();
+      return;
+    }
     const bar = page.getByRole("region", { name: /^Dedicatoria y redención/ });
     await personalize(bar);
     await bar.getByRole("checkbox").check();

@@ -11,6 +11,7 @@ export type SavedMomentito = {
   consent: boolean;
   status: "draft" | "requested";
   savedAt: string;
+  cinema?: { title: string; mode: "home" | "theater" };
 };
 
 type MomentitoSessionState = {
@@ -24,6 +25,9 @@ type MomentitoSessionState = {
   setField: (field: MomentitoDraftField, value: string) => void;
   setConsent: (consent: boolean) => void;
   requestMomentito: (moduleId: string) => void;
+  saveCinema: (card: Pick<SavedMomentito, "sender" | "recipient" | "dedication"> & {
+    cinema: NonNullable<SavedMomentito["cinema"]>;
+  }) => void;
   resetCurrent: () => void;
 };
 
@@ -53,6 +57,12 @@ export const useMomentitoSession = create<MomentitoSessionState>()(
         }),
       setField: (field, value) => set({ [field]: value }),
       setConsent: (consent) => set({ consent }),
+      saveCinema: (card) => set((state) => ({
+        saved: {
+          ...state.saved,
+          M09: { ...card, moduleId: "M09", consent: true, status: "requested", savedAt: new Date().toISOString() },
+        },
+      })),
       requestMomentito: (moduleId) =>
         set((state) => ({
           saved: {
