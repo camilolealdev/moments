@@ -1,0 +1,23 @@
+.layout,.empty{width:min(1080px,92%);margin:0 auto;padding:115px 0 70px;overflow-wrap:anywhere}
+.layout{display:grid;gap:clamp(24px,5vw,72px);align-items:start}
+.layout>*{min-width:0}
+.paper,.empty{text-align:center}
+.paper{background:linear-gradient(#fff9ee,#fff) padding-box,repeating-linear-gradient(45deg,#bf3546 0 13px,#fff5df 13px 26px,#367260 26px 39px,#fff5df 39px 52px) border-box;border:8px solid transparent;padding:clamp(18px,4vw,42px);border-radius:32px;box-shadow:0 16px 36px #55341614}
+.paper svg{margin:14px auto 0;display:block}
+.paper h1{font-size:clamp(2.3rem,4.2vw,4rem);line-height:.96;letter-spacing:-.06em;color:var(--accent);margin:.4em auto}
+.paper blockquote{font:italic 1.35rem/1.45 Georgia,serif;margin:24px 0;white-space:pre-wrap}
+.plan{border-top:2px dashed #d6c8b5;margin-top:25px;padding-top:22px;text-align:left}
+.plan p{white-space:pre-wrap}
+.plan a,.panel summary{text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:700;font-size:.9rem}
+.layout p{line-height:1.5}
+.panel{padding:1rem 0}
+.panel h2{font-size:clamp(2rem,3.7vw,3rem);letter-spacing:-.055em;line-height:1;margin:12px 0}
+.badge{width:fit-content;font-weight:800;border-radius:22px;padding:6px 14px;background:#d9ead7}
+.panel aside{background:#ffffffa3;border:1px solid var(--line);padding:18px;border-radius:22px;margin:20px 0}
+.panel aside p{margin:.45rem 0 .8rem}
+.panel label,.panel small{display:block;font-size:.87rem;line-height:1.55;margin:18px 0}
+.panel input{width:100%;border:1px solid #75685d;background:white;border-radius:14px;padding:12px;margin-top:8px;color:inherit;font-size:1rem}
+.panel ol{padding-left:18px;line-height:1.7;font-size:.85rem}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.panel button{min-height:44px}
+@media(min-width:800px){.layout{grid-template-columns:1.05fr 1fr}}

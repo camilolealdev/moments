@@ -1,6 +1,7 @@
 "use client";
 
 import { useMomentitoSession } from "../../store/useMomentitoSession";
+import { PrivateCardLink, privateMessageLimit } from "../../components/PrivateCardLink";
 import { gsap } from "gsap";
 import { useEffect, useId, useRef, useState, type CSSProperties, type RefObject } from "react";
 import styles from "./M09Experience.module.css";
@@ -139,6 +140,8 @@ export function M09Experience() {
   const personalized = isM09Personalized(draft);
   const semanticState = getM09SemanticState({ personalized, curtainsOpen, mode: draft.mode, consented, ready });
   const searchUrl = buildM09CinemaSearchUrl(draft.city);
+  const modeLabel = M09_MODES.find((mode) => mode.id === draft.mode)?.label;
+  const film = normalizeM09Text(draft.title, M09_FIELD_LIMITS.title) || "Película por elegir";
   const style = { "--m09-accent": m09Manifest.palette.accent } as CSSProperties;
 
   useEffect(() => {
@@ -194,7 +197,7 @@ export function M09Experience() {
     saveCinema({
       sender: normalizeM09Text(draft.from, M09_FIELD_LIMITS.name),
       recipient: normalizeM09Text(draft.to, M09_FIELD_LIMITS.name),
-      dedication: normalizeM09Text(draft.note),
+      dedication: normalizeM09Text(draft.note, privateMessageLimit),
       cinema: { title: normalizeM09Text(draft.title, M09_FIELD_LIMITS.title), mode: draft.mode },
     });
     setReady(true);
@@ -239,7 +242,7 @@ export function M09Experience() {
 
         <label className={styles.fieldLabel} htmlFor={`m09-note-${instanceId}`}>
           <span>Dedicatoria</span>
-          <textarea id={`m09-note-${instanceId}`} className={styles.textarea} rows={3} maxLength={M09_FIELD_LIMITS.note} value={draft.note} placeholder="Hasta los créditos, sin afán…" onChange={(event) => updateDraft("note", event.target.value)} />
+          <textarea id={`m09-note-${instanceId}`} className={styles.textarea} rows={3} maxLength={privateMessageLimit} value={draft.note} placeholder="Hasta los créditos, sin afán…" onChange={(event) => updateDraft("note", event.target.value)} />
         </label>
 
         <fieldset className={styles.modeFieldset}>
@@ -275,7 +278,11 @@ export function M09Experience() {
         <button className={styles.prepareButton} type="button" disabled={!personalized || !curtainsOpen || !consented} onClick={prepareInvite}>
           {ready ? "Invitación guardada aquí ✓" : "Guardar invitación local"}
         </button>
-        {ready && <p className={styles.localNotice} role="status"><strong>Simulación local.</strong> {getM09TicketCopy(draft)} {draft.note ? `“${normalizeM09Text(draft.note, M09_FIELD_LIMITS.note)}”` : ""} No se creó una reserva ni se contactó a un cine.</p>}
+        {ready && <p className={styles.localNotice} role="status"><strong>Simulación local.</strong> {getM09TicketCopy(draft)} {draft.note ? `“${normalizeM09Text(draft.note, privateMessageLimit)}”` : ""} No se creó una reserva ni se contactó a un cine.</p>}
+        <PrivateCardLink moduleId={m09Manifest.id} draft={{
+          sender: draft.from, recipient: draft.to, message: draft.note,
+          plan: `${modeLabel ?? m09Manifest.title} · ${film}`,
+        }} />
       </div>
 
       <aside className={styles.planner} aria-labelledby={plannerId}>

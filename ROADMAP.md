@@ -14,12 +14,12 @@
 ## Próximo
 
 1. Realizar [sesiones con personas voluntarias](docs/pruebas-con-personas.md) y validar la comprensión de la simulación. `ready` indica disponibilidad para la demo local.
-2. Backend de tarjetas privadas y redenciones transaccionales.
-3. Neon + Drizzle, autenticación del remitente y auditoría de redenciones.
+2. Definir retención de tarjetas y recuperación de acceso.
+3. Evaluar cuentas y notificaciones opcionales.
 4. Considerar GLB y texturas Soft Clay si una interacción mejora de forma medible con 3D.
 
 ## Riesgos controlados
 
-- Los nombres y dedicatorias son datos de usuario: falta persistencia segura.
+- La creación explícita guarda nombres, plan y dedicatoria en Neon. Ver [control de acceso](docs/adr/0003-tarjetas-privadas.md).
 - Google Maps se abre por URL, no confirma disponibilidad de cafeterías.
-- El cupón actual es una simulación local y no debe venderse como redención real.
+- Las pruebas de las escenas se guardan localmente. El enlace privado registra un canje personal por tarjeta.

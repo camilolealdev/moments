@@ -1,0 +1,42 @@
+.panel {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.panel p {
+  margin: 0;
+  max-width: 64ch;
+  font-size: .85rem;
+  line-height: 1.5;
+}
+
+.panel p a {
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 24px;
+  background: var(--accent);
+  color: white;
+  font-size: .95rem;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  scroll-margin-block: 24px;
+}
+
+.link:hover {
+  background: var(--ink);
+}

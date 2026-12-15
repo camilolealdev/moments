@@ -19,6 +19,7 @@
 .moduleButtonActive{background:var(--ink);color:var(--cream)}
 .moduleButtonActive span:first-child{opacity:1}
 .stage{min-width:0}
+.jump{min-height:44px;margin:0 0 12px;padding:0 4px;background:transparent;border:0;color:var(--accent);font-weight:800;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .stageHeading{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin-bottom:18px}
 .stageHeading h2{font-size:clamp(2.4rem,5vw,5.5rem);line-height:.88;letter-spacing:-.08em;margin:0 0 12px}
 .stageHeading p:not(.kicker){font-size:1rem;opacity:.75;margin:0}

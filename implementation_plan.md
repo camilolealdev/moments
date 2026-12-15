@@ -20,3 +20,10 @@
 - [ ] Registrar observaciones de participantes reales según el guion de prueba.
 
 Las pruebas automatizadas y sus límites se documentan en [verificación](docs/verification.md).
+
+## Recorrido privado
+
+- [x] Formulario y vista previa para la colección completa.
+- [x] Enlaces distintos para regalar y administrar.
+- [x] Solicitud, aprobación y cierre persistentes bajo [los criterios de canje](.speckit/specs/tarjeta-privada.md).
+- [x] Pruebas automatizadas de permisos y de dos navegadores.

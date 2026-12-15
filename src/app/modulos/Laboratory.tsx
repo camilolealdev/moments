@@ -8,7 +8,10 @@ import { useMomentitoSession } from "@/store/useMomentitoSession";
 import styles from "./page.module.css";
 
 const scenes: Record<string, ComponentType> = {
-  M01: lazy(() => import("@/components/M01Experience").then((m) => ({ default: m.M01Experience }))),
+  M01: lazy(async () => {
+    const { M01Experience } = await import("@/components/M01Experience");
+    return { default: function CoffeeLab() { return <M01Experience inLaboratory />; } };
+  }),
   M02: lazy(() => import("@/modules/M02/M02Experience").then((m) => ({ default: m.M02Experience }))),
   M03: lazy(() => import("@/modules/M03/M03Experience").then((m) => ({ default: m.M03Experience }))),
   M04: lazy(() => import("@/modules/M04/M04Experience").then((m) => ({ default: m.M04Experience }))),
@@ -100,7 +103,7 @@ export function Laboratory({ experiences }: { experiences: ExperienceManifest[] 
         <div>
           <p className={styles.kicker}>Colección · {experiences.length} tarjetas</p>
           <h1>Escoge un momentito<br /><em>y hazlo suceder.</em></h1>
-          <p className={styles.intro}>Explora el plan y escribe tu dedicatoria. Las solicitudes se simulan en este navegador. No se envían mensajes ni se hacen reservas o cobros.</p>
+          <p className={styles.intro}>Prueba la escena y escribe tu dedicatoria. Las solicitudes locales son simulaciones. Para compartir la tarjeta, elige «Enviar por enlace privado». Aquí no se envían mensajes ni se hacen reservas o cobros.</p>
         </div>
         <Link className={styles.backLink} href="/#catalogo" prefetch={false}>← Volver a la colección</Link>
       </header>
@@ -138,6 +141,9 @@ export function Laboratory({ experiences }: { experiences: ExperienceManifest[] 
           {selected && Scene ? (
             <SceneBoundary key={selected.id}>
               <Suspense fallback={<p role="status">Preparando tu momentito…</p>}>
+                <button className={styles.jump} type="button" onClick={() => document.getElementById("envio-privado")?.focus()}>
+                  Ir al envío privado ↓
+                </button>
                 <div className={styles.experienceFrame} data-scene={selected.id}><Scene /></div>
                 {selected.id !== "M01" && selected.id !== "M09" && (
                   <MomentitoCommitBar moduleId={selected.id} title={selected.title} />
