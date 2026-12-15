@@ -83,7 +83,7 @@ export const M08_MODE_COPY: Record<M08PlannerMode, { label: string; description:
 export const m08Manifest: ModuleManifest = assertModuleManifest({
   id: "M08",
   title: "Mi cocina, tu plato favorito",
-  status: "planned",
+  status: "ready",
   category: "Cuidado",
   scene: "food",
   copy: {

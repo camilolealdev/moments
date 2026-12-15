@@ -10,8 +10,9 @@ import {
 } from "./manifest";
 
 describe("M19 — Te enseño mi pequeño superpoder", () => {
-  it("expone un manifest planned con una escena y aceptación completas", () => {
-    expect(m19Manifest.status).toBe("planned");
+  it("queda listo para la demo local con una escena y aceptación completas", () => {
+    expect(m19Manifest.status).toBe("ready");
+    expect(m19Manifest.acceptance.join(" ")).toContain("demo local sin redención real");
     expect(m19Manifest.scene).toBe("custom");
     expect(m19Manifest.sceneContract.semanticStates).toContain("consent-revoked");
     expect(m19Manifest.sceneContract.semanticStates).toContain("reduced-motion");
@@ -38,6 +39,8 @@ describe("M19 — Te enseño mi pequeño superpoder", () => {
 
   it("mantiene el progreso de pasos ordenado y cierra solo al completarlos", () => {
     const skill = getM19Skill("paper-star");
+    expect(toggleM19Step([], -1)).toEqual([]);
+    expect(canCompleteM19({ skill, completedSteps: [0, 0, 2], consent: true, phase: "practicing" })).toBe(false);
     expect(toggleM19Step([], 1)).toEqual([1]);
     expect(toggleM19Step([1, 2], 1)).toEqual([2]);
     expect(canCompleteM19({ skill, completedSteps: [0, 1], consent: true, phase: "practicing" })).toBe(false);

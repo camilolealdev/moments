@@ -174,7 +174,7 @@ export function M07Experience() {
             <h2 className={styles.sceneTitle} id="m07-title">La última porción es tuya.</h2>
             <p className={styles.sceneHint}>Miga no decide por la otra persona: acompaña la porción que elija y espera un sí claro.</p>
           </div>
-          <div className={styles.characterBadge} aria-label="Miga, personaje que acompaña el reparto"><Miga /></div>
+          <div className={styles.characterBadge} role="img" aria-label="Miga, personaje que acompaña el reparto"><Miga /></div>
         </div>
         <div className={styles.sceneCanvas}>
           <PortionScene selectedPortion={selectedPortion} prepared={prepared} portionRef={portionRef} migaRef={migaRef} gradientId={gradientId} />
@@ -259,8 +259,8 @@ export function M07Experience() {
             <dl className={styles.plannerBlock}><dt>Consentimiento</dt><dd>{manifest.planner.consent}</dd></dl>
           </div>
         </details>
-        <span className={styles.stateTag}>Estado de catálogo: {manifest.status}</span>
-        <p className={styles.finePrint}>M07 permanece en planificación hasta integrarse en el catálogo y contar con una frontera de redención real. No inventa horarios, precios, negocios ni disponibilidad.</p>
+        <span className={styles.stateTag}>Invitación local</span>
+        <p className={styles.finePrint}>Acuerden qué van a compartir y revisen juntos los ingredientes. Esta invitación no hace reservas ni compras.</p>
       </aside>
     </section>
   );

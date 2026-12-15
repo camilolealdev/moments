@@ -82,7 +82,7 @@ export function getM16SemanticState(input: {
 export const m16Manifest: ModuleManifest = assertModuleManifest({
   id: "M16",
   title: "Hoy no tienes que hacerte el fuerte",
-  status: "planned",
+  status: "ready",
   category: "Cuidado",
   scene: "hug",
   copy: {

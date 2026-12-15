@@ -10,3 +10,13 @@
 - [x] 8. Delegar M02–M24: una carpeta aislada por módulo con componente, manifest, CSS y pruebas.
 - [x] 9. Integrar manifests M02–M24 y laboratorio seleccionable `/modulos/`.
 - [x] 10. Registrar resultados, riesgos de backend y siguiente fase de producto.
+
+## Ampliación de la colección local
+
+- [x] Unificar títulos y estado de las 24 tarjetas con los manifiestos validados.
+- [x] Cargar la escena seleccionada por separado y conservar el historial.
+- [x] Incorporar filtros, recuperación ante errores, metadatos, personajes SVG, iconos y tarjeta social.
+- [x] Automatizar lint, tipos, pruebas, exportación y revisión de accesibilidad en CI.
+- [ ] Registrar observaciones de participantes reales según el guion de prueba.
+
+Las pruebas automatizadas y sus límites se documentan en [verificación](docs/verification.md).

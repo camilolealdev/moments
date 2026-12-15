@@ -135,7 +135,7 @@ export function getM17SemanticState(input: {
 export const m17Manifest: ModuleManifest = assertModuleManifest({
   id: "M17",
   title: "Esa tarea que nadie quiere hacer",
-  status: "planned",
+  status: "ready",
   category: "Ayuda",
   scene: "help",
   copy: {

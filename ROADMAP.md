@@ -7,15 +7,16 @@
 - M01 funcional con personalización, escena SVG, planner, links seguros y redención simulada.
 - M02–M24 construidos por agentes aislados, cada uno con escena React, personajes SVG, animación/reduced-motion, planner, consentimiento, manifest y pruebas Vitest.
 - Registro de manifests de M02–M24 y laboratorio local `/modulos/` para seleccionar y probar las 24 experiencias.
-- Verificación automatizada: typecheck limpio, 24 archivos de módulo y 108 tests pasando, build estático exitoso.
+- Colección de 24 tarjetas disponibles para la demo local, filtros interactivos, escenas bajo demanda, navegación recuperable y una guía por tarjeta.
+- Momo, Nubi, Pipo y Miga en SVG, iconos móviles y vista previa social.
+- Integración continua de lint, tipos, Vitest, exportación y Playwright para móvil y escritorio. Ver [evidencia](docs/verification.md).
 
 ## Próximo
 
-1. Convertir módulos prioritarios de `planned` a `ready` después de pruebas de usuario y definición de redención.
+1. Realizar [sesiones con personas voluntarias](docs/pruebas-con-personas.md) y validar la comprensión de la simulación. `ready` indica disponibilidad para la demo local.
 2. Backend de tarjetas privadas y redenciones transaccionales.
-3. Carga dinámica del laboratorio para reducir el primer bundle de la ruta `/modulos/`.
-4. Assets vectoriales/GLB definitivos de Momo y amigos; Rive/Three cuando aporten valor medible.
-5. Neon + Drizzle, autenticación del remitente y auditoría de redenciones.
+3. Neon + Drizzle, autenticación del remitente y auditoría de redenciones.
+4. Considerar GLB y texturas Soft Clay si una interacción mejora de forma medible con 3D.
 
 ## Riesgos controlados
 

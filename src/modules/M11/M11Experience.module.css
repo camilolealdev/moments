@@ -1,8 +1,10 @@
 .root {
-  --m11-accent: #d15d76;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  --m11-accent: #ac395a;
   --m11-accent-dark: #913b58;
   --m11-ink: #3b2b37;
-  --m11-muted: #745966;
+  --m11-muted: #674d5a;
   --m11-surface: #fff2ef;
   --m11-card: rgba(255, 255, 255, 0.78);
   --m11-line: rgba(59, 43, 55, 0.14);
@@ -79,6 +81,7 @@
 .plannerHeading,
 .boardHeader,
 .promptTopline {
+  flex-wrap: wrap;
   align-items: center;
   display: flex;
   gap: 0.75rem;
@@ -124,12 +127,12 @@
   align-items: center;
   display: grid;
   gap: 0.6rem;
-  grid-template-columns: minmax(110px, 0.9fr) minmax(150px, 1.1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
   min-height: 290px;
 }
 
 .momoWrap { text-align: center; }
-.momo { display: block; height: 220px; margin: 0 auto; overflow: visible; width: min(230px, 52vw); }
+.momo { display: block; height: 220px; margin: 0 auto; overflow: visible; width: min(230px, 100%); }
 .momoBody,
 .momoHead { fill: #f5e4bf; stroke: var(--m11-ink); stroke-linejoin: round; stroke-width: 3; }
 .momoScarf { fill: #c84e66; stroke: var(--m11-ink); stroke-width: 2.5; }
@@ -145,6 +148,7 @@
 .pieceSlot { align-items: center; display: flex; flex-direction: column; gap: 0.25rem; min-height: 88px; }
 .pieceLabel { color: var(--m11-muted); font-size: 0.68rem; font-weight: 800; text-transform: uppercase; }
 .pathLine { align-items: center; display: flex; gap: 0.3rem; justify-content: center; margin: 0.15rem 0; }
+.pathLine span[data-filled="true"] { background: var(--m11-accent-dark); transform: scale(1.35); }
 .pathLine span { background: #efadba; border-radius: 50%; height: 0.38rem; width: 0.38rem; }
 
 .die { height: 68px; perspective: 260px; width: 68px; }
@@ -211,20 +215,20 @@
 .secondaryButton,
 .nextButton { border: 0; cursor: pointer; font: inherit; }
 .textButton { background: transparent; color: var(--m11-accent-dark); font-size: 0.78rem; font-weight: 800; padding: 0.4rem; text-decoration: underline; }
-.textButton:disabled { cursor: not-allowed; opacity: 0.45; }
+.textButton:disabled { cursor: not-allowed; opacity: 0.9; }
 
-.configGrid { display: grid; gap: 0.7rem; grid-template-columns: repeat(2, 1fr); }
+.configGrid { display: grid; gap: 0.7rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
 .selectLabel { color: var(--m11-muted); display: grid; font-size: 0.78rem; font-weight: 800; gap: 0.35rem; }
-.selectLabel select { background: #fff; border: 1px solid var(--m11-line); border-radius: 0.75rem; color: var(--m11-ink); font: inherit; padding: 0.7rem 0.65rem; }
-.selectLabel select:disabled { opacity: 0.7; }
-.modeFieldset { border: 0; margin: 1rem 0 0; padding: 0; }
+.selectLabel select { min-width: 0; max-width: 100%; background: #fff; border: 1px solid var(--m11-muted); border-radius: 0.75rem; color: var(--m11-ink); font: inherit; padding: 0.7rem 0.65rem; }
+.selectLabel select:disabled { opacity: 0.9; }
+.modeFieldset { min-width: 0; border: 0; margin: 1rem 0 0; padding: 0; }
 .modeFieldset legend { color: var(--m11-muted); font-size: 0.78rem; font-weight: 800; margin-bottom: 0.4rem; }
 .modePicker,
 .plannerModePicker { display: grid; gap: 0.45rem; grid-template-columns: repeat(2, 1fr); }
 .plannerModePicker { grid-template-columns: repeat(3, 1fr); margin-top: 1.2rem; }
 .modeButton { background: #fff; border: 1px solid var(--m11-line); border-radius: 0.7rem; color: var(--m11-muted); font-size: 0.78rem; font-weight: 800; padding: 0.68rem 0.45rem; }
 .modeButtonActive { background: var(--m11-accent); border-color: var(--m11-accent); color: #fff; }
-.modeButton:disabled { cursor: not-allowed; opacity: 0.55; }
+.modeButton:disabled { cursor: not-allowed; opacity: 0.9; }
 
 .primaryButton,
 .secondaryButton,
@@ -233,7 +237,7 @@
 .secondaryButton { background: #fff; border: 1px solid var(--m11-accent); color: var(--m11-accent-dark); width: 100%; }
 .primaryButton:disabled,
 .secondaryButton:disabled,
-.nextButton:disabled { cursor: not-allowed; opacity: 0.45; }
+.nextButton:disabled { cursor: not-allowed; opacity: 0.9; }
 .roundControls { margin-top: 0.2rem; }
 .actionRow { display: grid; gap: 0.6rem; grid-template-columns: repeat(2, 1fr); }
 .actionRow .primaryButton,
@@ -272,7 +276,7 @@
 .secondaryButton:focus-visible,
 .nextButton:focus-visible,
 .selectLabel select:focus-visible,
-.consent input:focus-visible { outline: 3px solid #f1b65e; outline-offset: 3px; }
+.consent input:focus-visible { outline: 3px solid var(--m11-ink); outline-offset: 3px; }
 
 @media (min-width: 720px) {
   .workspace { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); }

@@ -1,6 +1,6 @@
 .module {
   --m03-accent: #4f9f70;
-  --m03-accent-dark: #2f6f4a;
+  --m03-accent-dark: #215c3c;
   --m03-cream: #fff5e5;
   --m03-ink: #253d33;
   --m03-line: #253d3329;
@@ -44,7 +44,7 @@
   margin: 0;
   font-size: 0.95rem;
   line-height: 1.55;
-  opacity: 0.78;
+  opacity: 0.9;
 }
 
 .layout {
@@ -70,7 +70,8 @@
 
 .sceneHeader {
   display: flex;
-  align-items: start;
+  flex-wrap: wrap;
+  align-items:flex-start;
   justify-content: space-between;
   gap: 0.75rem;
 }
@@ -118,7 +119,7 @@
 
 .routeProgress {
   fill: none;
-  stroke: var(--m03-accent);
+  stroke: var(--m03-accent-dark);
   stroke-linecap: round;
   stroke-width: 7;
 }
@@ -188,7 +189,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--m03-accent);
+  background: var(--m03-accent-dark);
   transition: width 350ms ease;
 }
 
@@ -221,8 +222,9 @@
 
 .button:focus-visible,
 .modeButton:focus-visible,
-.stopButton:focus-visible {
-  outline: 3px solid #f0b45b;
+.stopButton:focus-visible,
+.plannerDetails summary:focus-visible {
+  outline: 3px solid var(--m03-accent-dark);
   outline-offset: 3px;
 }
 
@@ -246,6 +248,7 @@
 
 .modeGroup {
   display: grid;
+  min-width: 0;
   gap: 0.55rem;
   padding: 0;
   border: 0;
@@ -271,7 +274,9 @@
 }
 
 .modeButton[aria-pressed="true"] {
-  border-color: var(--m03-accent);
+  border-color: var(--m03-accent-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
   background: #4f9f7015;
   box-shadow: inset 0 0 0 1px var(--m03-accent);
 }
@@ -284,7 +289,7 @@
 .modeDescription {
   font-size: 0.68rem;
   line-height: 1.35;
-  opacity: 0.7;
+  opacity: 0.9;
 }
 
 .locationNote,
@@ -314,7 +319,7 @@
   display: grid;
   grid-template-columns: 1.7rem 1fr;
   gap: 0.6rem;
-  align-items: start;
+  align-items:flex-start;
   width: 100%;
   padding: 0.65rem 0.7rem;
   border: 1px solid transparent;
@@ -339,8 +344,12 @@
 }
 
 .stopButton[aria-current="step"] {
-  border-color: #4f9f7055;
+  border-color: var(--m03-accent-dark);
   background: #4f9f7012;
+}
+
+.stopButton[aria-current="step"] .stopLabel {
+  text-decoration: underline;
 }
 
 .stopLabel {
@@ -354,7 +363,7 @@
   margin-top: 0.2rem;
   font-size: 0.7rem;
   line-height: 1.35;
-  opacity: 0.72;
+  opacity: 0.9;
 }
 
 .planner {
@@ -365,7 +374,8 @@
 
 .plannerIntro {
   display: flex;
-  align-items: start;
+  flex-wrap: wrap;
+  align-items:flex-start;
   justify-content: space-between;
   gap: 0.75rem;
 }
@@ -414,6 +424,7 @@
 }
 
 .plannerDetails summary {
+  min-height: 1.75rem;
   cursor: pointer;
   font-size: 0.75rem;
   font-weight: 900;
@@ -462,7 +473,7 @@
 @media (min-width: 980px) {
   .layout {
     grid-template-columns: minmax(0, 1.1fr) minmax(19rem, 0.9fr);
-    align-items: start;
+    align-items:flex-start;
   }
 
   .sceneCard {
@@ -478,6 +489,6 @@
 @media (prefers-reduced-motion: reduce) {
   .button,
   .progressValue {
-    transition-duration: 0.001ms;
+    transition: none;
   }
 }

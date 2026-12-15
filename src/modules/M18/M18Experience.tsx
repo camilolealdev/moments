@@ -27,11 +27,11 @@ export function M18Experience() {
   const [mode, setMode] = useState<M18Mode | null>(null);
   const [consent, setConsent] = useState(false);
   const [prepared, setPrepared] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(true);
   const [announcement, setAnnouncement] = useState("Elige una diligencia para comenzar.");
 
   const rootRef = useRef<HTMLElement>(null);
-  const routeRef = useRef<SVGGElement>(null);
+  const routeRef = useRef<SVGPathElement>(null);
   const markersRef = useRef<SVGGElement>(null);
   const momoRef = useRef<SVGGElement>(null);
   const id = useId().replaceAll(":", "");
@@ -44,7 +44,6 @@ export function M18Experience() {
   const selectedErrandDetails = M18_ERRANDS.find((item) => item.id === selectedErrand);
   const activeStep = getNextM18Step(completedSteps);
   const checklistComplete = completedSteps.length === M18_CHECKLIST_STEPS.length;
-  const displayedMode = mode ?? "outdoors";
   const semanticState = getM18SemanticState({
     selectedErrand: Boolean(selectedErrand),
     completedCount: completedSteps.length,
@@ -105,12 +104,14 @@ export function M18Experience() {
   }, [completedSteps.length, reducedMotion, selectedErrand]);
 
   function chooseErrand(errandId: M18ErrandId) {
+    if (errandId === selectedErrand) return;
     setSelectedErrand(errandId);
+    setMode(null);
     setCompletedSteps(["name-errand"]);
     setConsent(false);
     setPrepared(false);
     const errand = M18_ERRANDS.find((item) => item.id === errandId);
-    setAnnouncement(`${errand?.label ?? "Diligencia"} elegida. Ahora: reúne lo mínimo.`);
+    setAnnouncement(`${errand?.label}. Ahora reúne lo mínimo.`);
   }
 
   function completeStep(stepId: M18ChecklistId) {
@@ -123,8 +124,8 @@ export function M18Experience() {
     setPrepared(false);
     setAnnouncement(
       nextStep
-        ? `${M18_CHECKLIST_STEPS[stepIndex].label} listo. Ahora: ${nextStep.label.toLowerCase()}.`
-        : "La diligencia ya tiene una secuencia amable. Elige una modalidad para acompañarla.",
+        ? `Paso ${nextSteps.length} de 4. Sigue con «${nextStep.label}».`
+        : "Ya tienen una ruta. Elige cómo acompañarse.",
     );
   }
 
@@ -138,27 +139,28 @@ export function M18Experience() {
   }
 
   function changeMode(nextMode: M18Mode) {
+    if (!checklistComplete || nextMode === mode) return;
     setMode(nextMode);
     setConsent(false);
     setPrepared(false);
-    setAnnouncement(`${M18_MODE_COPY[nextMode].label} seleccionado. Revisa sus límites antes de continuar.`);
+    setAnnouncement(`${M18_MODE_COPY[nextMode].label}. Revisa el plan antes de continuar.`);
   }
 
   function revokeConsent() {
     setConsent(false);
     setPrepared(false);
-    setAnnouncement("Consentimiento retirado. La propuesta local dejó de estar preparada.");
+    setAnnouncement("Consentimiento retirado. Pueden revisar el plan.");
   }
 
   function prepareProposal() {
     if (!selectedErrand || !checklistComplete || !mode || !consent) return;
     setPrepared(true);
-    setAnnouncement("Propuesta preparada solo en esta tarjeta; no se contactó ni reservó nada.");
+    setAnnouncement("La propuesta está lista en esta tarjeta. No se hicieron reservas ni se enviaron mensajes.");
   }
 
   const sceneDescription = selectedErrandDetails
-    ? `Ruta esquemática para ${selectedErrandDetails.label.toLowerCase()}: salida, paso, destino genérico y regreso.`
-    : "Un recorrido esquemático espera una diligencia; no representa una ubicación real ni usa geolocalización.";
+    ? `Para ${selectedErrandDetails.label.toLowerCase()}, imaginen la salida, una parada, el destino y el regreso.`
+    : "El mapa muestra la salida, una parada, el destino y el regreso.";
 
   return (
     <section
@@ -169,11 +171,11 @@ export function M18Experience() {
       aria-labelledby={titleId}
     >
       <header className={styles.intro}>
-        <p className={styles.eyebrow}>M18 · Acompañamiento · módulo planificado</p>
+        <p className={styles.eyebrow}>M18 · Acompañamiento</p>
         <h2 id={titleId}>Cómplice de <em>diligencias.</em></h2>
-        <p className={styles.lede}>{m18Manifest.copy.promise} El plan se queda en esta tarjeta: nadie reserva, compra, contacta ni recibe tu ubicación.</p>
+        <p className={styles.lede}>{m18Manifest.copy.promise} El plan se queda en esta tarjeta. No se hacen compras ni reservas y nadie recibe tu ubicación.</p>
         <p className={styles.statusNote} role="note">
-          Esta tarjeta prepara una propuesta local. El mapa es esquemático, no muestra una ruta real y no usa geolocalización precisa.
+          El mapa es imaginario. No usa tu ubicación ni sirve para orientarse en la calle.
         </p>
       </header>
 
@@ -181,10 +183,10 @@ export function M18Experience() {
         <div className={styles.sceneCard}>
           <div className={styles.sceneHeader}>
             <div>
-              <p className={styles.eyebrow}>Escena vectorial</p>
+              <p className={styles.eyebrow}>El recorrido</p>
               <h3>Una ruta con compañía</h3>
             </div>
-            <span className={styles.stateBadge} data-state={semanticState}>{semanticState}</span>
+            <span className={styles.stateBadge} data-state={semanticState}>{prepared ? "Lista" : mode ? M18_MODE_COPY[mode].label : "Por organizar"}</span>
           </div>
 
           <figure className={styles.illustration}>
@@ -201,8 +203,8 @@ export function M18Experience() {
               <path className={styles.road} d="M26 314c91-49 139-10 217-44 76-33 91-111 190-125 67-10 100 17 181-35" />
               <path className={styles.roadMark} d="M26 314c91-49 139-10 217-44 76-33 91-111 190-125 67-10 100 17 181-35" />
 
-              <g ref={routeRef} className={styles.route} aria-hidden="true">
-                <path className={styles.routeLine} pathLength="150" d="M56 289c84-35 126-8 200-39 75-31 91-105 184-118 62-9 95 15 159-25" />
+              <g className={styles.route} aria-hidden="true">
+                <path ref={routeRef} className={styles.routeLine} pathLength="150" d="M56 289c84-35 126-8 200-39 75-31 91-105 184-118 62-9 95 15 159-25" />
               </g>
 
               <g ref={markersRef} className={styles.markers} aria-hidden="true">
@@ -249,7 +251,7 @@ export function M18Experience() {
               </g>
             </svg>
             <figcaption id={fallbackId} className={styles.fallback}>
-              <strong>Ruta accesible:</strong> {sceneDescription} {reducedMotion ? "La animación está reducida; el checklist y el estado siguen disponibles como texto y controles." : "La ilustración acompaña, pero no es necesaria: todos los pasos aparecen debajo."}
+              {sceneDescription} {selectedErrandDetails?.cue}
             </figcaption>
           </figure>
 
@@ -272,12 +274,12 @@ export function M18Experience() {
         <div className={styles.controls}>
           <div className={styles.sectionHeading}>
             <div>
-              <p className={styles.eyebrow}>Interacción principal</p>
+              <p className={styles.eyebrow}>Primer paso</p>
               <h3>Una diligencia a la vez</h3>
             </div>
             <button className={styles.resetButton} type="button" onClick={resetExperience}>Reiniciar</button>
           </div>
-          <p className={styles.helper}>Elige una opción genérica. No hace falta escribir una dirección, un comercio ni un dato personal.</p>
+          <p className={styles.helper}>Al elegir la diligencia se marca el primer paso. Si cambias de opción, vuelves a empezar. No necesitas dar datos personales.</p>
 
           <div className={styles.errandOptions} role="group" aria-label="Tipo de diligencia">
             {M18_ERRANDS.map((errand) => {
@@ -297,10 +299,10 @@ export function M18Experience() {
             })}
           </div>
 
-          <ol className={styles.checklist} aria-label="Checklist para acompañar la diligencia">
+          <ol className={styles.checklist} aria-label="Pasos para acompañar la diligencia">
             {M18_CHECKLIST_STEPS.map((step, index) => {
               const selected = completedSteps.includes(step.id);
-              const unlocked = step.id === activeStep;
+              const unlocked = Boolean(selectedErrand) && step.id === activeStep;
               return (
                 <li className={styles.checklistItem} data-state={selected ? "done" : unlocked ? "active" : "locked"} key={step.id}>
                   <button
@@ -308,16 +310,16 @@ export function M18Experience() {
                     type="button"
                     disabled={selected || !unlocked}
                     aria-pressed={selected}
-                    aria-label={`${step.label}: ${selected ? "completado" : unlocked ? "completar ahora" : "bloqueado hasta completar el paso anterior"}`}
+                    aria-describedby={`${id}-${step.id}`}
                     onClick={() => completeStep(step.id)}
                   >
-                    <span className={styles.stepNumber}>{selected ? "✓" : index + 1}</span>
+                    <span className={styles.stepNumber} aria-hidden="true">{selected ? "✓" : index + 1}</span>
                     <span className={styles.stepCopy}>
                       <strong>{step.label}</strong>
-                      <small>{selected ? "Listo" : unlocked ? "Activar este paso" : "Se desbloquea después"}</small>
+                      <small>{selected ? "Listo" : unlocked ? "Marcar como listo" : index === 0 ? "Elige una diligencia" : "Completa el paso anterior"}</small>
                     </span>
                   </button>
-                  <span className={styles.stepInstruction}>{step.instruction}</span>
+                  <span id={`${id}-${step.id}`} className={styles.stepInstruction}>{step.instruction}</span>
                 </li>
               );
             })}
@@ -328,7 +330,7 @@ export function M18Experience() {
       <div className={styles.planner} id={plannerId}>
         <div className={styles.plannerHeading}>
           <div>
-            <p className={styles.eyebrow}>Planner completo</p>
+            <p className={styles.eyebrow}>Cómo organizarse</p>
             <h3>Acompañar sin invadir</h3>
           </div>
           <span className={styles.duration}>{m18Manifest.planner.duration}</span>
@@ -340,7 +342,8 @@ export function M18Experience() {
               className={classNames(styles.modeButton, mode === option && styles.modeButtonActive)}
               key={option}
               type="button"
-              aria-pressed={mode === option}
+              disabled={!checklistComplete}
+                aria-pressed={mode === option}
               onClick={() => changeMode(option)}
             >
               {M18_MODE_COPY[option].label}
@@ -348,7 +351,9 @@ export function M18Experience() {
           ))}
         </div>
         <div className={styles.modePanel} role="status">
-          <strong>{M18_MODE_COPY[displayedMode].label}:</strong> {M18_MODE_COPY[displayedMode].description} {M18_MODE_COPY[displayedMode].cue}
+          {mode ? (
+              <><strong>{M18_MODE_COPY[mode].label}.</strong> {M18_MODE_COPY[mode].description} {M18_MODE_COPY[mode].cue}</>
+            ) : checklistComplete ? "Elige cómo acompañarse." : "Completa los cuatro pasos para elegir cómo acompañarse."}
         </div>
 
         <div className={styles.plannerGrid}>
@@ -386,30 +391,31 @@ export function M18Experience() {
           <input
             type="checkbox"
             checked={consent}
+            disabled={!mode}
             onChange={(event) => {
-              setConsent(event.target.checked);
-              setPrepared(false);
-              setAnnouncement(event.target.checked ? "Consentimiento dado; todavía puedes retirarlo antes o después de preparar." : "Consentimiento retirado; la propuesta local no está preparada.");
+              if (!event.target.checked) return revokeConsent();
+              setConsent(true);
+              setAnnouncement("Ya puedes preparar la propuesta o retirar tu consentimiento.");
             }}
           />
-          <span>Doy consentimiento para preparar esta propuesta local y entiendo que puedo retirarlo en cualquier momento.</span>
+          <span>Acepto preparar la propuesta en esta tarjeta. Puedo retirar mi consentimiento en cualquier momento.</span>
         </label>
         <div className={styles.actionRow}>
-          <button className={styles.proposalButton} type="button" onClick={prepareProposal} disabled={!selectedErrand || !checklistComplete || !mode || !consent}>
-            {prepared ? "Propuesta preparada" : "Preparar propuesta local"}
+          <button className={styles.proposalButton} type="button" onClick={prepareProposal} disabled={prepared || !selectedErrand || !checklistComplete || !mode || !consent}>
+            {prepared ? "Propuesta preparada" : "Preparar propuesta"}
           </button>
           {consent && <button className={styles.revokeButton} type="button" onClick={revokeConsent}>Retirar consentimiento</button>}
         </div>
         <p className={styles.proposalStatus} role="status" aria-live="polite">
           {prepared
-            ? "Estado local: propuesta preparada. No se reservó, compró, contactó ni envió ningún mensaje. Puedes retirar el consentimiento."
+            ? `${selectedErrandDetails?.label} · ${mode && M18_MODE_COPY[mode].label}. Propuesta preparada solo en esta tarjeta. No se ha reservado, comprado ni enviado nada.`
             : !selectedErrand
               ? "Elige una diligencia para comenzar."
               : !checklistComplete
-                ? "Completa el checklist para continuar."
+                ? "Completa los cuatro pasos para continuar."
                 : !mode
-                  ? "Elige si acompañarán desde casa, exterior o a distancia."
-                  : consent ? "Puedes preparar una propuesta local o retirar el consentimiento." : "Marca el consentimiento explícito para preparar la propuesta."}
+                  ? "Elige si se acompañarán desde casa, al aire libre o a distancia."
+                  : consent ? "Puedes preparar la propuesta o retirar el consentimiento." : "Si estás de acuerdo, marca la casilla para continuar."}
         </p>
       </div>
     </section>

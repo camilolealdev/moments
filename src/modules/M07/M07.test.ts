@@ -16,9 +16,9 @@ import manifest from "./manifest";
 import { getM07SemanticState, M07_PORTIONS, M07Experience } from "./M07Experience";
 
 describe("M07 — La última porción es tuya", () => {
-  it("expone un manifiesto planificado con planner y contrato completo", () => {
+  it("declara la experiencia lista para la demo local", () => {
     expect(manifest.id).toBe("M07");
-    expect(manifest.status).toBe("planned");
+    expect(manifest.status).toBe("ready");
     expect(manifest.sceneContract.semanticStates).toEqual([
       "idle",
       "portion_selected",
@@ -54,7 +54,7 @@ describe("M07 — La última porción es tuya", () => {
     expect(markup).toContain("Ingredientes");
     expect(markup).toContain("Materiales");
     expect(markup).toContain("Seguridad");
-    expect(markup).toContain("No inventa horarios, precios, negocios ni disponibilidad");
-    expect(markup).toContain("Estado de catálogo: planned");
+    expect(markup).toContain("Esta invitación no hace reservas ni compras");
+    expect(markup).toContain("Invitación local");
   });
 });

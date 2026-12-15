@@ -10,7 +10,6 @@ import {
   getM24SemanticState,
   M24_MODE_COPY,
   M24_MONTHS,
-  M24_MOMENTS,
   m24Manifest,
   sanitizeM24Promise,
   toggleM24Month,
@@ -161,12 +160,16 @@ export default function M24Experience() {
   }
 
   function updatePromise(monthId: M24MonthId, value: string) {
-    setCustomPromises((current) => ({ ...current, [monthId]: sanitizeM24Promise(value) }));
+    setCustomPromises((current) => ({ ...current, [monthId]: value }));
     resetPlanState("Promesa actualizada. Revisa el calendario antes de confirmar.");
   }
 
   function reviewPlan() {
     if (selectedMonthIds.length === 0) return;
+    if (selectedMonthIds.some((id) => !getM24Promise(id, customPromises))) {
+      setAnnouncement("Completa la promesa de cada mes elegido antes de revisar el plan.");
+      return;
+    }
     setReviewed(true);
     setConsent(false);
     setPrepared(false);
@@ -196,7 +199,7 @@ export default function M24Experience() {
   return (
     <section className={styles.root} data-state={semanticState} data-reduced-motion={reducedMotion} aria-labelledby={titleId}>
       <header className={styles.intro}>
-        <p className={styles.eyebrow}>M24 · Recuerdos · módulo planificado</p>
+        <p className={styles.eyebrow}>M24 · Recuerdos · Invitación local</p>
         <h2 id={titleId}>No dejemos pasar <em>otro año.</em></h2>
         <p className={styles.lede}>{m24Manifest.copy.promise} Elige solo los meses que de verdad quieran cuidar; omitir o mover un mes también cuenta.</p>
         <p className={styles.statusNote} role="note">Propuesta local: no envía invitaciones, no crea eventos, no abre contactos y no sincroniza información.</p>

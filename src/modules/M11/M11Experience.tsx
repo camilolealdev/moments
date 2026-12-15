@@ -9,7 +9,6 @@ import {
   M11_MODE_COPY,
   M11_PLAYER_OPTIONS,
   M11_ROUND_OPTIONS,
-  M11_TOKEN_OPTIONS,
   m11Manifest,
   rollM11Dice,
   type M11DiceValue,
@@ -66,7 +65,7 @@ function MomoBoard({
   const token = tokenId ? getM11Token(tokenId) : null;
 
   return (
-    <div className={styles.board} aria-label="Tablero ilustrado de Amistad en juego">
+    <div className={styles.board} role="group" aria-label="Tablero ilustrado de Amistad en juego">
       <div className={styles.boardHeader}>
         <span>Ronda {round} de {roundLimit}</span>
         <span>{materialMode === "free" ? "modo gratuito" : "modo fichas"}</span>
@@ -87,14 +86,14 @@ function MomoBoard({
             <circle className={styles.momoHand} cx="34" cy="151" r="4" />
             <circle className={styles.momoHand} cx="166" cy="151" r="4" />
           </svg>
-          <span className={styles.momoCaption}>Momo espera el próximo turno</span>
+          <span className={styles.momoCaption}>Momo juega a su ritmo</span>
         </div>
         <div className={styles.gamePieces}>
           <div className={styles.pieceSlot} ref={dieRef}>
             <DiceGlyph value={diceValue} />
-            <span className={styles.pieceLabel}>{diceValue ? `${diceValue} espacios` : "dado"}</span>
+            <span className={styles.pieceLabel}>{diceValue ? `${diceValue} ${diceValue === 1 ? "casilla" : "casillas"}` : "dado"}</span>
           </div>
-          <div className={styles.pathLine} aria-hidden="true"><span /><span /><span /><span /><span /><span /></div>
+          <div className={styles.pathLine} aria-hidden="true">{Array.from({ length: 6 }, (_, index) => <span key={index} data-filled={index < (diceValue ?? 0)} />)}</div>
           <div className={styles.pieceSlot} ref={tokenRef}>
             <div className={classNames(styles.token, token && styles[`token_${token.id}`])} aria-label={token ? `Ficha: ${token.label}` : "Ficha pendiente"} role="img">
               {token ? token.shortLabel : "ficha"}
@@ -103,7 +102,7 @@ function MomoBoard({
           </div>
         </div>
       </div>
-      <div className={styles.boardRule}>El dado mueve la ronda. La ficha abre la conversación.</div>
+      <div className={styles.boardRule}>Avanza las casillas que diga el dado. La ficha abre la conversación.</div>
     </div>
   );
 }
@@ -122,12 +121,13 @@ export function M11Experience() {
   const [diceValue, setDiceValue] = useState<M11DiceValue | null>(null);
   const [tokenId, setTokenId] = useState<M11TokenId | null>(null);
   const [consent, setConsent] = useState(false);
+  const [lastRoundPassed, setLastRoundPassed] = useState(false);
   const [roundConfirmed, setRoundConfirmed] = useState(false);
   const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [announcement, setAnnouncement] = useState("Configura la partida para empezar.");
   const currentToken = tokenId ? getM11Token(tokenId) : null;
-  const completed = started && roundConfirmed && round >= roundLimit;
+  const completed = started && (roundConfirmed || lastRoundPassed) && round >= roundLimit;
   const semanticState = getM11SemanticState({
     started,
     diceValue,
@@ -175,6 +175,7 @@ export function M11Experience() {
 
   function resetGame() {
     setStarted(false);
+    setLastRoundPassed(false);
     setRound(1);
     setDiceValue(null);
     setTokenId(null);
@@ -185,26 +186,19 @@ export function M11Experience() {
   }
 
   function rollDice() {
-    if (!started || paused || diceValue !== null || roundConfirmed) return;
+    if (!started || paused || diceValue !== null || roundConfirmed || completed) return;
     const nextValue = rollM11Dice();
     setDiceValue(nextValue);
-    setAnnouncement(`El dado muestra ${nextValue}. Ahora pueden sacar una ficha o volver a pensar el turno.`);
+    setAnnouncement(`El dado muestra ${nextValue}. Saquen una ficha o pasen la ronda.`);
   }
 
   function drawToken() {
-    if (!started || paused || diceValue === null || tokenId !== null || roundConfirmed) return;
-    const nextTokenId = drawM11Token();
+    if (!started || paused || diceValue === null || roundConfirmed || completed) return;
+    const nextTokenId = drawM11Token(Math.random, tokenId ?? undefined);
     const nextToken = getM11Token(nextTokenId);
     setTokenId(nextTokenId);
     setConsent(false);
-    setAnnouncement(`${nextToken.label}: ${nextToken.prompt} Cualquiera puede pasar o cambiar la ficha.`);
-  }
-
-  function changeToken() {
-    if (!tokenId || roundConfirmed || paused) return;
-    setTokenId(null);
-    setConsent(false);
-    setAnnouncement("La ficha volvió al montón. Pueden sacar otra o pasar esta ronda.");
+    setAnnouncement(`${nextToken.label}. ${nextToken.prompt} Cualquiera puede pasar o cambiar la ficha.`);
   }
 
   function confirmRound() {
@@ -214,7 +208,14 @@ export function M11Experience() {
   }
 
   function nextRound() {
-    if (!roundConfirmed || round >= roundLimit || paused) return;
+    if (paused || completed) return;
+    if (round === roundLimit) {
+      setLastRoundPassed(true);
+      setConsent(false);
+      setTokenId(null);
+      setAnnouncement("Pasaron la última ronda. Gracias por jugar.");
+      return;
+    }
     setRound((currentRound) => currentRound + 1);
     setDiceValue(null);
     setTokenId(null);
@@ -224,53 +225,51 @@ export function M11Experience() {
   }
 
   function togglePause() {
-    setPaused((currentPaused) => {
-      const nextPaused = !currentPaused;
-      setAnnouncement(nextPaused ? "Partida pausada. Nadie tiene que responder mientras está en pausa." : "Partida reanudada cuando el grupo quiso continuar.");
-      return nextPaused;
-    });
+    if (!paused && !roundConfirmed) setConsent(false);
+    setPaused(!paused);
+    setAnnouncement(paused ? "Partida reanudada. Avancen cuando estén de acuerdo." : "Partida en pausa. Nadie tiene que responder.");
   }
 
   return (
     <section className={styles.root} data-reduced-motion={reducedMotion} aria-labelledby={`${titleId}-title`}>
       <div className={styles.intro}>
-        <p className={styles.eyebrow}>M11 · Juego · módulo planificado</p>
-        <h2 className={styles.title} id={`${titleId}-title`}>Amistad <em>en juego.</em></h2>
+        <p className={styles.eyebrow}>M11 · Juego · Demo local</p>
+        <h2 className={styles.title} id={`${titleId}-title`}>Amistad <em>en juego</em></h2>
         <p className={styles.lede}>{m11Manifest.copy.promise} Configuren una partida corta, dejen que el dado marque el paso y usen las fichas solo como invitaciones.</p>
-        <p className={styles.statusNote} role="note">M11 está en estado <strong>planned</strong>: esta experiencia prepara una partida local; no reserva, compra, graba ni contacta a nadie.</p>
+        <p className={styles.statusNote} role="note">La partida se queda en esta pantalla. La tarjeta no reserva, compra, graba ni contacta a nadie.</p>
       </div>
 
       <div className={styles.workspace}>
         <div className={styles.scene} ref={sceneRef}>
           <div className={styles.sceneTopline}>
             <span>Tablero de Momo</span>
-            <span className={styles.stateBadge} data-state={semanticState}>{semanticState}</span>
+            <span className={styles.stateBadge} data-state={semanticState}>{completed ? "Fin de la partida" : paused ? "En pausa" : started ? "En juego" : "Por empezar"}</span>
           </div>
           <MomoBoard diceValue={diceValue} tokenId={tokenId} round={round} roundLimit={roundLimit} materialMode={materialMode} dieRef={dieRef} tokenRef={tokenRef} />
           <p className={styles.liveStatus} role="status" aria-live="polite">{announcement}</p>
-          <p className={styles.fallback}><strong>Ruta accesible:</strong> todas las acciones están disponibles como botones y selectores. {reducedMotion ? "El movimiento está reducido." : "Las animaciones del dado y la ficha son decorativas."} {paused ? "La partida está en pausa." : "Ninguna acción depende de la animación."}</p>
+          <p className={styles.fallback}>{paused ? "Elijan Reanudar cuando quieran seguir." : "Lean la ficha en voz alta o en silencio. Pueden pasar sin dar explicaciones."}</p>
         </div>
 
         <div className={styles.controls}>
           <div className={styles.sectionHeading}>
             <div>
-              <p className={styles.eyebrow}>Interacción principal</p>
+              <p className={styles.eyebrow}>Personas y rondas</p>
               <h3>Armen su partida</h3>
             </div>
             {started && <button className={styles.textButton} type="button" onClick={resetGame}>Nueva partida</button>}
           </div>
-          <p className={styles.helper}>Elijan una configuración y recuerden: pasar, cambiar o terminar también son jugadas válidas.</p>
+          <p className={styles.helper}>Acuerden el orden de los turnos. Pueden cambiar de ficha, pasar o terminar en cualquier momento.</p>
 
           <div className={styles.configGrid}>
             <label className={styles.selectLabel}>
               <span>Personas</span>
-              <select value={playerCount} onChange={(event) => setPlayerCount(Number(event.target.value) as M11PlayerCount)} disabled={started}>
+              <select value={playerCount} onChange={(event) => setPlayerCount(M11_PLAYER_OPTIONS.find(({ value }) => value === Number(event.target.value))?.value ?? playerCount)} disabled={started}>
                 {M11_PLAYER_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
               </select>
             </label>
             <label className={styles.selectLabel}>
               <span>Rondas</span>
-              <select value={roundLimit} onChange={(event) => setRoundLimit(Number(event.target.value) as M11RoundCount)} disabled={started}>
+              <select value={roundLimit} onChange={(event) => setRoundLimit(M11_ROUND_OPTIONS.find(({ value }) => value === Number(event.target.value))?.value ?? roundLimit)} disabled={started}>
                 {M11_ROUND_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
               </select>
             </label>
@@ -279,40 +278,41 @@ export function M11Experience() {
           <fieldset className={styles.modeFieldset}>
             <legend>Materiales</legend>
             <div className={styles.modePicker} role="group" aria-label="Modo de materiales">
-              <button className={classNames(styles.modeButton, materialMode === "physical" && styles.modeButtonActive)} type="button" aria-pressed={materialMode === "physical"} onClick={() => setMaterialMode("physical")} disabled={started && round > 1}>Fichas a mano</button>
-              <button className={classNames(styles.modeButton, materialMode === "free" && styles.modeButtonActive)} type="button" aria-pressed={materialMode === "free"} onClick={() => setMaterialMode("free")} disabled={started && round > 1}>Versión gratuita</button>
+              <button className={classNames(styles.modeButton, materialMode === "physical" && styles.modeButtonActive)} type="button" aria-pressed={materialMode === "physical"} onClick={() => setMaterialMode("physical")} disabled={started}>Fichas a mano</button>
+              <button className={classNames(styles.modeButton, materialMode === "free" && styles.modeButtonActive)} type="button" aria-pressed={materialMode === "free"} onClick={() => setMaterialMode("free")} disabled={started}>Versión gratuita</button>
             </div>
           </fieldset>
 
           {!started ? (
             <button className={styles.primaryButton} type="button" onClick={startGame}>Configurar partida</button>
-          ) : (
-            <div className={styles.roundControls} aria-label="Controles de la ronda">
+          ) : !completed && (
+            <div className={styles.roundControls} role="group" aria-label="Controles de la ronda">
               <div className={styles.actionRow}>
                 <button className={styles.primaryButton} type="button" onClick={rollDice} disabled={paused || diceValue !== null || roundConfirmed}>Lanzar dado</button>
                 <button className={styles.secondaryButton} type="button" onClick={drawToken} disabled={paused || diceValue === null || tokenId !== null || roundConfirmed}>Sacar ficha</button>
               </div>
               <div className={styles.actionRow}>
-                <button className={styles.secondaryButton} type="button" onClick={togglePause} aria-pressed={paused}>{paused ? "Reanudar" : "Pausar"}</button>
-                <button className={styles.textButton} type="button" onClick={changeToken} disabled={!tokenId || roundConfirmed || paused}>Cambiar ficha</button>
+                <button className={styles.secondaryButton} type="button" onClick={togglePause}>{paused ? "Reanudar" : "Pausar"}</button>
+                <button className={styles.textButton} type="button" onClick={drawToken} disabled={!tokenId || roundConfirmed || paused}>Cambiar ficha</button>
               </div>
+              {!roundConfirmed && <button className={styles.textButton} type="button" onClick={nextRound} disabled={paused}>Pasar ronda</button>}
             </div>
           )}
 
           {currentToken && (
-            <div className={styles.promptCard} aria-live="polite">
+            <div className={styles.promptCard}>
               <div className={styles.promptTopline}><span className={styles.promptTag}>{currentToken.shortLabel}</span><span>Ficha sacada</span></div>
               <p className={styles.prompt}>{currentToken.prompt}</p>
               <p className={styles.passOption}><strong>Alternativa:</strong> {currentToken.passOption}</p>
               <label className={styles.consent}>
                 <input type="checkbox" checked={consent} onChange={(event) => { setConsent(event.target.checked); setRoundConfirmed(false); }} disabled={paused || roundConfirmed} />
-                <span>Confirmamos que todas las personas pueden responder, cambiar la ficha, pasar o detener la ronda sin presión.</span>
+                <span>Queremos jugar esta ronda. Podemos cambiar la ficha, pasar o detenernos sin presión.</span>
               </label>
               <button className={styles.primaryButton} type="button" onClick={confirmRound} disabled={!consent || paused || roundConfirmed}>{roundConfirmed ? "Ronda confirmada" : "Confirmar ronda con consentimiento"}</button>
             </div>
           )}
 
-          {roundConfirmed && round < roundLimit && <button className={styles.nextButton} type="button" onClick={nextRound}>Siguiente ronda · {round + 1}</button>}
+          {roundConfirmed && round < roundLimit && <button className={styles.nextButton} type="button" onClick={nextRound} disabled={paused}>Siguiente ronda · {round + 1}</button>}
           {completed && <p className={styles.completeNote} role="status">La partida terminó en esta tarjeta. Pueden celebrar el rato compartido sin marcador ni obligación de repetirlo.</p>}
         </div>
       </div>
@@ -320,7 +320,7 @@ export function M11Experience() {
       <div className={styles.planner}>
         <div className={styles.plannerHeading}>
           <div>
-            <p className={styles.eyebrow}>Planner completo</p>
+            <p className={styles.eyebrow}>Antes de jugar</p>
             <h3>Que jugar juntos sea fácil de proponer.</h3>
           </div>
           <span className={styles.duration}>{m11Manifest.planner.duration}</span>
@@ -339,7 +339,7 @@ export function M11Experience() {
           <section className={styles.plannerCard} aria-labelledby={`${titleId}-contexts`}><h4 id={`${titleId}-contexts`}>Modalidades</h4><p><strong>Casa:</strong> {m11Manifest.planner.atHome}</p><p><strong>Exterior:</strong> {m11Manifest.planner.outdoors}</p><p><strong>Remoto:</strong> {m11Manifest.planner.remote}</p></section>
           <section className={classNames(styles.plannerCard, styles.plannerCardSafety)} aria-labelledby={`${titleId}-care`}><h4 id={`${titleId}-care`}>Seguridad y consentimiento</h4><p>{m11Manifest.planner.safety}</p><p>{m11Manifest.planner.consent}</p></section>
         </div>
-        <p className={styles.localOnly}><strong>Local y sin proveedores:</strong> esta tarjeta no confirma disponibilidad, no procesa pagos, no reserva espacios y no envía respuestas, nombres, ubicación ni dedicatorias a terceros.</p>
+        <p className={styles.localOnly}>Esta tarjeta no confirma disponibilidad, no procesa pagos, no reserva espacios y no envía respuestas, nombres, ubicación ni dedicatorias a terceros.</p>
       </div>
     </section>
   );

@@ -48,7 +48,7 @@ export const M18_CHECKLIST_STEPS = [
     id: "sketch-route" as const,
     label: "Dibujar una ruta simple",
     shortLabel: "Trazar",
-    instruction: "Piensen en salida, paso, destino genérico y regreso; no hace falta compartir una ubicación.",
+    instruction: "Piensen dónde empezar, qué hacer y cómo volver. En casa o a distancia, basta con acordar el orden de los pasos.",
   },
   {
     id: "agree-check-in" as const,
@@ -70,12 +70,12 @@ export const M18_MODE_COPY: Record<
   outdoors: {
     label: "En exterior",
     description: "Usen el recorrido que ustedes ya conocen y verifiquen directamente permisos, clima, horarios y seguridad.",
-    cue: "El mapa solo sugiere una secuencia; no representa un lugar real.",
+    cue: "El mapa es solo un dibujo del recorrido.",
   },
   remote: {
     label: "A distancia",
     description: "Cada persona acompaña desde donde está usando el canal que ya tiene, sin compartir ubicación precisa.",
-    cue: "Pueden estar presentes sin convertir la tarjeta en un sistema de seguimiento.",
+    cue: "Si se corta la llamada, retomen en el momento que hayan acordado.",
   },
 };
 
@@ -92,12 +92,12 @@ export type M18SemanticState =
 export const m18Manifest: ModuleManifest = assertModuleManifest({
   id: "M18",
   title: "Cómplice de diligencias",
-  status: "planned",
+  status: "ready",
   category: "Acompañamiento",
   scene: "help",
   copy: {
     promise: "Convertir una salida o trámite en compañía amable.",
-    hint: "Elige una diligencia, prepara lo mínimo y acuerden cómo acompañarse.",
+    hint: "Elijan una diligencia, preparen lo mínimo y acuerden cómo acompañarse.",
   },
   palette: {
     accent: "#5d91aa",
@@ -128,7 +128,7 @@ export const m18Manifest: ModuleManifest = assertModuleManifest({
       "Una señal acordada para pausar, cambiar o terminar",
     ],
     materials: [
-      "Papel y lápiz o una nota local para el checklist",
+      "Papel y lápiz o una nota en el teléfono para la lista",
       "Documento, referencia u objeto que ya sepan que necesitan",
       "Bolsa, llaves o medio de transporte disponible para ustedes",
       "Teléfono solo si ustedes ya lo usan para acompañarse",
@@ -137,19 +137,19 @@ export const m18Manifest: ModuleManifest = assertModuleManifest({
     preparation: [
       "Elegir una sola diligencia y dividirla en el siguiente paso posible.",
       "Confirmar entre ustedes qué hace falta y qué puede quedarse fuera.",
-      "Dibujar una secuencia genérica de salida, paso, destino y regreso.",
+      "Trazar el recorrido o anotar los pasos si no necesitan salir.",
       "Acordar una señal de pausa y qué harán si el plan deja de sentirse bien.",
     ],
-    freeAlternative: "Usar papel, objetos que ya tengan y acompañamiento por el canal habitual; no hace falta comprar nada para cuidar el trámite.",
-    economicAlternative: "Llevar solo lo indispensable, reutilizar una bolsa o carpeta y escoger el trayecto que ustedes ya conocen, sin asumir costos ni disponibilidad.",
-    atHome: "Ordenar documentos, preparar la bolsa o hacer el primer paso desde casa; mantener libre el paso y respetar los límites de energía.",
-    outdoors: "Seguir un recorrido conocido y verificado directamente; revisar clima, accesibilidad, tránsito, horarios y permisos antes de salir.",
-    remote: "Acompañarse desde lugares distintos por el canal que ya usan; compartir solo lo que quieran y nunca una ubicación precisa por defecto.",
-    safety: "No compartir documentos, direcciones ni datos sensibles con terceros; verificar directamente seguridad, accesibilidad, clima, transporte y requisitos. Cualquiera puede detenerse o volver.",
+    freeAlternative: "Preparar juntos la lista con papel que ya tengan o repasar los requisitos por su canal habitual.",
+    economicAlternative: "Reutilizar una carpeta y confirmar los requisitos antes de salir para evitar un segundo viaje.",
+    atHome: "Ordenar documentos o preparar la bolsa. Dejar libre el paso y descansar cuando haga falta.",
+    outdoors: "Seguir un recorrido conocido y verificado directamente. Revisar clima, accesibilidad, tránsito, horarios y permisos antes de salir.",
+    remote: "Acompañarse desde lugares distintos por el canal que ya usan, sin compartir la ubicación precisa.",
+    safety: "No compartir documentos, direcciones ni datos sensibles con terceros. Verificar directamente seguridad, accesibilidad, clima, transporte y requisitos. Cualquiera puede detenerse o volver.",
     consent: "Ambas personas acuerdan la diligencia, el modo y la señal de acompañamiento. El consentimiento puede retirarse en cualquier momento sin justificarlo.",
   },
   acceptance: [
-    "El manifiesto mantiene M18 como planned y no inventa comercios, rutas, precios, horarios, permisos ni disponibilidad.",
+    "M18 funciona como demo local sin redención real y no inventa comercios, rutas, precios, horarios, permisos ni disponibilidad.",
     "La persona puede escoger una diligencia genérica y completar cuatro pasos en orden.",
     "La escena muestra un mapa esquemático sin geolocalización precisa y conserva una explicación textual equivalente.",
     "Casa, exterior y remoto explican qué cambia sin contactar servicios, compartir datos ni asumir conectividad.",
@@ -168,7 +168,7 @@ export function canCompleteM18Step(
   completed: readonly M18ChecklistId[],
   candidate: M18ChecklistId,
 ): boolean {
-  return getNextM18Step(completed) === candidate;
+  return completed.every((step, index) => step === M18_CHECKLIST_STEPS[index]?.id) && getNextM18Step(completed) === candidate;
 }
 
 export function getM18SemanticState(input: {

@@ -19,12 +19,6 @@ import {
 } from "./manifest";
 import styles from "./M17Experience.module.css";
 
-function prefersReducedMotion(): boolean {
-  return typeof window !== "undefined" && typeof window.matchMedia === "function"
-    ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    : false;
-}
-
 function MomoHelpingScene({
   handsRef,
   sparkleRefs,
@@ -229,13 +223,12 @@ export function M17Experience() {
             <div><p className={styles.eyebrow}>Primer paso</p><h3>¿Qué pesa hoy?</h3></div>
             <span className={styles.localBadge}>solo local</span>
           </div>
-          <div className={styles.taskGrid} role="list" aria-label="Tareas concretas">
+          <div className={styles.taskGrid} role="group" aria-label="Tareas concretas">
             {M17_TASKS.map((option) => (
               <button
                 className={`${styles.taskCard} ${taskId === option.id ? styles.taskCardSelected : ""}`}
                 key={option.id}
                 type="button"
-                role="listitem"
                 aria-pressed={taskId === option.id}
                 disabled={closed}
                 onClick={() => chooseTask(option.id)}

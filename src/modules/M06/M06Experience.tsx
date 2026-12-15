@@ -175,7 +175,7 @@ export function M06Experience() {
           <div className={styles.plannerBlock}><h4>Modalidades</h4><p><strong>Casa:</strong> {m06Manifest.planner.atHome}</p><p><strong>Exterior:</strong> {m06Manifest.planner.outdoors}</p><p><strong>Remoto:</strong> {m06Manifest.planner.remote}</p></div>
           <div className={styles.plannerBlock}><h4>Seguridad y consentimiento</h4><p><strong>Seguridad:</strong> {m06Manifest.planner.safety}</p><p><strong>Consentimiento:</strong> {m06Manifest.planner.consent}</p></div>
         </div>
-        <p className={styles.disclaimer}>M06 está en estado planned: este módulo solo prepara una invitación local y no compra, reserva, contacta ni confirma disponibilidad.</p>
+        <p className={styles.disclaimer}>Con esta tarjeta preparas una invitación local y no compra, reserva, contacta ni confirma disponibilidad.</p>
       </div>
     </section>
   );

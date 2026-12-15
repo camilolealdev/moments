@@ -3,7 +3,7 @@ import type { ModuleManifest } from "../types";
 export const m02Manifest = {
   id: "M02",
   title: "Modo avión para tus hombros",
-  status: "planned",
+  status: "ready",
   category: "Cuidado",
   scene: "rest",
   copy: {
@@ -45,7 +45,7 @@ export const m02Manifest = {
     preparation: [
       "Poner el dispositivo en silencio si eso ayuda.",
       "Elegir una postura estable y cómoda.",
-      "Acordar que la pausa puede detenerse en cualquier momento.",
+      "Acordar una señal para parar. Si hay interrupciones, retomar cuando apetezca o dejarlo para otro día.",
     ],
     freeAlternative: "Usar una toalla, un cojín o nada; la experiencia no requiere compras.",
     economicAlternative: "Convertir una esquina de la casa en zona de descanso con objetos que ya existan.",
@@ -57,6 +57,7 @@ export const m02Manifest = {
   },
   acceptance: [
     "Nubi despliega la manta al comenzar una pausa con consentimiento.",
+    "Al retirar el consentimiento se detiene la guía y se vuelve al inicio sin mostrar el cupón.",
     "La escena comunica inhalación de 4 segundos y exhalación de 6 segundos mediante estados semánticos y texto.",
     "La animación completa dos ciclos y deja disponible una acción explícita para revelar el cupón.",
     "El cupón solo aparece después de completar o marcar la pausa como hecha.",

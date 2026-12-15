@@ -15,9 +15,9 @@ const defaultSelection: M06Selection = {
 };
 
 describe("M06 — Un antojito sin motivo", () => {
-  it("exposes a planned manifest with a complete, consent-aware planner", () => {
+  it("declara la experiencia lista para la demo local", () => {
     expect(m06Manifest.id).toBe("M06");
-    expect(m06Manifest.status).toBe("planned");
+    expect(m06Manifest.status).toBe("ready");
     expect(m06Manifest.planner.ingredients.length).toBeGreaterThanOrEqual(3);
     expect(m06Manifest.planner.materials.length).toBeGreaterThanOrEqual(2);
     expect(m06Manifest.planner.preparation.length).toBeGreaterThanOrEqual(3);

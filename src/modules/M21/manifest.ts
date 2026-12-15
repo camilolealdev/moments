@@ -91,12 +91,12 @@ export type M21SemanticState =
 export const m21Manifest: ModuleManifest = assertModuleManifest({
   id: "M21",
   title: "Una foto que todavía no existe",
-  status: "planned",
+  status: "ready",
   category: "Recuerdos",
   scene: "custom",
   copy: {
     promise: "Imaginar una fotografía simbólica antes de salir a buscarla.",
-    hint: "Elige una escena, un encuadre y una frase; la imagen se queda en la imaginación.",
+    hint: "Elige una escena, un encuadre y una frase. La imagen se queda en la imaginación.",
   },
   palette: {
     accent: "#cf8c73",
@@ -133,23 +133,23 @@ export const m21Manifest: ModuleManifest = assertModuleManifest({
       "Una superficie o lugar seguro para detenerse",
       "Cámara opcional solo si ustedes deciden usarla después, fuera de esta tarjeta",
     ],
-    duration: "15–30 minutos para imaginarla; el momento real queda a elección de ustedes",
+    duration: "15–30 minutos para imaginarla. El momento real queda a elección de ustedes",
     preparation: [
       "Elegir una escena que sea posible y cómoda para las personas involucradas.",
       "Decidir qué queda dentro del encuadre y qué prefieren dejar fuera.",
       "Escoger una frase que describa la intención, sin convertirla en obligación.",
       "Acordar si la fotografía se hará algún día, se dibujará o se quedará solo como idea.",
     ],
-    freeAlternative: "Dibujar el marco en una hoja, describir la escena en voz alta y guardar la frase solo en la conversación; no hace falta cámara ni compra.",
-    economicAlternative: "Usar luz y objetos que ya tengan, caminar a un sitio conocido y elegir un detalle sencillo en lugar de preparar una producción.",
-    atHome: "Buscar una ventana, una mesa o un rincón conocido; despejar solo lo necesario y respetar la privacidad del hogar.",
-    outdoors: "Elegir un lugar público o privado que ustedes ya conozcan; verificar directamente clima, luz, permisos, accesibilidad y seguridad.",
-    remote: "Cada persona puede imaginar su mitad de la escena desde donde está y compartir la intención por su canal habitual; esta tarjeta no envía nada.",
+    freeAlternative: "Dibujar el marco en una hoja, describir la escena en voz alta y guardar la frase solo en la conversación. No hace falta cámara ni compra.",
+    economicAlternative: "Aprovechar la luz de una ventana y un objeto que ya tengan. Si cambia la luz, dibujar el encuadre en papel reutilizado.",
+    atHome: "Buscar una ventana, una mesa o un rincón conocido. Despejar solo lo necesario y respetar la privacidad del hogar.",
+    outdoors: "Elegir un lugar público o privado que ustedes ya conozcan. Verificar directamente clima, luz, permisos, accesibilidad y seguridad.",
+    remote: "Cada persona puede imaginar su mitad de la escena desde donde está y compartir la intención por su canal habitual. Esta tarjeta no envía nada.",
     safety: "No fotografiar ni describir a personas, menores, documentos, domicilios u objetos identificables sin permiso. No entrar en lugares inseguros, cruzar calles por una imagen ni exponerse para lograr un encuadre.",
     consent: "Todas las personas que aparecerían en la escena acuerdan la idea, el encuadre y el destino de cualquier foto futura. El consentimiento se puede retirar sin explicaciones y esta tarjeta no captura, sube ni guarda imágenes.",
   },
   acceptance: [
-    "El manifest mantiene M21 como planned y expresa una fotografía simbólica sin inventar disponibilidad ni servicios.",
+    "M21 funciona como demo local sin redención real y expresa una fotografía simbólica sin inventar disponibilidad ni servicios.",
     "La persona puede elegir una escena, un encuadre y una frase, incluyendo una frase propia limitada y sanitizada.",
     "La escena muestra un marco SVG vectorial con Momo y Pipo sin abrir cámara, pedir permisos, subir archivos ni guardar imágenes.",
     "El resumen final es un cierre local que prepara una intención; no envía mensajes, no copia datos a terceros y explica ese límite.",
@@ -173,7 +173,8 @@ export function sanitizeM21Phrase(input: string): string {
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
     .replace(/\s+/g, " ")
     .trim()
-    .slice(0, 140);
+    .slice(0, 140)
+    .replace(/[\uD800-\uDBFF]$/, "");
 }
 
 export function canPrepareM21(input: {

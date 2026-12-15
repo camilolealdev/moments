@@ -1,10 +1,10 @@
 .root {
   --m22-ink: #263d32;
-  --m22-muted: #687168;
+  --m22-muted: #485448;
   --m22-surface: #f3f5e8;
   --m22-paper: #fffdf7;
   --m22-accent: #729c72;
-  --m22-accent-dark: #44705a;
+  --m22-accent-dark: #31553f;
   --m22-line: #d9e1ce;
   display: grid;
   gap: 1.25rem;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useId, useState } from "react";
 import {
   canChooseIngredient,
   getM05SemanticState,
@@ -24,21 +24,12 @@ export function M05Experience() {
   const [mode, setMode] = useState<M05PlannerMode>("home");
   const [consent, setConsent] = useState(false);
   const [proposalState, setProposalState] = useState<ProposalState>("idle");
-  const [reducedMotion, setReducedMotion] = useState(false);
   const headingId = useId();
   const plannerId = useId();
   const modePanelId = useId();
   const nextIngredient = getNextIngredient(selectedIngredients);
   const semanticState = getM05SemanticState(selectedIngredients);
   const tableComplete = semanticState === "table-complete";
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePreference = () => setReducedMotion(mediaQuery.matches);
-    updatePreference();
-    mediaQuery.addEventListener("change", updatePreference);
-    return () => mediaQuery.removeEventListener("change", updatePreference);
-  }, []);
 
   const chooseIngredient = (ingredientId: M05IngredientId) => {
     if (!canChooseIngredient(selectedIngredients, ingredientId)) return;
@@ -48,6 +39,7 @@ export function M05Experience() {
 
   const resetTable = () => {
     setSelectedIngredients([]);
+    setConsent(false);
     setProposalState("idle");
   };
 
@@ -63,7 +55,7 @@ export function M05Experience() {
       data-state={semanticState}
     >
       <div className={styles.intro}>
-        <p className={styles.eyebrow}>M05 · Tiempo compartido · módulo planificado</p>
+        <p className={styles.eyebrow}>M05 · Tiempo compartido</p>
         <h2 id={headingId}>{m05Manifest.title}</h2>
         <p className={styles.lede}>
           {m05Manifest.copy.promise} Arma una mesa pequeña en el orden que propone
@@ -78,20 +70,19 @@ export function M05Experience() {
       <div className={styles.sceneAndSteps}>
         <div
           className={styles.scene}
-          aria-label="Mesa ilustrada del desayuno en cámara lenta"
           data-state={semanticState}
         >
           <div className={styles.sceneHeader}>
             <span className={styles.sceneKicker}>La mesa de la mañana</span>
-            <span className={styles.sceneState} aria-label={`Estado: ${semanticState}`}>
+            <span className={styles.sceneState}>
               {tableComplete ? "Mesa completa" : `${selectedIngredients.length}/4 elementos`}
             </span>
           </div>
 
-          <div className={styles.tableIllustration} aria-live="polite">
+          <div className={styles.tableIllustration}>
             <div className={styles.sun} aria-hidden="true" />
             <div className={styles.tableTop}>
-              <div className={styles.placeSetting} aria-label="Lugar de la primera persona">
+              <div className={styles.placeSetting} aria-hidden="true">
                 <span className={styles.plate} aria-hidden="true" />
                 <span className={styles.cup} aria-hidden="true" />
               </div>
@@ -100,7 +91,7 @@ export function M05Experience() {
                 <span />
                 <span />
               </div>
-              <div className={styles.placeSetting} aria-label="Lugar de la segunda persona">
+              <div className={styles.placeSetting} aria-hidden="true">
                 <span className={styles.plate} aria-hidden="true" />
                 <span className={styles.cup} aria-hidden="true" />
               </div>
@@ -112,7 +103,6 @@ export function M05Experience() {
                     className={classNames(styles.tableElement, filled && styles.tableElementVisible)}
                     data-slot={step.id}
                     key={step.id}
-                    aria-label={`${step.label}: ${filled ? step.item : "pendiente"}`}
                   >
                     <span aria-hidden="true">{filled ? step.shortLabel : "·"}</span>
                     <small>{filled ? step.item : `Paso ${index + 1}`}</small>
@@ -129,18 +119,12 @@ export function M05Experience() {
                 ? `Siguiente: ${M05_INGREDIENT_STEPS.find((step) => step.id === nextIngredient)?.label}.`
                 : "La mesa está lista."}
           </p>
-          {reducedMotion ? (
-            <p className={styles.reducedMotionNote}>
-              Animación reducida activa: la mesa cambia directamente y cada paso se anuncia
-              con texto.
-            </p>
-          ) : null}
         </div>
 
         <div className={styles.stepsPanel}>
           <div className={styles.stepsHeading}>
             <div>
-              <p className={styles.eyebrow}>Interacción principal</p>
+              <p className={styles.eyebrow}>Armen la mesa</p>
               <h3>Una cosa a la vez</h3>
             </div>
             <button className={styles.resetButton} type="button" onClick={resetTable}>
@@ -188,26 +172,25 @@ export function M05Experience() {
       <div className={styles.planner} id={plannerId}>
         <div className={styles.plannerHeading}>
           <div>
-            <p className={styles.eyebrow}>Planner completo</p>
+            <p className={styles.eyebrow}>Tu desayuno</p>
             <h3>Que el plan sea fácil de cuidar</h3>
           </div>
           <span className={styles.duration}>{m05Manifest.planner.duration}</span>
         </div>
 
-        <div className={styles.modePicker} role="tablist" aria-label="Modalidad del desayuno">
+        <div className={styles.modePicker} role="group" aria-label="Modalidad del desayuno">
           {(Object.keys(M05_MODE_COPY) as M05PlannerMode[]).map((option) => {
-            const tabId = `${plannerId}-${option}-tab`;
             return (
               <button
                 className={classNames(styles.modeButton, mode === option && styles.modeButtonActive)}
                 key={option}
                 type="button"
-                role="tab"
-                id={tabId}
-                aria-selected={mode === option}
+                aria-pressed={mode === option}
                 aria-controls={modePanelId}
                 onClick={() => {
+                  if (mode === option) return;
                   setMode(option);
+                  setConsent(false);
                   setProposalState("idle");
                 }}
               >
@@ -219,9 +202,7 @@ export function M05Experience() {
         <div
           className={styles.modePanel}
           id={modePanelId}
-          role="tabpanel"
-          aria-labelledby={`${plannerId}-${mode}-tab`}
-          tabIndex={0}
+          role="status"
         >
           <strong>{M05_MODE_COPY[mode].label}</strong>
           <p>{M05_MODE_COPY[mode].description}</p>
@@ -246,10 +227,10 @@ export function M05Experience() {
             <p><strong>Económica:</strong> {m05Manifest.planner.economicAlternative}</p>
           </section>
           <section className={styles.plannerCard} aria-labelledby={`${plannerId}-contexts`}>
-            <h4 id={`${plannerId}-contexts`}>Contextos</h4>
+            <h4 id={`${plannerId}-contexts`}>Dónde compartirlo</h4>
             <p><strong>Casa:</strong> {m05Manifest.planner.atHome}</p>
             <p><strong>Exterior:</strong> {m05Manifest.planner.outdoors}</p>
-            <p><strong>Remoto:</strong> {m05Manifest.planner.remote}</p>
+            <p><strong>A distancia:</strong> {m05Manifest.planner.remote}</p>
           </section>
           <section className={classNames(styles.plannerCard, styles.plannerCardSafety)} aria-labelledby={`${plannerId}-care`}>
             <h4 id={`${plannerId}-care`}>Seguridad y consentimiento</h4>
@@ -267,21 +248,21 @@ export function M05Experience() {
               setProposalState("idle");
             }}
           />
-          <span>Acepto que esto es una propuesta coordinable y que ambas personas pueden cambiarla o rechazarla.</span>
+          <span>Quiero proponer este desayuno. Podemos cambiarlo o decir que no.</span>
         </label>
         <button
           className={styles.proposalButton}
           type="button"
           onClick={prepareProposal}
-          disabled={!tableComplete || !consent}
+          disabled={!tableComplete || !consent || proposalState === "prepared"}
         >
-          {proposalState === "prepared" ? "Propuesta preparada" : "Preparar propuesta local"}
+          {proposalState === "prepared" ? "Propuesta preparada" : "Preparar propuesta"}
         </button>
         <p className={styles.proposalStatus} role="status" aria-live="polite">
           {proposalState === "prepared"
-            ? "Estado local: propuesta preparada. Aún no se ha reservado, comprado ni contactado a nadie."
+            ? `Desayuno ${M05_MODE_COPY[mode].label.toLowerCase()} listo para proponer. No se enviaron mensajes ni se hicieron reservas o compras.`
             : tableComplete
-              ? "Completa el consentimiento para preparar la propuesta local."
+              ? consent ? "Ya puedes preparar la propuesta." : "Marca la casilla si quieres proponer este desayuno."
               : "Completa la mesa para continuar."}
         </p>
       </div>

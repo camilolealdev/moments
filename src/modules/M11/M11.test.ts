@@ -13,11 +13,11 @@ import {
 } from "./manifest";
 
 describe("M11 — Amistad en juego", () => {
-  it("cumple el contrato declarativo sin marcarse ready antes de integrarse", () => {
+  it("está listo para la demo local y cumple el contrato de la escena", () => {
     const manifest = assertModuleManifest(m11Manifest);
 
     expect(manifest.id).toBe("M11");
-    expect(manifest.status).toBe("planned");
+    expect(manifest.status).toBe("ready");
     expect(manifest.scene).toBe("game");
     expect(manifest.sceneContract.semanticStates).toEqual([
       "idle",
@@ -47,6 +47,9 @@ describe("M11 — Amistad en juego", () => {
     expect(rollM11Dice(() => Number.NaN)).toBe(1);
     expect(drawM11Token(() => 0)).toBe(M11_TOKEN_OPTIONS[0].id);
     expect(drawM11Token(() => 0.999999)).toBe(M11_TOKEN_OPTIONS[M11_TOKEN_OPTIONS.length - 1].id);
+    for (const token of M11_TOKEN_OPTIONS) {
+      expect(drawM11Token(() => 0, token.id)).not.toBe(token.id);
+    }
     expect(getM11Token("care").passOption).toMatch(/cambiar|pasar/i);
   });
 
@@ -74,8 +77,8 @@ describe("M11 — Amistad en juego", () => {
     expect(markup).toContain("Amistad");
     expect(markup).toContain("Configurar partida");
     expect(markup).toContain("Versión gratuita");
-    expect(markup).toContain("Planner completo");
-    expect(markup).toContain("Ruta accesible");
+    expect(markup).toContain("Antes de jugar");
+    expect(markup).not.toMatch(/Ruta accesible|planned|Interacción principal/);
     expect(markup).toContain("no reserva");
     expect(markup).toContain("aria-live=\"polite\"");
   });

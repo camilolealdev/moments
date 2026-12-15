@@ -40,9 +40,9 @@ export const M11_TOKEN_OPTIONS: readonly M11Token[] = [
   },
   {
     id: "play",
-    label: "Mini historia",
+    label: "Minihistoria",
     shortLabel: "Juego",
-    prompt: "Elijan una palabra y construyan una mini-historia de dos frases, una frase por turno.",
+    prompt: "Elijan una palabra y construyan una minihistoria de dos frases, una frase por turno.",
     passOption: "Cambiar la palabra o dejar la historia para otra ronda.",
   },
 ] as const;
@@ -77,7 +77,7 @@ export const M11_MODE_COPY: Record<M11PlannerMode, { label: string; description:
 export const m11Manifest: ModuleManifest = assertModuleManifest({
   id: "M11",
   title: "Amistad en juego",
-  status: "planned",
+  status: "ready",
   category: "Juego",
   scene: "game",
   copy: {
@@ -124,13 +124,13 @@ export const m11Manifest: ModuleManifest = assertModuleManifest({
       "Acordar quiénes quieren jugar, cuántas rondas tienen sentido y qué temas prefieren evitar.",
       "Elegir la versión física o gratuita en pantalla; no hace falta comprar un juego ni contactar a un proveedor.",
       "Definir el orden de turnos y recordar que cualquier persona puede pasar, cambiar la ficha o pausar.",
-      "Lanzar el dado, sacar una ficha y leer su propuesta antes de decidir si la ronda continúa.",
+      "Avanzar tantas casillas como indique el dado, sacar una ficha y leerla. Si alguien prefiere pasar, cambien de turno sin pedir explicaciones.",
     ],
     freeAlternative: "Dibujar cuatro símbolos en papel reutilizado o asignarlos a cuatro dedos de la mano; el dado puede sustituirse por números del 1 al 6 escritos en papel y mezclados.",
     economicAlternative: "Usar tapas, monedas fuera de circulación o trozos de papel que ya tengan en casa como fichas; no se requiere comprar materiales ni reservar un lugar.",
     atHome: "Jueguen en una mesa o en el suelo con una zona despejada y mantengan fuera del juego cualquier objeto que pueda causar tropiezos o accidentes.",
     outdoors: "Elijan un lugar permitido y seguro, protejan las fichas del viento y confirmen directamente sus normas; la tarjeta no afirma disponibilidad ni acceso.",
-    remote: "Cada persona puede abrir la versión en su dispositivo o usar papel propio; compartan solo lo que quieran y acuerden qué canal habitual usar, sin enviar datos desde esta tarjeta.",
+    remote: "Elijan a quien llevará el tablero y leerá el dado y la ficha por el canal acordado. Las pantallas no se sincronizan. Pueden usar papel y compartir solo lo que quieran.",
     safety: "No usar el juego para presionar confesiones, retos físicos, consumo, gastos o contacto no deseado. Evitar piezas pequeñas cerca de niñas, niños o mascotas; pausar si alguien se incomoda.",
     consent: "Cada ronda necesita un sí libre y actual. Se puede responder, cambiar la ficha, inventar una respuesta, pasar o terminar sin justificarlo; el consentimiento se puede retirar en cualquier momento.",
   },
@@ -141,7 +141,7 @@ export const m11Manifest: ModuleManifest = assertModuleManifest({
     "La alternativa gratuita funciona con papel, objetos ya disponibles o los controles en pantalla, sin compra, reserva, cuenta ni contacto externo.",
     "El planner muestra ingredientes, materiales, duración, preparación, alternativas, casa, exterior, remoto, seguridad y consentimiento.",
     "La ruta accesible expone todos los estados y acciones con controles de teclado, texto anunciado y comportamiento equivalente con prefers-reduced-motion.",
-    "Pausar, pasar o terminar no borra la dignidad de nadie: la interfaz comunica que ninguna respuesta, grabación o dato personal es obligatorio.",
+    "Pasar avanza a la siguiente ronda o cierra la última sin darla por aceptada. Pausar permite reconsiderar el acuerdo. Nadie debe responder, grabarse ni dar datos personales.",
   ],
 });
 
@@ -157,10 +157,11 @@ export function rollM11Dice(random: () => number = Math.random): M11DiceValue {
   return (Math.floor(normalized * 6) + 1) as M11DiceValue;
 }
 
-export function drawM11Token(random: () => number = Math.random): M11TokenId {
+export function drawM11Token(random: () => number = Math.random, previous?: M11TokenId): M11TokenId {
+  const options = M11_TOKEN_OPTIONS.filter((token) => token.id !== previous);
   const sample = random();
   const normalized = Number.isFinite(sample) ? Math.max(0, Math.min(0.999999, sample)) : 0;
-  return M11_TOKEN_OPTIONS[Math.floor(normalized * M11_TOKEN_OPTIONS.length)].id;
+  return options[Math.floor(normalized * options.length)].id;
 }
 
 export type M11SemanticState =

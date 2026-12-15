@@ -13,9 +13,10 @@ import {
 } from "./manifest";
 
 describe("M20 — Un par de manos extra", () => {
-  it("expone un manifest planificado con una aceptación verificable", () => {
+  it("queda listo para la demo local con una aceptación verificable", () => {
     expect(m20Manifest.id).toBe("M20");
-    expect(m20Manifest.status).toBe("planned");
+    expect(m20Manifest.status).toBe("ready");
+    expect(m20Manifest.acceptance.join(" ")).toContain("demo local sin redención real");
     expect(m20Manifest.scene).toBe("help");
     expect(m20Manifest.sceneContract.semanticStates).toContain("consent-pending");
     expect(m20Manifest.sceneContract.semanticStates).toContain("reduced-motion");
@@ -35,6 +36,8 @@ describe("M20 — Un par de manos extra", () => {
     expect(canCompleteM20Step([], 0, 3, false)).toBe(false);
     expect(canCompleteM20Step([], 0, 3, true)).toBe(true);
     expect(canCompleteM20Step([0], 0, 3, true)).toBe(false);
+    expect(canCompleteM20Step([], 0.5, 3, true)).toBe(false);
+    expect(toggleM20Step([], 0.5, 3)).toEqual([]);
     expect(toggleM20Step([], 1, 3)).toEqual([1]);
     expect(toggleM20Step([0, 1], 1, 3)).toEqual([0]);
     expect(toggleM20Step([0], 8, 3)).toEqual([0]);

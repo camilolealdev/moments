@@ -12,9 +12,10 @@ import {
 } from "./manifest";
 
 describe("M18 — Cómplice de diligencias", () => {
-  it("expone un manifest planificado con estados y criterios verificables", () => {
+  it("queda listo para la demo local con estados y criterios verificables", () => {
     expect(m18Manifest.id).toBe("M18");
-    expect(m18Manifest.status).toBe("planned");
+    expect(m18Manifest.status).toBe("ready");
+    expect(m18Manifest.acceptance.join(" ")).toContain("demo local sin redención real");
     expect(m18Manifest.scene).toBe("help");
     expect(m18Manifest.sceneContract.semanticStates).toContain("ready-local-only");
     expect(m18Manifest.sceneContract.semanticStates).toContain("reduced-motion");
@@ -27,6 +28,7 @@ describe("M18 — Cómplice de diligencias", () => {
     expect(M18_CHECKLIST_STEPS).toHaveLength(4);
 
     const selected: M18ChecklistId[] = [];
+    expect(canCompleteM18Step(["sketch-route"], "gather-essentials")).toBe(false);
     expect(getNextM18Step(selected)).toBe("name-errand");
     expect(canCompleteM18Step(selected, "gather-essentials")).toBe(false);
     expect(canCompleteM18Step(selected, "name-errand")).toBe(true);

@@ -2,10 +2,15 @@ import { describe, expect, it } from "vitest";
 import { experienceRegistry, getExperience, ExperienceManifestSchema } from "./experiences";
 
 describe("experience registry", () => {
-  it("contains 24 stable IDs and one ready MVP", () => {
-    expect(experienceRegistry).toHaveLength(24);
-    expect(new Set(experienceRegistry.map((item) => item.id)).size).toBe(24);
-    expect(experienceRegistry.filter((item) => item.status === "ready").map((item) => item.id)).toEqual(["M01"]);
+  it("lists all 24 local experiences in order without shipping the full planners", () => {
+    expect(experienceRegistry.map((item) => item.id)).toEqual(
+      Array.from({ length: 24 }, (_, i) => `M${String(i + 1).padStart(2, "0")}`),
+    );
+    for (const item of experienceRegistry) {
+      expect(item.status).toBe("ready");
+      expect(item.copy.hint).not.toMatch(/próximamente/i);
+      expect(item).not.toHaveProperty("planner");
+    }
   });
 
   it("keeps each manifest valid", () => {

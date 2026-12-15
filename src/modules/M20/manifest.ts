@@ -20,7 +20,7 @@ export const M20_TASKS = [
     description: "Convertir una esquina difícil en un espacio respirable.",
     steps: [
       "Elegir una superficie pequeña y retirar solo lo que estorba",
-      "Separar guardar, reciclar o dejar para después",
+      "Separar lo que se guarda, lo que se recicla y lo que puede esperar",
       "Dejar la superficie libre y cerrar la tarea sin perseguir la perfección",
     ],
     safety: "No mover objetos ajenos, pesados o peligrosos sin preguntar y sin ayuda segura.",
@@ -32,7 +32,7 @@ export const M20_TASKS = [
     steps: [
       "Elegir una receta conocida y reunir lo que ya tienen",
       "Preparar una parte segura de la comida o bebida",
-      "Servir, guardar lo sobrante y dejar la cocina en un cierre razonable",
+      "Servir, guardar lo sobrante y despejar la superficie usada",
     ],
     safety: "Agua caliente, cuchillos, fuego y alergias requieren atención; cambia de tarea si algo no se siente seguro.",
   },
@@ -45,7 +45,7 @@ export const M20_TASKS = [
       "Ponerla a lavar o dejarla lista para el siguiente paso",
       "Tender, doblar o reservar un lugar claro para guardarla",
     ],
-    safety: "No levantar canastas pesadas ni mezclar productos sin revisar sus etiquetas.",
+    safety: "Evitar las canastas pesadas y no mezclar productos.",
   },
   {
     id: "paperwork" as const,
@@ -53,7 +53,7 @@ export const M20_TASKS = [
     description: "Dar un primer paso visible a un trámite o pila de papeles.",
     steps: [
       "Reunir únicamente los documentos del pendiente elegido",
-      "Separar revisar, completar y archivar sin enviar nada todavía",
+      "Separar lo que falta revisar, completar o archivar sin enviar nada",
       "Anotar el siguiente paso y guardar la información con cuidado",
     ],
     safety: "No compartir contraseñas, identificaciones, datos bancarios ni documentos con esta tarjeta.",
@@ -69,7 +69,7 @@ export const M20_MODE_COPY: Record<M20Mode, { label: string; description: string
   },
   accompanied: {
     label: "Con manos extra",
-    description: "Otra persona puede tomar un paso solo si lo acepta en persona; esta tarjeta no contacta ni asigna obligaciones.",
+    description: "Otra persona puede tomar un paso si está de acuerdo, aquí o a distancia. La tarjeta no contacta a nadie ni reparte tareas.",
   },
 };
 
@@ -84,7 +84,7 @@ export const M20_CONTEXT_COPY: Record<M20ContextMode, { label: string; descripti
   },
   remote: {
     label: "A distancia",
-    description: "Cada persona puede completar un paso desde su espacio por el canal que ya use; este módulo no sincroniza ni envía mensajes.",
+    description: "Cada persona puede completar un paso desde su espacio por el canal que ya use; la tarjeta no envía mensajes.",
   },
 };
 
@@ -100,7 +100,7 @@ export type M20Phase =
 export const m20Manifest: ModuleManifest = assertModuleManifest({
   id: "M20",
   title: "Un par de manos extra",
-  status: "planned",
+  status: "ready",
   category: "Ayuda",
   scene: "help",
   copy: {
@@ -135,22 +135,22 @@ export const m20Manifest: ModuleManifest = assertModuleManifest({
       "Una frase para pedir ayuda o agradecerla sin presión",
     ],
     materials: [
-      "Los objetos que la tarea ya requiera",
+      "Una caja para despejar, una carpeta para los papeles, una cesta ligera para la ropa o utensilios para la receta elegida",
       "Papel y lápiz o una nota local, opcional",
       "Guantes, paño u otro apoyo de protección solo si ya saben usarlo",
     ],
-    duration: "15, 30 o 60 minutos; detenerse al llegar al límite acordado también cuenta",
+    duration: "15, 30 o 60 minutos. Al llegar al límite pueden parar.",
     preparation: [
       "Nombrar una sola necesidad y hacerla lo bastante pequeña para empezar.",
       "Elegir el límite de tiempo antes de repartir pasos o expectativas.",
-      "Preguntar si la otra persona quiere acompañar; decir que no siempre es válido.",
-      "Definir qué significa cerrar y dejar un minuto final para agradecer.",
+      "Preguntar si la otra persona quiere acompañar y respetar su respuesta.",
+      "Acordar hasta dónde llegar. Si falta tiempo, dejar el resto para otro día sin marcar pasos pendientes. Reservar un minuto para agradecer.",
     ],
-    freeAlternative: "Usar papel, objetos disponibles y una conversación breve; no hace falta comprar nada ni usar una app.",
+    freeAlternative: "Ordenar una pila de papeles con una carpeta que ya tengan.",
     economicAlternative: "Reducir la tarea a una superficie o carga y reutilizar materiales disponibles, sin asumir gastos de otra persona.",
     atHome: "Trabajar en una zona pequeña, mantener libre el paso y dejar la herramienta o el objeto pesado para quien pueda hacerlo con seguridad.",
     outdoors: "Escoger un lugar permitido y conocido, revisar el clima y no transportar ni manipular objetos que excedan la capacidad de quien ayuda.",
-    remote: "Cada persona completa un paso desde su espacio y comparte solo lo que quiera por un canal existente; no se comparte ubicación ni se crea sincronización.",
+    remote: "Una persona puede leer los pasos por teléfono mientras la otra despeja el rincón. No se comparte la ubicación.",
     safety: "Parar ante dolor, riesgo, químicos, fuego, objetos pesados, información sensible o desacuerdo. No mover pertenencias ajenas ni hacer tareas peligrosas por demostrar ayuda.",
     consent: "La ayuda es específica, voluntaria y revocable. Cada persona puede pausar, cambiar de tarea o retirarse sin explicar por qué; cerrar aquí no envía nada.",
   },
@@ -161,7 +161,7 @@ export const m20Manifest: ModuleManifest = assertModuleManifest({
     "El consentimiento es explícito y revocable; retirarlo desmarca el checklist y reabre la propuesta sin enviar mensajes ni sincronizar datos.",
     "La escena usa Momo y Pipo como SVG vectorial, animación decorativa sobre refs GSAP, estados semánticos, aria-live y fallback textual equivalente.",
     "La ruta prefers-reduced-motion conserva todas las acciones y hace innecesario cualquier movimiento para comprender o finalizar la experiencia.",
-    "El cierre muestra un agradecimiento local y no crea cuentas, contactos, reservas, compras, pagos ni redención backend.",
+    "M20 funciona como demo local sin redención real. El cierre muestra un agradecimiento sin crear cuentas, contactos, reservas, compras ni pagos.",
     "El planner incluye materiales, duración, preparación, alternativas gratis y económicas, casa, exterior, remoto, seguridad y consentimiento.",
   ],
 });
@@ -175,7 +175,7 @@ export function toggleM20Step(
   stepIndex: number,
   totalSteps: number,
 ): number[] {
-  if (stepIndex < 0 || stepIndex >= totalSteps) return [...completed];
+  if (!Number.isInteger(stepIndex) || stepIndex < 0 || stepIndex >= totalSteps) return [...completed];
   return completed.includes(stepIndex)
     ? completed.filter((index) => index !== stepIndex)
     : [...completed, stepIndex].sort((a, b) => a - b);
@@ -187,7 +187,7 @@ export function canCompleteM20Step(
   totalSteps: number,
   consent: boolean,
 ): boolean {
-  return consent && candidate >= 0 && candidate < totalSteps && !completed.includes(candidate);
+  return consent && Number.isInteger(candidate) && candidate >= 0 && candidate < totalSteps && !completed.includes(candidate);
 }
 
 export function canCloseM20(input: {

@@ -11,8 +11,8 @@ import {
 } from "./manifest";
 
 describe("M14 — Algo que nunca te dije", () => {
-  it("expone un manifest planned con estados y criterios suficientes", () => {
-    expect(m14Manifest.status).toBe("planned");
+  it("está listo para la demo local y cumple el contrato de la escena", () => {
+    expect(m14Manifest.status).toBe("ready");
     expect(m14Manifest.scene).toBe("letter");
     expect(m14Manifest.sceneContract.semanticStates).toContain("opening");
     expect(m14Manifest.sceneContract.semanticStates).toContain("letter-revealed");

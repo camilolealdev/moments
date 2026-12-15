@@ -1,8 +1,10 @@
 .root {
-  --m12-accent: #bd6db5;
-  --m12-accent-dark: #7d477b;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  --m12-accent: #99458f;
+  --m12-accent-dark: #693166;
   --m12-ink: #34263d;
-  --m12-muted: #6e5a72;
+  --m12-muted: #5d4962;
   --m12-surface: #fff1f7;
   --m12-card: rgba(255, 255, 255, 0.76);
   --m12-line: rgba(52, 38, 61, 0.14);
@@ -89,6 +91,7 @@
 .sectionHeading,
 .sequenceHeading,
 .plannerHeading {
+  flex-wrap: wrap;
   align-items: center;
   display: flex;
   gap: 0.75rem;
@@ -304,6 +307,7 @@
 }
 
 .rhythmFieldset {
+  min-width: 0;
   border: 0;
   margin: 0;
   padding: 0;
@@ -340,6 +344,8 @@
   transform: translateY(-2px);
 }
 
+.rhythmButtonActive .rhythmLabel { text-decoration: underline; }
+
 .rhythmLabel {
   font-weight: 800;
 }
@@ -370,7 +376,7 @@
 
 .replayButton:disabled {
   cursor: not-allowed;
-  opacity: 0.45;
+  opacity: 0.9;
 }
 
 .stepList {
@@ -394,7 +400,7 @@
 
 .stepItem[data-state="active"] {
   background: #fff;
-  border-color: #e6acd9;
+  border-color: var(--m12-accent-dark);
   color: var(--m12-ink);
   font-weight: 800;
 }
@@ -542,7 +548,7 @@
 
 .proposalButton:disabled {
   cursor: not-allowed;
-  opacity: 0.45;
+  opacity: 0.9;
 }
 
 .proposalStatus {
@@ -555,7 +561,7 @@
 .rhythmButton:focus-visible,
 .proposalButton:focus-visible,
 .consent input:focus-visible {
-  outline: 3px solid #e7acda;
+  outline: 3px solid var(--m12-ink);
   outline-offset: 3px;
 }
 

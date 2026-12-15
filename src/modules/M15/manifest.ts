@@ -111,7 +111,7 @@ export function getM15SemanticState(input: {
 export const m15Manifest: ModuleManifest = assertModuleManifest({
   id: "M15",
   title: "Una banda sonora para ti",
-  status: "planned",
+  status: "ready",
   category: "Conexión",
   scene: "music",
   copy: {

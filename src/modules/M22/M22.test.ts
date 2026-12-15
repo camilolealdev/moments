@@ -12,9 +12,10 @@ import {
 } from "./manifest";
 
 describe("M22 — Planta algo para mañana", () => {
-  it("expone un manifest planificado y evita prometer resultados", () => {
+  it("queda listo para la demo local y evita prometer resultados", () => {
     expect(m22Manifest.id).toBe("M22");
-    expect(m22Manifest.status).toBe("planned");
+    expect(m22Manifest.status).toBe("ready");
+    expect(m22Manifest.acceptance.join(" ")).toContain("demo local sin redención real");
     expect(m22Manifest.scene).toBe("custom");
     expect(m22Manifest.sceneContract.semanticStates).toContain("reduced-motion");
     expect(m22Manifest.sceneContract.semanticStates).toContain("reminder-set");
@@ -33,6 +34,7 @@ describe("M22 — Planta algo para mañana", () => {
   it("mantiene el checklist ordenado y protege el recordatorio con consentimiento", () => {
     const seed = getM22Seed("known-herb");
     expect(M22_CARE_STEPS).toHaveLength(4);
+    expect(canPrepareM22({ seed, completedSteps: [0, 0, 2, 3], consent: true })).toBe(false);
     expect(toggleM22CareStep([], 1)).toEqual([1]);
     expect(toggleM22CareStep([0, 1], 0)).toEqual([1]);
     expect(toggleM22CareStep([0], 99)).toEqual([0]);

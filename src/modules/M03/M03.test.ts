@@ -5,9 +5,9 @@ import { assertModuleManifest } from "../types";
 import { m03Manifest, m03RouteModes, m03RouteStops } from "./manifest";
 
 describe("M03 — Una vuelta a la manzana", () => {
-  it("conserva el módulo como planificado hasta que exista integración real", () => {
+  it("declara la experiencia lista para la demo local", () => {
     expect(m03Manifest.id).toBe("M03");
-    expect(m03Manifest.status).toBe("planned");
+    expect(m03Manifest.status).toBe("ready");
     expect(m03Manifest.scene).toBe("walk");
     expect(assertModuleManifest(m03Manifest)).toBe(m03Manifest);
   });

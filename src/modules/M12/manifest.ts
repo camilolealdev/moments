@@ -58,12 +58,12 @@ export const M12_MODE_COPY: Record<M12PlannerMode, { label: string; description:
 export const m12Manifest: ModuleManifest = assertModuleManifest({
   id: "M12",
   title: "Una canción y dos pies izquierdos",
-  status: "planned",
+  status: "ready",
   category: "Disfrute",
   scene: "music",
   copy: {
     promise: "Bailar aunque nadie sepa cómo.",
-    hint: "Escoge un ritmo y dejen que los pasos hagan lo suyo.",
+    hint: "Escojan un ritmo y dejen que los pasos hagan lo suyo.",
   },
   palette: {
     accent: "#bd6db5",
@@ -104,7 +104,7 @@ export const m12Manifest: ModuleManifest = assertModuleManifest({
       "Repetir el patrón únicamente si ambas personas quieren; equivocarse también cuenta como parte del momento.",
     ],
     freeAlternative: "Usar el ritmo visual sin música, caminar dos pasos, mover las manos o inventar una pose con lo que ya tengan.",
-    economicAlternative: "No requiere compras, suscripciones ni proveedores: basta un espacio seguro y el dispositivo que ya tengan.",
+    economicAlternative: "Marquen el pulso con palmas o con una canción que ya tengan. No hace falta comprar nada ni pagar una suscripción.",
     atHome: "Bailen en una zona despejada, lejos de objetos frágiles, cables, escaleras y superficies resbalosas.",
     outdoors: "Practiquen en un lugar permitido, estable y con espacio suficiente; verifiquen directamente sus reglas, clima y accesibilidad.",
     remote: "Cada persona sigue el patrón desde su propio espacio y comparte solo lo que quiera; no hace falta activar cámara, micrófono ni ubicación.",
@@ -116,7 +116,7 @@ export const m12Manifest: ModuleManifest = assertModuleManifest({
     "Al seleccionar un ritmo, la escena anima dos personajes vectoriales mediante refs GSAP y comunica los estados idle, rhythm-selected, stepping y sequence-complete.",
     "La secuencia no reproduce audio ni solicita permisos de cámara, micrófono, ubicación o biblioteca musical.",
     "El planner muestra ingredientes, materiales, duración, preparación, alternativas, casa, exterior, remoto, seguridad y consentimiento.",
-    "La propuesta requiere confirmación explícita, permanece local-only y no contacta, reserva, compra ni confirma disponibilidad.",
+    "Cambiar de ritmo o modalidad, o repetir los pasos, requiere una nueva confirmación. La propuesta se queda en la tarjeta y no contacta, reserva, compra ni confirma disponibilidad.",
     "Existe un fallback textual operable por teclado y una ruta equivalente con prefers-reduced-motion que no depende de la animación.",
   ],
 });

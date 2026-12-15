@@ -10,7 +10,6 @@ import {
   M23_BUDGET_OPTIONS,
   M23_ENERGY_OPTIONS,
   M23_MODE_OPTIONS,
-  M23_PLANS,
   M23_TIME_OPTIONS,
   m23Manifest,
   type M23Budget,
@@ -233,9 +232,9 @@ export default function M23Experience() {
               {recommendations.length === 0 ? (
                 <p className={styles.emptyState} role="status">No hay una combinación exacta en este catálogo local. Cambia una condición; no tienes que gastar más ni hacer algo que no quieras.</p>
               ) : (
-                <div className={styles.planGrid} role="list" aria-label="Recomendaciones locales">
+                <div className={styles.planGrid} role="group" aria-label="Recomendaciones locales">
                   {recommendations.map((plan) => (
-                    <button className={`${styles.planButton} ${selectedPlan?.id === plan.id ? styles.planButtonActive : ""}`} key={plan.id} type="button" role="listitem" aria-pressed={selectedPlan?.id === plan.id} onClick={() => selectPlan(plan.id)}>
+                    <button className={`${styles.planButton} ${selectedPlan?.id === plan.id ? styles.planButtonActive : ""}`} key={plan.id} type="button" aria-pressed={selectedPlan?.id === plan.id} onClick={() => selectPlan(plan.id)}>
                       <span className={styles.planTag}>{plan.requiredTime} min · {plan.requiredEnergy === "low" ? "suave" : plan.requiredEnergy === "medium" ? "media" : "alta"}</span>
                       <strong>{plan.title}</strong>
                       <span>{plan.description}</span>

@@ -12,8 +12,8 @@ export function MomentitoCommitBar({ moduleId, title }: { moduleId: string; titl
     <section className={styles.bar} aria-label={`Dedicatoria y redención de ${title}`}>
       <div className={styles.heading}>
         <div>
-          <span className={styles.kicker}>Puente común · {moduleId}</span>
-          <h3>Ahora sí: que el momentito tenga destinatario.</h3>
+          <span className={styles.kicker}>Tu tarjeta · {moduleId}</span>
+          <h3>¿Para quién es este momentito?</h3>
           <p>Esta dedicatoria se guarda en este navegador. No envía mensajes, no reserva lugares y no cobra nada.</p>
         </div>
         <span className={styles.localBadge}>local</span>
@@ -33,7 +33,7 @@ export function MomentitoCommitBar({ moduleId, title }: { moduleId: string; titl
         </button>
         {!ready && <span className={styles.helper}>Completa ambos nombres y confirma el consentimiento.</span>}
       </div>
-      {saved?.status === "requested" && <p className={styles.notice} role="status"><strong>Conectado:</strong> {saved.sender} preparó “{saved.dedication}” para {saved.recipient}. Quedó guardado localmente para {title}; el siguiente paso de producción será conectarlo a una API de redención.</p>}
+      {saved?.status === "requested" && <p className={styles.notice} role="status"><strong>Simulación local.</strong> {saved.sender} preparó “{saved.dedication}” para {saved.recipient}. Acuerden juntos la fecha de «{title}».</p>}
     </section>
   );
 }

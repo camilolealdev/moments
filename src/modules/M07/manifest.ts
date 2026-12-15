@@ -2,14 +2,12 @@ import type { ModuleManifest } from "../types";
 import { assertModuleManifest } from "../types";
 
 /**
- * M07 stays planned until the app registry and a real redemption boundary can
- * consume this module. The planner intentionally describes a promise, not a
- * restaurant, price, inventory or allergy guarantee.
+ * La invitación es personal. Los ingredientes y la disponibilidad se acuerdan entre ambos.
  */
 export const M07_MANIFEST: ModuleManifest = assertModuleManifest({
   id: "M07",
   title: "La última porción es tuya",
-  status: "planned",
+  status: "ready",
   category: "Disfrute",
   scene: "food",
   copy: {
@@ -17,7 +15,7 @@ export const M07_MANIFEST: ModuleManifest = assertModuleManifest({
     hint: "Elige cómo quieres recibirla, revisa las alergias y da tu consentimiento.",
   },
   palette: {
-    accent: "#c87552",
+    accent: "#863c21",
     surface: "#fff4e8",
     ink: "#3c302b",
   },
@@ -67,7 +65,7 @@ export const M07_MANIFEST: ModuleManifest = assertModuleManifest({
     "El consentimiento es explícito, revocable antes de preparar el reparto y no se envía a terceros.",
     "El planner muestra ingredientes, materiales, duración, preparación, alternativas, modalidades, seguridad y consentimiento.",
     "El módulo funciona sin WebGL y con reduced motion; el estado se anuncia mediante regiones semánticas accesibles.",
-    "El módulo permanece planned hasta ser conectado al registro y a un límite de redención real sin inventar disponibilidad.",
+    "La invitación se prepara localmente sin confirmar una reserva.",
   ],
 });
 

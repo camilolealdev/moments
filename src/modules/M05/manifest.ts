@@ -59,7 +59,7 @@ export const M05_MODE_COPY: Record<
 export const m05Manifest: ModuleManifest = assertModuleManifest({
   id: "M05",
   title: "Desayuno en cámara lenta",
-  status: "planned",
+  status: "ready",
   category: "Tiempo compartido",
   scene: "food",
   copy: {
@@ -72,15 +72,12 @@ export const m05Manifest: ModuleManifest = assertModuleManifest({
     ink: "#253d33",
   },
   interaction:
-    "La mesa se arma en cuatro pasos: base, fruta, bebida y detalle; el siguiente elemento se desbloquea solo después del anterior.",
+    "Arma la mesa en orden. Empieza por la base, añade fruta y bebida y termina con un detalle.",
   redemptionUnits: 1,
   sceneContract: {
     semanticStates: [
       "idle",
-      "building-base",
-      "building-fruit",
-      "building-drink",
-      "building-detail",
+      "building",
       "table-complete",
       "planner-mode-selected",
       "consent-pending",
@@ -113,7 +110,7 @@ export const m05Manifest: ModuleManifest = assertModuleManifest({
     freeAlternative:
       "Usar únicamente lo que ya haya en casa; una bebida y una conversación también cumplen el plan.",
     economicAlternative:
-      "Elegir una base, una fruta de temporada y agua o una bebida preparada en casa, sin comprar un menú completo.",
+      "Elegir una base, una fruta de temporada y agua o una bebida de casa. Si falta fruta, elegir otro alimento que ambos puedan tomar.",
     atHome:
       "Una mesa despejada, luz cómoda y celulares lejos solo si ambas personas quieren hacerlo.",
     outdoors:
@@ -130,7 +127,7 @@ export const m05Manifest: ModuleManifest = assertModuleManifest({
     "El planner muestra ingredientes, materiales, duración, preparación, alternativas, modalidades, seguridad y consentimiento.",
     "La modalidad casa, exterior o remoto cambia el contexto visible sin inventar lugares, horarios, precios o disponibilidad.",
     "La experiencia conserva un fallback textual accesible y funciona con prefers-reduced-motion sin depender de animaciones.",
-    "El estado final se limita a una propuesta local; no confirma una redención ni contacta a terceros.",
+    "El resultado muestra la modalidad elegida sin contactar a terceros. Reiniciar la mesa o cambiar de modalidad borra el acuerdo y la propuesta.",
   ],
 });
 

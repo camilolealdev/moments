@@ -129,7 +129,7 @@
   max-width: 38rem;
   font-size: 0.78rem;
   line-height: 1.5;
-  opacity: 0.72;
+  opacity: 0.85;
 }
 
 .formGrid {
@@ -208,7 +208,7 @@
 .modeOption small {
   font-size: 0.7rem;
   line-height: 1.35;
-  opacity: 0.7;
+  opacity: 0.85;
 }
 
 .modeOptionSelected {
@@ -360,7 +360,7 @@
   margin: 0;
   font-size: 0.68rem;
   line-height: 1.45;
-  opacity: 0.72;
+  opacity: 0.85;
 }
 
 @media (min-width: 760px) {

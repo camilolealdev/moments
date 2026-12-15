@@ -45,7 +45,7 @@ function Character({ side }: { side: "left" | "right" }) {
 }
 
 export function M04Experience() {
-  const sceneRef = useRef<HTMLDivElement>(null);
+  const sceneRef = useRef<HTMLElement>(null);
   const leftCharacterRef = useRef<SVGGElement>(null);
   const rightCharacterRef = useRef<SVGGElement>(null);
   const heartRef = useRef<SVGPathElement>(null);
@@ -72,6 +72,7 @@ export function M04Experience() {
 
   const resetScene = () => {
     timelineRef.current?.kill();
+    if (sceneRef.current) gsap.set(sceneRef.current, { y: 0 });
     if (leftCharacterRef.current && rightCharacterRef.current && heartRef.current) {
       gsap.set(leftCharacterRef.current, { x: -38, rotation: -5 });
       gsap.set(rightCharacterRef.current, { x: 38, rotation: 5 });
@@ -98,7 +99,8 @@ export function M04Experience() {
 
     setSemanticState("approaching");
     if (prefersReducedMotion()) {
-      gsap.set([leftCharacterRef.current, rightCharacterRef.current], { x: 0, rotation: 0 });
+      gsap.set(leftCharacterRef.current, { x: 96, rotation: 0 });
+      gsap.set(rightCharacterRef.current, { x: -96, rotation: 0 });
       gsap.set(heartRef.current, { autoAlpha: 1, scale: 1 });
       setSemanticState("embraced");
       return;
@@ -110,15 +112,15 @@ export function M04Experience() {
       onComplete: () => setSemanticState("embraced"),
     });
     timelineRef.current
-      .to(leftCharacterRef.current, { x: 0, rotation: 0, duration: 0.85 }, 0)
-      .to(rightCharacterRef.current, { x: 0, rotation: 0, duration: 0.85 }, 0)
+      .to(leftCharacterRef.current, { x: 96, rotation: 0, duration: 0.85 }, 0)
+      .to(rightCharacterRef.current, { x: -96, rotation: 0, duration: 0.85 }, 0)
       .to(heartRef.current, { autoAlpha: 1, scale: 1, duration: 0.55, ease: "back.out(1.6)" }, 0.55)
       .to(sceneRef.current, { y: -4, duration: 0.16, yoyo: true, repeat: 1, ease: "power1.inOut" }, 0.95);
   };
 
   const statusText = {
-    "consent-required": "Faltan los dos acuerdos. El acercamiento está bloqueado.",
-    "consent-ready": "Los dos acuerdos están activos. Pueden acercarse cuando quieran.",
+    "consent-required": consent.giving || consent.receiving ? "Falta un acuerdo. Pueden esperar o dejarlo para otro día." : "El abrazo espera el sí de ambas personas.",
+    "consent-ready": "Ambas personas dijeron que sí. Pueden acercarse cuando quieran.",
     approaching: "Los personajes se están acercando con cuidado.",
     embraced: "Abrazo formado. Cualquiera puede detenerse y reiniciar.",
   } satisfies Record<SemanticState, string>;
@@ -133,18 +135,19 @@ export function M04Experience() {
     >
       <div className={styles.sceneCard}>
         <header className={styles.sceneHeader}>
-          <p className={styles.eyebrow}>M04 · Cuidado · 1 unidad</p>
+          <p className={styles.eyebrow}>M04 · Cuidado</p>
           <h2 className={styles.sceneTitle}>Un abrazo, <em>con permiso.</em></h2>
         </header>
 
         <svg
           className={styles.sceneSvg}
-          viewBox="0 0 600 300"
+          viewBox="0 0 600 360"
           role="img"
-          aria-labelledby="m04-scene-title m04-scene-description"
+          aria-labelledby="m04-scene-title"
+          aria-describedby="m04-scene-description"
         >
-          <title id="m04-scene-title">Dos personajes listos para acercarse</title>
-          <desc id="m04-scene-description">Dos personajes suaves esperan consentimiento. Al activar ambos acuerdos, se acercan y aparece un corazón entre sus brazos.</desc>
+          <title id="m04-scene-title">{semanticState === "embraced" ? "Dos personajes juntos con un corazón" : "Dos personajes listos para acercarse"}</title>
+          <desc id="m04-scene-description">Dos personajes suaves esperan consentimiento. Al pulsar el botón tras los dos acuerdos, se acercan y aparece un corazón entre sus brazos.</desc>
           <path d="M82 246h436" stroke="#253d3320" strokeWidth="8" strokeLinecap="round" />
           <g ref={leftCharacterRef}>
             <Character side="left" />
@@ -162,27 +165,11 @@ export function M04Experience() {
           />
         </svg>
 
-        <p className={styles.sceneCaption} role="status" aria-live="polite">
+        <p className={styles.sceneCaption}>
           {semanticState === "embraced" ? "El abrazo aparece porque las dos personas dijeron que sí." : m04Manifest.copy.hint}
         </p>
         <p className={styles.fallback} id="m04-textual-fallback">
-          Fallback accesible: esta escena representa un abrazo, no lo sustituye. Si no desean contacto físico, pueden elegir compañía a distancia en el planner.
-        </p>
-        <div className={styles.sceneControls}>
-          <button
-            className={styles.button}
-            type="button"
-            onClick={handleApproach}
-            disabled={!consentReady || semanticState === "approaching" || semanticState === "embraced"}
-            aria-describedby="m04-textual-fallback"
-          >
-            {semanticState === "embraced" ? "Abrazo formado" : semanticState === "approaching" ? "Acercándose…" : "Acercarse con cuidado"}
-          </button>
-          <button className={styles.resetButton} type="button" onClick={handleReset}>
-            Reiniciar y revisar el consentimiento
-          </button>
-        </div>
-        <p className={styles.status} data-status={semanticState} aria-live="polite">{statusText[semanticState]}</p>
+          Este abrazo es una simulación local. Si prefieren compañía sin contacto físico, pueden elegir una llamada o simplemente escucharse.</p>
       </div>
 
       <div className={styles.detailsCard}>
@@ -199,7 +186,6 @@ export function M04Experience() {
               className={styles.checkbox}
               type="checkbox"
               checked={consent.receiving}
-              disabled={semanticState === "approaching"}
               onChange={(event) => handleConsentChange("receiving", event.target.checked)}
             />
             <span className={styles.checkLabel}>La persona que recibe quiere un abrazo ahora.</span>
@@ -209,18 +195,32 @@ export function M04Experience() {
               className={styles.checkbox}
               type="checkbox"
               checked={consent.giving}
-              disabled={semanticState === "approaching"}
               onChange={(event) => handleConsentChange("giving", event.target.checked)}
             />
             <span className={styles.checkLabel}>La persona que da el abrazo también quiere hacerlo ahora.</span>
           </label>
           <p className={styles.consentNote}>{m04Manifest.planner.consent}</p>
         </fieldset>
+        <div className={styles.sceneControls}>
+          <button
+            className={styles.button}
+            type="button"
+            onClick={handleApproach}
+            disabled={!consentReady || semanticState === "approaching" || semanticState === "embraced"}
+            aria-describedby="m04-textual-fallback"
+          >
+            {semanticState === "embraced" ? "Abrazo formado" : semanticState === "approaching" ? "Acercándose…" : "Acercarse con cuidado"}
+          </button>
+          <button className={styles.resetButton} type="button" onClick={handleReset}>
+            Reiniciar y revisar el consentimiento
+          </button>
+        </div>
+        <p className={styles.status} role="status" data-status={semanticState} aria-live="polite">{statusText[semanticState]}</p>
 
-        <div className={styles.plannerCard} aria-label="Planner de M04">
+        <section className={styles.plannerCard} aria-label="Plan de compañía">
           <div className={styles.plannerHeader}>
             <div>
-              <p className={styles.eyebrow}>Planner</p>
+              <p className={styles.eyebrow}>El plan</p>
               <h4>Que el cuidado sea fácil</h4>
             </div>
             <span className={styles.duration}>{m04Manifest.planner.duration}</span>
@@ -250,13 +250,13 @@ export function M04Experience() {
             <summary>Ver modalidades, seguridad y consentimiento</summary>
             <div className={styles.plannerDetailsGrid}>
               <section><h5>En casa</h5><p>{m04Manifest.planner.atHome}</p></section>
-              <section><h5>En exterior</h5><p>{m04Manifest.planner.outdoors}</p></section>
+              <section><h5>Al aire libre</h5><p>{m04Manifest.planner.outdoors}</p></section>
               <section><h5>A distancia</h5><p>{m04Manifest.planner.remote}</p></section>
               <section><h5>Seguridad</h5><p>{m04Manifest.planner.safety}</p></section>
               <section><h5>Consentimiento</h5><p>{m04Manifest.planner.consent}</p></section>
             </div>
           </details>
-        </div>
+        </section>
       </div>
     </section>
   );

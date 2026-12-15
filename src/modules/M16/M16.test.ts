@@ -10,8 +10,8 @@ import {
 } from "./manifest";
 
 describe("M16 — Hoy no tienes que hacerte el fuerte", () => {
-  it("expone un manifest planned con estados y aceptación suficiente", () => {
-    expect(m16Manifest.status).toBe("planned");
+  it("está listo para la demo local y cumple el contrato de la escena", () => {
+    expect(m16Manifest.status).toBe("ready");
     expect(m16Manifest.scene).toBe("hug");
     expect(m16Manifest.sceneContract.semanticStates).toContain("reduced-motion");
     expect(m16Manifest.sceneContract.semanticStates).toContain("revoked");

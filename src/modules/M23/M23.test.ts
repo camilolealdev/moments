@@ -13,9 +13,10 @@ import {
 } from "./manifest";
 
 describe("M23 — Tú eliges el plan", () => {
-  it("expone un manifest planificado con planner completo", () => {
+  it("queda listo para la demo local con planner completo", () => {
     expect(m23Manifest.id).toBe("M23");
-    expect(m23Manifest.status).toBe("planned");
+    expect(m23Manifest.status).toBe("ready");
+    expect(m23Manifest.acceptance.join(" ")).toContain("demo local sin redención real");
     expect(m23Manifest.sceneContract.semanticStates).toContain("prepared-local");
     expect(m23Manifest.planner.ingredients.length).toBeGreaterThan(1);
     expect(m23Manifest.planner.materials.length).toBeGreaterThan(1);
@@ -47,6 +48,9 @@ describe("M23 — Tú eliges el plan", () => {
   it("exige elección completa y consentimiento antes de preparar", () => {
     const base = { time: 30 as const, energy: "low" as const, budget: "free" as const, mode: "home" as const, selectedPlanId: "slow-coffee" };
     expect(canPrepareM23({ ...base, consent: false })).toBe(false);
+    expect(canPrepareM23({ ...base, consent: true, selectedPlanId: "unknown" })).toBe(false);
+    expect(canPrepareM23({ ...base, consent: true, time: 15 })).toBe(false);
+    expect(canPrepareM23({ ...base, consent: true, mode: "outdoors" })).toBe(false);
     expect(canPrepareM23({ ...base, consent: true })).toBe(true);
     expect(canPrepareM23({ ...base, selectedPlanId: null, consent: true })).toBe(false);
   });

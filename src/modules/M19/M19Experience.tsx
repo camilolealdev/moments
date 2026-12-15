@@ -82,7 +82,7 @@ export function M19Experience() {
   const [completedSteps, setCompletedSteps] = useState<number[]>([]);
   const [consent, setConsent] = useState(false);
   const [plannerMode, setPlannerMode] = useState<M19ContextMode>("home");
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(true);
   const sceneRef = useRef<HTMLDivElement>(null);
   const momoRef = useRef<SVGGElement>(null);
   const pipoRef = useRef<SVGGElement>(null);
@@ -116,15 +116,16 @@ export function M19Experience() {
       if (pipoRef.current) gsap.set(pipoRef.current, { transformOrigin: "50% 80%" });
       if (pencilRef.current) gsap.set(pencilRef.current, { transformOrigin: "50% 50%" });
       if (!reducedMotion) {
-        if (momoRef.current) gsap.to(momoRef.current, { y: -4, rotation: -1, duration: 2.4, ease: "sine.inOut", repeat: -1, yoyo: true });
-        if (pipoRef.current) gsap.to(pipoRef.current, { y: -5, rotation: 1, duration: 2.8, ease: "sine.inOut", repeat: -1, yoyo: true, delay: 0.35 });
-        if (pencilRef.current) gsap.to(pencilRef.current, { rotation: 3, duration: 1.8, ease: "sine.inOut", repeat: -1, yoyo: true, delay: 0.2 });
+        if (momoRef.current) gsap.to(momoRef.current, { y: -4, rotation: -1, duration: 2.4, ease: "sine.inOut", repeat: 1, yoyo: true });
+        if (pipoRef.current) gsap.to(pipoRef.current, { y: -5, rotation: 1, duration: 2.2, ease: "sine.inOut", repeat: 1, yoyo: true, delay: 0.35 });
+        if (pencilRef.current) gsap.to(pencilRef.current, { rotation: 3, duration: 1.8, ease: "sine.inOut", repeat: 1, yoyo: true, delay: 0.2 });
       }
     }, sceneRef);
     return () => context.revert();
   }, [reducedMotion]);
 
   const chooseSkill = (nextSkillId: M19SkillId) => {
+    if (nextSkillId === skillId) return;
     setSkillId(nextSkillId);
     setRole(null);
     setPhase("skill-selected");
@@ -133,7 +134,7 @@ export function M19Experience() {
   };
 
   const chooseRole = (nextRole: M19Role) => {
-    if (!skill) return;
+    if (!skill || nextRole === role) return;
     setRole(nextRole);
     setPhase("role-selected");
     setCompletedSteps([]);
@@ -151,7 +152,7 @@ export function M19Experience() {
   };
 
   const toggleStep = (stepIndex: number) => {
-    if (phase !== "practicing") return;
+    if (!consent || phase !== "practicing") return;
     setCompletedSteps((current) => toggleM19Step(current, stepIndex));
   };
 
@@ -167,6 +168,7 @@ export function M19Experience() {
 
   const reset = () => {
     setSkillId(null);
+    setPlannerMode("home");
     setRole(null);
     setPhase("idle");
     setCompletedSteps([]);
@@ -174,18 +176,18 @@ export function M19Experience() {
   };
 
   return (
-    <section className={styles.root} data-state={semanticState} aria-labelledby={titleId}>
+    <section className={styles.root} data-state={semanticState} data-reduced-motion={reducedMotion} aria-labelledby={titleId}>
       <div className={styles.intro}>
-        <p className={styles.eyebrow}>M19 · Aprender · 1 unidad</p>
+        <p className={styles.eyebrow}>M19 · Aprender</p>
         <h2 className={styles.title} id={titleId}>Te enseño mi <em>pequeño superpoder.</em></h2>
-        <p className={styles.lede}>Una habilidad pequeña puede ser una forma muy grande de acercarnos. Aquí nadie examina a nadie: elegimos, probamos y paramos cuando queramos.</p>
+        <p className={styles.lede}>Una habilidad pequeña puede ser una forma muy grande de acercarnos. Aquí nadie examina a nadie. Elegimos, probamos y paramos cuando queramos.</p>
       </div>
 
       <div className={styles.workspace} ref={sceneRef}>
         <div className={styles.scene}>
           <div className={styles.sceneTopline}>
             <span>{skill ? `${skill.title} · ${role ? M19_ROLE_COPY[role].label : "elige un rol"}` : "La tarjeta espera una habilidad"}</span>
-            <span className={styles.stateBadge} data-state={semanticState}>{semanticState.replaceAll("-", " ")}</span>
+            <span className={styles.stateBadge} data-state={semanticState}>{phase === "practice-complete" ? "¡Lo lograron!" : `${completedSteps.length}/3 pasos`}</span>
           </div>
           <M19Scene momoRef={momoRef} pipoRef={pipoRef} pencilRef={pencilRef} />
           <p className={styles.sceneHint} role="status" aria-live="polite">
@@ -246,13 +248,14 @@ export function M19Experience() {
                 </div>
                 <span className={styles.progress}>{completedSteps.length}/{skill.steps.length}</span>
               </div>
+              <p className={styles.fallback}><strong>Para esta práctica</strong> · {skill.materials.join(" · ")}. {skill.safety}</p>
               <ol className={styles.stepsList} aria-label={`Pasos para ${skill.title}`}>
                 {skill.steps.map((step, index) => {
                   const completed = completedSteps.includes(index);
                   return (
                     <li className={`${styles.step} ${completed ? styles.stepComplete : ""}`} key={step}>
-                      <button type="button" className={styles.stepButton} aria-pressed={completed} disabled={phase !== "practicing"} onClick={() => toggleStep(index)}>
-                        <span className={styles.stepNumber}>{completed ? "✓" : index + 1}</span>
+                      <button type="button" className={styles.stepButton} aria-pressed={completed} disabled={!consent || phase !== "practicing"} onClick={() => toggleStep(index)}>
+                        <span className={styles.stepNumber} aria-hidden="true">{completed ? "✓" : index + 1}</span>
                         <span>{step}</span>
                       </button>
                     </li>
@@ -264,15 +267,20 @@ export function M19Experience() {
                 <span>Acepto practicar este intercambio ahora. Puedo pausar, cambiar de rol o retirar mi consentimiento sin dar explicaciones.</span>
               </label>
               <p className={styles.status} role="status" aria-live="polite">
-                {!consent ? "Falta el consentimiento de la persona que participa." : phase === "steps-revealed" ? "Consentimiento recibido. Ya pueden comenzar." : phase === "practicing" && !allStepsComplete ? `Práctica en curso: faltan ${skill.steps.length - completedSteps.length} pasos.` : phase === "practice-complete" ? "Práctica cerrada en esta vista local." : "Los tres pasos están completos; pueden cerrar la práctica."}
+                {!consent
+                  ? phase === "practicing" ? "Consentimiento retirado. La práctica queda en pausa." : "Si ambos quieren practicar, marca la casilla para empezar."
+                  : phase === "steps-revealed" ? "Ya pueden comenzar."
+                  : phase === "practice-complete" ? "Práctica terminada en esta tarjeta."
+                  : allStepsComplete ? "Ya practicaron los tres pasos. Pueden cerrar la práctica."
+                  : `Marca cada paso al practicarlo. Llevan ${completedSteps.length} de ${skill.steps.length}.`}
               </p>
               <div className={styles.actions}>
                 {phase === "steps-revealed" && <button className={styles.primaryButton} type="button" onClick={startPractice} disabled={!consent}>Comenzar práctica</button>}
                 {phase === "practicing" && <button className={styles.primaryButton} type="button" onClick={closePractice} disabled={!canCompleteM19({ skill, completedSteps, consent, phase })}>Cerrar la práctica</button>}
-                {phase === "practice-complete" && <span className={styles.completeBadge}>Práctica completa · local</span>}
+                {phase === "practice-complete" && <span className={styles.completeBadge}>Práctica completa</span>}
                 <button className={styles.secondaryButton} type="button" onClick={reset}>Elegir otra habilidad</button>
               </div>
-              <p className={styles.fallback}><strong>Ruta accesible:</strong> los tres pasos permanecen como texto y botones con estado; no hace falta ver la animación para enseñar, aprender o terminar. {reducedMotion ? "Las animaciones están reducidas." : "La animación de los personajes es decorativa."}</p>
+              <p className={styles.fallback}>Pueden mirar sin participar o repetir un paso. Si cambian de habilidad o de rol, la práctica empieza de nuevo.</p>
             </section>
           )}
         </div>
@@ -281,7 +289,7 @@ export function M19Experience() {
       <aside className={styles.planner} id={plannerId} aria-labelledby={`${plannerId}-title`}>
         <div className={styles.plannerHeading}>
           <div>
-            <p className={styles.eyebrow}>Planner completo</p>
+            <p className={styles.eyebrow}>Antes de practicar</p>
             <h3 id={`${plannerId}-title`}>Que compartir también sea sencillo.</h3>
           </div>
           <span className={styles.duration}>{m19Manifest.planner.duration}</span>
@@ -300,7 +308,7 @@ export function M19Experience() {
           <section className={styles.plannerCard}><h4>Modalidades</h4><p><strong>Casa:</strong> {m19Manifest.planner.atHome}</p><p><strong>Exterior:</strong> {m19Manifest.planner.outdoors}</p><p><strong>Remoto:</strong> {m19Manifest.planner.remote}</p></section>
           <section className={`${styles.plannerCard} ${styles.plannerCardSafety}`}><h4>Seguridad y consentimiento</h4><p><strong>Seguridad:</strong> {m19Manifest.planner.safety}</p><p><strong>Consentimiento:</strong> {m19Manifest.planner.consent}</p></section>
         </div>
-        <p className={styles.localNote}>Propuesta local: no se crean cuentas, no se graba la práctica, no se llama a APIs y no se envía contenido.</p>
+        <p className={styles.localNote}>La práctica se queda en esta tarjeta. No se crean cuentas ni se graba o envía contenido.</p>
       </aside>
     </section>
   );

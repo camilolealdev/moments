@@ -111,10 +111,10 @@ export function M08Experience() {
   return (
     <section className={styles.root} data-reduced-motion={reducedMotion} aria-labelledby={`${plannerId}-title`}>
       <div className={styles.intro}>
-        <p className={styles.eyebrow}>M08 · Cuidado · módulo planificado</p>
+        <p className={styles.eyebrow}>M08 · Cuidado · Invitación local</p>
         <h2 className={styles.title} id={`${plannerId}-title`}>Mi cocina, <em>tu plato favorito.</em></h2>
         <p className={styles.lede}>{m08Manifest.copy.promise} Escoge una receta sencilla y ármala con lo que de verdad tengan, sin promesas de inventario.</p>
-        <p className={styles.statusNote} role="note">M08 está en estado <strong>planned</strong>: prepara una invitación local, no una compra ni una reserva.</p>
+        <p className={styles.statusNote} role="note">Prepara una invitación local. No se realizan compras ni reservas.</p>
       </div>
 
       <div className={styles.workspace}>

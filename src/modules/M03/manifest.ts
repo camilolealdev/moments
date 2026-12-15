@@ -55,12 +55,12 @@ export const m03RouteModes: ReadonlyArray<{
 export const m03Manifest: ModuleManifest = assertModuleManifest({
   id: "M03",
   title: "Una vuelta a la manzana",
-  status: "planned",
+  status: "ready",
   category: "Afuera",
   scene: "walk",
   copy: {
     promise: "Caminar juntos sin prisa y volver con una historia pequeña.",
-    hint: "Acompaña a Pipo por tres hitos, con o sin ubicación precisa.",
+    hint: "Acompaña a Pipo por tres hitos, sin compartir tu ubicación precisa.",
   },
   palette: {
     accent: "#4f9f70",
@@ -102,14 +102,14 @@ export const m03Manifest: ModuleManifest = assertModuleManifest({
     ],
     freeAlternative: "Dibujar tres hitos en una hoja y recorrer la casa siguiendo la misma secuencia.",
     economicAlternative: "Caminar por calles conocidas y llevar agua de casa; no hace falta pagar una actividad.",
-    atHome: "Hacer una vuelta de tres habitaciones: salir, descubrir un detalle y regresar al lugar de inicio.",
+    atHome: "Si llueve o salir es difícil, elegir tres puntos de una habitación o imaginar la ruta desde una silla. Descubrir un detalle y regresar al inicio.",
     outdoors: "Recorrer una manzana o tramo conocido a ritmo conversado; elegir lugares públicos y transitados.",
     remote: "Caminar cada quien en su zona y abrir una llamada al llegar a cada hito; compartir solo descripciones generales.",
     safety: "Revisar clima, iluminación, accesibilidad y tráfico; no compartir ubicación exacta ni caminar si alguien no se siente seguro.",
     consent: "Ambas personas acuerdan el ritmo, la duración y la posibilidad de detenerse; la tarjeta no rastrea ni confirma una ruta real.",
   },
   acceptance: [
-    "El manifiesto conserva M03 como planned hasta que exista integración en el catálogo y una redención coordinada.",
+    "La vuelta se puede reiniciar en la demo local sin registrar el recorrido ni efectuar un canje.",
     "La escena muestra tres hitos diferenciados y permite avanzar o volver a cualquiera de ellos.",
     "El avance de Pipo usa referencias DOM/SVG y ofrece una ruta funcional equivalente con prefers-reduced-motion.",
     "La interfaz explica una modalidad sin geolocalización precisa y no solicita coordenadas.",

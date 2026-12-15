@@ -17,7 +17,6 @@ export function M03Experience() {
   const headingId = useId().replaceAll(":", "");
   const routeTitleId = `${headingId}-route-title`;
   const routeDescriptionId = `${headingId}-route-description`;
-  const routePathRef = useRef<SVGPathElement>(null);
   const routeProgressRef = useRef<SVGPathElement>(null);
   const pipoRef = useRef<SVGGElement>(null);
   const [activeStopIndex, setActiveStopIndex] = useState(0);
@@ -28,12 +27,11 @@ export function M03Experience() {
   const isComplete = activeStopIndex === m03RouteStops.length - 1;
 
   useEffect(() => {
-    const path = routePathRef.current;
     const progress = routeProgressRef.current;
     const pipo = pipoRef.current;
-    if (!path || !progress || !pipo) return;
+    if (!progress || !pipo) return;
 
-    const routeLength = typeof path.getTotalLength === "function" ? path.getTotalLength() : 1000;
+    const routeLength = typeof progress.getTotalLength === "function" ? progress.getTotalLength() : 1000;
     gsap.set(progress, { strokeDasharray: routeLength, strokeDashoffset: routeLength });
     gsap.set(pipo, {
       attr: {
@@ -45,14 +43,13 @@ export function M03Experience() {
   useEffect(() => {
     const progress = routeProgressRef.current;
     const pipo = pipoRef.current;
-    const path = routePathRef.current;
     const stop = m03RouteStops[activeStopIndex];
-    if (!progress || !pipo || !path || !stop) return;
+    if (!progress || !pipo || !stop) return;
 
-    const routeLength = typeof path.getTotalLength === "function" ? path.getTotalLength() : 1000;
+    const routeLength = typeof progress.getTotalLength === "function" ? progress.getTotalLength() : 1000;
     const progressLength = routeLength * (activeStopIndex / (m03RouteStops.length - 1));
     const destination = `translate(${stop.position.x} ${stop.position.y})`;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
     if (reduceMotion) {
       gsap.set(pipo, { attr: { transform: destination } });
@@ -81,7 +78,7 @@ export function M03Experience() {
   return (
     <section className={styles.module} aria-labelledby={headingId}>
       <header className={styles.intro}>
-        <p className={styles.eyebrow}>M03 · Afuera · estado: planificado</p>
+        <p className={styles.eyebrow}>M03 · Afuera</p>
         <h2 id={headingId}>
           Una vuelta a la <em>manzana.</em>
         </h2>
@@ -95,7 +92,7 @@ export function M03Experience() {
               <p className={styles.eyebrow}>Ruta ilustrada</p>
               <h3>Un paso, un detalle, un regreso</h3>
             </div>
-            <span className={styles.status}>M03 · planned</span>
+            <span className={styles.status}>{isComplete ? "Vuelta completa" : `Hito ${activeStopIndex + 1} de ${m03RouteStops.length}`}</span>
           </div>
 
           <figure className={styles.routeFigure}>
@@ -103,14 +100,15 @@ export function M03Experience() {
               className={styles.routeSvg}
               viewBox="0 0 640 360"
               role="img"
-              aria-labelledby={`${routeTitleId} ${routeDescriptionId}`}
+              aria-labelledby={routeTitleId}
+              aria-describedby={routeDescriptionId}
             >
               <title id={routeTitleId}>Ruta de Pipo con tres hitos</title>
               <desc id={routeDescriptionId}>
                 Una línea verde conecta la salida, una pausa curiosa y el regreso elegido. Pipo se mueve hasta el hito activo.
               </desc>
               <path className={styles.routePath} d={ROUTE_PATH} />
-              <path ref={routePathRef} className={styles.routeProgress} d={ROUTE_PATH} />
+              <path ref={routeProgressRef} className={styles.routeProgress} d={ROUTE_PATH} />
 
               {m03RouteStops.map((stop, index) => (
                 <g key={stop.id} aria-hidden="true">
@@ -142,7 +140,7 @@ export function M03Experience() {
             </figcaption>
           </figure>
 
-          <div className={styles.progress} aria-label="Progreso de la ruta">
+          <div className={styles.progress}>
             <div className={styles.progressTrack} aria-hidden="true">
               <span className={styles.progressValue} style={{ width: `${((activeStopIndex + 1) / m03RouteStops.length) * 100}%` }} />
             </div>
@@ -152,7 +150,7 @@ export function M03Experience() {
           </div>
 
           <button className={styles.button} type="button" onClick={advanceRoute}>
-            {isComplete ? "Volver a empezar la vuelta" : activeStopIndex === 0 ? "Comenzar la vuelta" : `Seguir a ${m03RouteStops[activeStopIndex + 1].shortLabel.toLowerCase()}`}
+            {isComplete ? "Volver a empezar la vuelta" : activeStopIndex === 0 ? "Ir a la pausa curiosa" : "Emprender el regreso"}
           </button>
         </div>
 
@@ -201,14 +199,14 @@ export function M03Experience() {
           </ol>
 
           <p className={styles.moduleNotice} role="note">
-            Este es un prototipo de experiencia: no rastrea la caminata, no reserva lugares y aún no activa una redención real.
+            Esta vuelta es una simulación local. No se registra tu recorrido ni se hacen reservas o canjes.
           </p>
         </div>
 
         <section className={styles.planner} aria-labelledby={`${headingId}-planner`}>
           <div className={styles.plannerIntro}>
             <div>
-              <p className={styles.eyebrow}>Planner</p>
+              <p className={styles.eyebrow}>Preparen la vuelta</p>
               <h3 id={`${headingId}-planner`}>Que salir sea fácil</h3>
             </div>
             <span className={styles.duration}>{m03Manifest.planner.duration}</span>
@@ -228,7 +226,7 @@ export function M03Experience() {
           <details className={styles.plannerDetails}>
             <summary>Ver preparación, alternativas, modalidades y cuidados</summary>
             <dl>
-              <div><dt>Preparación</dt><dd>{m03Manifest.planner.preparation.join(" · ")}</dd></div>
+              <div><dt>Preparación</dt><dd><ol>{m03Manifest.planner.preparation.map((step) => <li key={step}>{step}</li>)}</ol></dd></div>
               <div><dt>Alternativa gratis</dt><dd>{m03Manifest.planner.freeAlternative}</dd></div>
               <div><dt>Alternativa económica</dt><dd>{m03Manifest.planner.economicAlternative}</dd></div>
               <div><dt>En casa</dt><dd>{m03Manifest.planner.atHome}</dd></div>

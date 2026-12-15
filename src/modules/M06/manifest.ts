@@ -4,7 +4,7 @@ import { assertModuleManifest } from "../types";
 export const m06Manifest = assertModuleManifest({
   id: "M06",
   title: "Un antojito sin motivo",
-  status: "planned",
+  status: "ready",
   category: "Disfrute",
   scene: "food",
   copy: {

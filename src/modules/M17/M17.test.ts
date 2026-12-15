@@ -10,8 +10,8 @@ import {
 } from "./manifest";
 
 describe("M17 — Esa tarea que nadie quiere hacer", () => {
-  it("expone un manifest planned con estados y criterios suficientes", () => {
-    expect(m17Manifest.status).toBe("planned");
+  it("está listo para la demo local y cumple el contrato de la escena", () => {
+    expect(m17Manifest.status).toBe("ready");
     expect(m17Manifest.scene).toBe("help");
     expect(m17Manifest.sceneContract.semanticStates).toContain("help-offered");
     expect(m17Manifest.sceneContract.semanticStates).toContain("completed");

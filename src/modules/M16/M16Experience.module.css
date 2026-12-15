@@ -1,8 +1,8 @@
 .root {
   --m16-ink: #253d33;
-  --m16-muted: #5f6c77;
+  --m16-muted: #45525d;
   --m16-accent: #7792c8;
-  --m16-accent-dark: #536f9f;
+  --m16-accent-dark: #395887;
   --m16-surface: #fffaf4;
   --m16-line: #d9e0ec;
   color: var(--m16-ink);

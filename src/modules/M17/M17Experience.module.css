@@ -1,8 +1,8 @@
 .root {
   --m17-ink: #3d3046;
   --m17-muted: #6d6262;
-  --m17-accent: #e19b61;
-  --m17-accent-dark: #a65e2d;
+  --m17-accent: #914b18;
+  --m17-accent-dark: #824116;
   --m17-surface: #fff5e5;
   --m17-line: rgba(61, 48, 70, 0.15);
   color: var(--m17-ink);

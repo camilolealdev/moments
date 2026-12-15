@@ -10,8 +10,8 @@ import {
 } from "./manifest";
 
 describe("M15 — Una banda sonora para ti", () => {
-  it("expone un manifest planned con contrato musical y criterios suficientes", () => {
-    expect(m15Manifest.status).toBe("planned");
+  it("está listo para la demo local y cumple el contrato de la escena", () => {
+    expect(m15Manifest.status).toBe("ready");
     expect(m15Manifest.scene).toBe("music");
     expect(m15Manifest.sceneContract.semanticStates).toContain("playlist-building");
     expect(m15Manifest.sceneContract.semanticStates).toContain("reduced-motion");

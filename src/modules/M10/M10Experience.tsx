@@ -27,7 +27,7 @@ export function M10Experience() {
   const [restBoundary, setRestBoundary] = useState<M10RestBoundaryId | null>(null);
   const [consent, setConsent] = useState(false);
   const [prepared, setPrepared] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(true);
   const [announcement, setAnnouncement] = useState("El escritorio está listo para transformarse.");
 
   const rootRef = useRef<HTMLElement>(null);
@@ -102,13 +102,14 @@ export function M10Experience() {
     setPrepared(false);
     setAnnouncement(
       nextStep
-        ? `${M10_CHECKLIST_STEPS[stepIndex].label} listo. Ahora: ${nextStep.label.toLowerCase()}.`
+        ? `Paso ${stepIndex + 1} listo. Sigue con «${nextStep.label}».`
         : "El picnic de trabajo está listo. Elige un límite de descanso antes de empezar.",
     );
   }
 
   function resetExperience() {
     setCompletedSteps([]);
+    setMode("home");
     setRestBoundary(null);
     setConsent(false);
     setPrepared(false);
@@ -118,13 +119,13 @@ export function M10Experience() {
   function prepareProposal() {
     if (!checklistComplete || !restBoundary || !consent) return;
     setPrepared(true);
-    setAnnouncement("Propuesta preparada solo en esta tarjeta; no se contactó ni reservó nada.");
+    setAnnouncement("El picnic de trabajo está listo.");
   }
 
   const sceneDescription = checklistComplete
     ? "El escritorio se convirtió en un picnic de trabajo con herramientas mínimas y una señal de descanso."
     : completedSteps.length >= 2
-      ? "La base de picnic ya apareció; completa el checklist para añadir herramientas y un límite de descanso."
+      ? "La base de picnic ya apareció; sigue los pasos para añadir herramientas y un límite de descanso."
       : "Un escritorio espera los cuatro pasos que lo convertirán en un picnic de trabajo.";
 
   return (
@@ -136,8 +137,8 @@ export function M10Experience() {
       aria-labelledby={titleId}
     >
       <header className={styles.intro}>
-        <p className={styles.eyebrow}>M10 · Afuera · módulo planificado</p>
-        <h2 id={titleId}>Oficina temporal <em>al aire libre.</em></h2>
+        <p className={styles.eyebrow}>M10 · Afuera · Demo local</p>
+        <h2 id={titleId}>Oficina temporal <em>al aire libre</em></h2>
         <p className={styles.lede}>{m10Manifest.copy.promise} Convierte la estación de trabajo en un pequeño picnic y deja que el descanso también entre en la agenda.</p>
         <p className={styles.statusNote} role="note">
           Esta tarjeta prepara una propuesta local. No reserva lugares, no confirma conectividad y no activa una redención real.
@@ -148,10 +149,10 @@ export function M10Experience() {
         <div className={styles.sceneCard}>
           <div className={styles.sceneHeader}>
             <div>
-              <p className={styles.eyebrow}>Escena vectorial</p>
+              <p className={styles.eyebrow}>Tu espacio</p>
               <h3>Del escritorio al picnic</h3>
             </div>
-            <span className={styles.stateBadge} data-state={semanticState}>{semanticState}</span>
+            <span className={styles.stateBadge} data-state={semanticState}>{prepared ? "Propuesta lista" : checklistComplete ? "Picnic listo" : "En preparación"}</span>
           </div>
 
           <figure className={styles.illustration}>
@@ -159,7 +160,7 @@ export function M10Experience() {
               className={styles.svg}
               viewBox="0 0 640 390"
               role="img"
-              aria-labelledby={`${svgTitleId} ${svgDescriptionId}`}
+              aria-labelledby={svgTitleId}
               aria-describedby={fallbackId}
             >
               <title id={svgTitleId}>Escritorio que se transforma en picnic de trabajo</title>
@@ -214,7 +215,7 @@ export function M10Experience() {
               </g>
             </svg>
             <figcaption id={fallbackId} className={styles.fallback}>
-              <strong>Ruta accesible:</strong> {sceneDescription} {reducedMotion ? "La animación está reducida; cada paso se refleja directamente en el texto y el estado." : "La ilustración es decorativa; el checklist y su estado también están disponibles como texto."}
+              {sceneDescription}
             </figcaption>
           </figure>
 
@@ -237,14 +238,14 @@ export function M10Experience() {
         <div className={styles.controls}>
           <div className={styles.sectionHeading}>
             <div>
-              <p className={styles.eyebrow}>Interacción principal</p>
+              <p className={styles.eyebrow}>Paso a paso</p>
               <h3>Una transformación a la vez</h3>
             </div>
             <button className={styles.resetButton} type="button" onClick={resetExperience}>Reiniciar</button>
           </div>
-          <p className={styles.helper}>Completa el checklist en orden. El lugar, los materiales y el tiempo se verifican entre ustedes; esta tarjeta no supone que algo esté disponible.</p>
+          <p className={styles.helper}>Sigue los cuatro pasos en orden. Confirmen juntos el lugar, los materiales y el tiempo disponible.</p>
 
-          <ol className={styles.checklist} aria-label="Checklist para transformar el escritorio">
+          <ol className={styles.checklist} aria-label="Pasos para transformar el escritorio">
             {M10_CHECKLIST_STEPS.map((step, index) => {
               const selected = completedSteps.includes(step.id);
               const unlocked = step.id === activeStep;
@@ -254,8 +255,7 @@ export function M10Experience() {
                     className={classNames(styles.checkButton, selected && styles.checkButtonDone, unlocked && styles.checkButtonActive)}
                     type="button"
                     disabled={selected || !unlocked}
-                    aria-pressed={selected}
-                    aria-label={`${step.label}: ${selected ? "completado" : unlocked ? "completar ahora" : "bloqueado hasta completar el paso anterior"}`}
+                    aria-describedby={`${id}-${step.id}`}
                     onClick={() => completeStep(step.id)}
                   >
                     <span className={styles.stepNumber}>{selected ? "✓" : index + 1}</span>
@@ -264,7 +264,7 @@ export function M10Experience() {
                       <small>{selected ? "Listo" : unlocked ? "Activar este paso" : "Se desbloquea después"}</small>
                     </span>
                   </button>
-                  <span className={styles.stepInstruction}>{step.instruction}</span>
+                  <span id={`${id}-${step.id}`} className={styles.stepInstruction}>{step.instruction}</span>
                 </li>
               );
             })}
@@ -275,7 +275,7 @@ export function M10Experience() {
       <div className={styles.planner} id={plannerId}>
         <div className={styles.plannerHeading}>
           <div>
-            <p className={styles.eyebrow}>Planner completo</p>
+            <p className={styles.eyebrow}>Antes del picnic</p>
             <h3>Que el paisaje también cuide el ritmo</h3>
           </div>
           <span className={styles.duration}>{m10Manifest.planner.duration}</span>
@@ -288,7 +288,12 @@ export function M10Experience() {
               key={option}
               type="button"
               aria-pressed={mode === option}
-              onClick={() => { setMode(option); setPrepared(false); }}
+              onClick={() => {
+                if (mode === option) return;
+                setMode(option);
+                setConsent(false);
+                setPrepared(false);
+              }}
             >
               {M10_MODE_COPY[option].label}
             </button>
@@ -340,7 +345,7 @@ export function M10Experience() {
                   name={`${id}-rest-boundary`}
                   value={option.id}
                   checked={restBoundary === option.id}
-                  onChange={() => { setRestBoundary(option.id); setPrepared(false); }}
+                  onChange={() => { setRestBoundary(option.id); setConsent(false); setPrepared(false); }}
                 />
                 <span><strong>{option.label}</strong><small>{option.description}</small></span>
               </label>
@@ -349,24 +354,24 @@ export function M10Experience() {
         </fieldset>
 
         <p className={styles.boundarySummary} role="status">
-          {selectedBoundary ? <><strong>Límite elegido:</strong> {selectedBoundary.description}</> : "Todavía no hay un límite elegido; acuerden uno antes de comenzar."}
+          {selectedBoundary ? <><strong>Límite elegido:</strong> {selectedBoundary.description}</> : "Acuerden un límite antes de comenzar."}
         </p>
 
         <label className={styles.consent}>
-          <input type="checkbox" checked={consent} onChange={(event) => { setConsent(event.target.checked); setPrepared(false); }} />
-          <span>Acepto que esto es una propuesta coordinable y que cualquiera puede pausar, cambiarla o rechazarla.</span>
+          <input type="checkbox" disabled={!checklistComplete || !restBoundary} checked={consent} onChange={(event) => { setConsent(event.target.checked); setPrepared(false); }} />
+          <span>Acepto este plan y el límite elegido. Cualquiera puede pedir una pausa, cambiar el plan o decir que no.</span>
         </label>
-        <button className={styles.proposalButton} type="button" onClick={prepareProposal} disabled={!checklistComplete || !restBoundary || !consent}>
-          {prepared ? "Propuesta preparada" : "Preparar propuesta local"}
+        <button className={styles.proposalButton} type="button" onClick={prepareProposal} disabled={!checklistComplete || !restBoundary || !consent || prepared}>
+          {prepared ? "Propuesta preparada" : "Preparar propuesta"}
         </button>
         <p className={styles.proposalStatus} role="status" aria-live="polite">
           {prepared
-            ? "Estado local: propuesta preparada. Aún no se ha reservado, comprado ni contactado a nadie."
+            ? `Propuesta lista para conversar. ${M10_MODE_COPY[mode].label} · ${selectedBoundary?.label}. No se hizo ninguna reserva, compra ni envío.`
             : checklistComplete
               ? restBoundary
-                ? consent ? "Puedes preparar una propuesta local cuando ambas personas estén de acuerdo." : "Marca el consentimiento para continuar."
+                ? consent ? "Ya puedes preparar la propuesta." : "Marca el consentimiento para continuar."
                 : "Elige un límite de descanso para continuar."
-              : "Completa el checklist para preparar la propuesta local."}
+              : "Completa los cuatro pasos para preparar la propuesta."}
         </p>
       </div>
     </section>

@@ -32,9 +32,9 @@ describe("M04 — Abrir en caso de necesitar un abrazo", () => {
     container.remove();
   });
 
-  it("declares a planned, integration-safe manifest with a complete planner", () => {
+  it("declara la experiencia lista para la demo local", () => {
     expect(m04Manifest.id).toBe("M04");
-    expect(m04Manifest.status).toBe("planned");
+    expect(m04Manifest.status).toBe("ready");
     expect(m04Manifest.scene).toBe("hug");
     expect(m04Manifest.sceneContract.semanticStates).toEqual([
       "consent-required",
@@ -95,7 +95,11 @@ describe("M04 — Abrir en caso de necesitar un abrazo", () => {
     expect(section?.dataset.state).toBe("embraced");
     expect(container.querySelector("[data-status='embraced']")?.textContent).toContain("Abrazo formado");
     expect(approachButton?.textContent).toContain("Abrazo formado");
-    expect(container.textContent).toContain("Fallback accesible");
+    expect(container.textContent).toContain("simulación local");
+    await act(async () => checkboxes[0].click());
+    expect(section?.dataset.state).toBe("consent-required");
+    expect(approachButton?.disabled).toBe(true);
+    expect(container.querySelector("[role='status']")?.textContent).toContain("Falta un acuerdo");
   });
 });
 

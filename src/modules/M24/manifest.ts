@@ -167,7 +167,7 @@ export type M24SemanticState =
 export const m24Manifest: ModuleManifest = assertModuleManifest({
   id: "M24",
   title: "No dejemos pasar otro año",
-  status: "planned",
+  status: "ready",
   category: "Recuerdos",
   scene: "custom",
   copy: {
@@ -223,7 +223,8 @@ export const m24Manifest: ModuleManifest = assertModuleManifest({
     consent: "Cada mes se acuerda por separado y el consentimiento es específico, informado y revocable. Retirarlo quita la preparación local sin enviar mensajes ni cancelar eventos reales.",
   },
   acceptance: [
-    "El manifest conserva M24 como planned y representa doce unidades sin inventar fechas, lugares, disponibilidad ni negocios.",
+    "Las promesas de cada mes se revisan en la demo local sin redención real.",
+    "La tarjeta anual es local y representa doce unidades sin inventar fechas, lugares, disponibilidad ni negocios.",
     "La persona puede elegir uno o varios de los doce meses y quitar cualquier mes sin perder el resto.",
     "Cada mes elegido muestra una promesa editable limitada y sanitizada, además de tres pasos concretos y un límite de seguridad.",
     "La interfaz ofrece una revisión explícita del plan antes del consentimiento y permite volver a editarlo.",
@@ -250,11 +251,12 @@ export function sanitizeM24Promise(input: string): string {
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
     .replace(/\s+/g, " ")
     .trim()
-    .slice(0, 180);
+    .slice(0, 180)
+    .replace(/[\uD800-\uDBFF]$/, "");
 }
 
 export function getM24Promise(monthId: M24MonthId, customPromises: Readonly<Record<number, string>>): string {
-  return sanitizeM24Promise(customPromises[monthId] ?? "") || getM24Moment(monthId).promise;
+  return sanitizeM24Promise(customPromises[monthId] ?? getM24Moment(monthId).promise);
 }
 
 export function canPrepareM24(input: {

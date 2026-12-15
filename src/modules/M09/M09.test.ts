@@ -9,9 +9,9 @@ import {
 } from "./manifest";
 
 describe("M09 — Nos vemos en los créditos", () => {
-  it("expone un manifiesto planificado con planner y criterios completos", () => {
+  it("declara la experiencia lista para la demo local", () => {
     expect(m09Manifest.id).toBe("M09");
-    expect(m09Manifest.status).toBe("planned");
+    expect(m09Manifest.status).toBe("ready");
     expect(m09Manifest.sceneContract.semanticStates).toContain("home_alternative");
     expect(m09Manifest.sceneContract.reducedMotionFallback).toMatch(/texto/i);
     expect(m09Manifest.planner.ingredients.length).toBeGreaterThanOrEqual(3);

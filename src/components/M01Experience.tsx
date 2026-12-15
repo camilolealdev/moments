@@ -1,7 +1,7 @@
 "use client";
 
 import { buildGoogleMapsSearchUrl, buildYouTubeSearchUrl } from "@/lib/links";
-import { m01Planner } from "@/lib/experiences";
+import { m01Planner } from "@/lib/coffee-planner";
 import { useGiftDraft } from "@/store/useGiftDraft";
 import { CoffeeScene } from "./CoffeeScene";
 
@@ -16,7 +16,7 @@ export function M01Experience() {
       <div className="m01-grid__details">
         <div className="eyebrow">M01 · Tiempo compartido · 2 unidades</div>
         <h3>Un café también puede decir: <em>estoy aquí.</em></h3>
-        <p className="lede">Configura el momentito. La experiencia se redime coordinando con quien la regaló; pagar la tarjeta no prepaga el café.</p>
+        <p className="lede">Escribe tu invitación y acuerden cuándo verse. La solicitud es una simulación en este dispositivo. El café corre por cuenta de ustedes.</p>
         <div className="form-grid">
           <label>De parte de<input value={draft.sender} onChange={(event) => draft.setField("sender", event.target.value)} placeholder="Tu nombre" /></label>
           <label>Para<input value={draft.recipient} onChange={(event) => draft.setField("recipient", event.target.value)} placeholder="Nombre de quien recibe" /></label>
@@ -35,7 +35,7 @@ export function M01Experience() {
         </div>
         <label className="consent"><input type="checkbox" checked={draft.consent} onChange={(event) => draft.setConsent(event.target.checked)} /> Entiendo que esto solicita una experiencia y requiere coordinación y consentimiento de ambas personas.</label>
         <button className="button button--ink" onClick={draft.requestRedemption} disabled={!draft.consent || draft.redemptionRequested}>{draft.redemptionRequested ? "Solicitud simulada ✓" : "Solicitar redención"}</button>
-        {draft.redemptionRequested && <p className="notice" role="status"><strong>Simulación local:</strong> solicitud guardada en esta sesión. Aún no se contactó a nadie ni existe backend.</p>}
+        {draft.redemptionRequested && <p className="notice" role="status"><strong>Simulación local.</strong> La solicitud queda en esta sesión. Acuerden la fecha por su cuenta.</p>}
       </div>
     </section>
   );

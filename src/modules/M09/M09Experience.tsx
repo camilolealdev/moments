@@ -193,7 +193,7 @@ export function M09Experience() {
             <h2 className={styles.title} id={titleId}>Nos vemos en los créditos.</h2>
             <p className={styles.sceneHint}>{m09Manifest.copy.promise}</p>
           </div>
-          <span className={styles.statusPill}>planned</span>
+          <span className={styles.statusPill}>Invitación local</span>
         </div>
         <div className={styles.sceneCanvas}>
           <CurtainScene draft={draft} curtainsOpen={curtainsOpen} leftCurtainRef={leftCurtainRef} rightCurtainRef={rightCurtainRef} ticketGroupRef={ticketGroupRef} />
@@ -275,7 +275,7 @@ export function M09Experience() {
           <div className={styles.plannerBlock}><h4>Modalidades</h4><p><strong>Casa:</strong> {m09Manifest.planner.atHome}</p><p><strong>Exterior:</strong> {m09Manifest.planner.outdoors}</p><p><strong>Remoto:</strong> {m09Manifest.planner.remote}</p></div>
           <div className={styles.plannerBlock}><h4>Seguridad y consentimiento</h4><p><strong>Seguridad:</strong> {m09Manifest.planner.safety}</p><p><strong>Consentimiento:</strong> {m09Manifest.planner.consent}</p></div>
         </div>
-        <p className={styles.disclaimer}>M09 está en estado planned. Esta experiencia prepara una invitación local y no compra, reserva, contacta ni confirma cartelera, precios o disponibilidad.</p>
+        <p className={styles.disclaimer}>Esta experiencia prepara una invitación local y no compra, reserva, contacta ni confirma cartelera, precios o disponibilidad.</p>
       </aside>
     </section>
   );

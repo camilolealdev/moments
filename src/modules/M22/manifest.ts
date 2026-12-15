@@ -99,7 +99,7 @@ export function getM22Stage(id: M22StageId | string): (typeof M22_STAGES)[number
 }
 
 export function toggleM22CareStep(completed: readonly number[], stepIndex: number): number[] {
-  if (stepIndex < 0 || stepIndex >= M22_CARE_STEPS.length) return [...completed];
+  if (!Number.isInteger(stepIndex) || stepIndex < 0 || stepIndex >= M22_CARE_STEPS.length) return [...completed];
   return completed.includes(stepIndex)
     ? completed.filter((index) => index !== stepIndex)
     : [...completed, stepIndex].sort((a, b) => a - b);
@@ -110,7 +110,8 @@ export function canPrepareM22(input: {
   completedSteps: readonly number[];
   consent: boolean;
 }): boolean {
-  return Boolean(input.seed && input.completedSteps.length === M22_CARE_STEPS.length && input.consent);
+  return Boolean(input.seed && input.consent && input.completedSteps.length === M22_CARE_STEPS.length &&
+    M22_CARE_STEPS.every((_, index) => input.completedSteps.includes(index)));
 }
 
 export function canSetM22Reminder(input: {
@@ -142,7 +143,7 @@ export function getM22SemanticState(input: {
 export const m22Manifest: ModuleManifest = assertModuleManifest({
   id: "M22",
   title: "Planta algo para mañana",
-  status: "planned",
+  status: "ready",
   category: "Cuidado",
   scene: "custom",
   copy: {
@@ -197,7 +198,8 @@ export const m22Manifest: ModuleManifest = assertModuleManifest({
     consent: "Cada persona decide si participa, qué cuida y cuándo pausa. El consentimiento es explícito, informado y revocable; preparar el recordatorio no obliga a plantar, responder ni mantener el plan.",
   },
   acceptance: [
-    "El manifest mantiene M22 como planned y no recomienda especies peligrosas ni promete resultados de crecimiento.",
+    "El recordatorio funciona en la demo local sin redención real.",
+    "La guía de siembra es local y no recomienda especies peligrosas ni promete resultados de crecimiento.",
     "La persona puede elegir una semilla conocida o una alternativa simbólica de papel y recorrer cuatro etapas de observación.",
     "El checklist de cuatro pasos solo permite preparar el gesto tras consentimiento explícito y puede revocarse localmente.",
     "El recordatorio es texto temporal dentro de la vista; no usa notificaciones reales, persistencia, cámara, ubicación ni APIs externas.",

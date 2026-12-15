@@ -24,13 +24,13 @@ export const M19_SKILLS = [
   {
     id: "paper-star",
     title: "Una estrella de papel",
-    description: "Doblar y abrir una figura pequeña para dejar un deseo a la vista.",
+    description: "Dibujar una estrella y esconder un deseo bajo un doblez.",
     steps: [
-      "Elige una hoja y marca una diagonal con el dedo, sin rasgarla.",
-      "Dobla las puntas hacia el centro hasta formar una figura compacta.",
-      "Abre con cuidado, alisa los pliegues y elige dónde poner la estrella.",
+      "Dobla una hoja por la mitad como una tarjeta y vuelve a abrirla.",
+      "En una mitad, dibuja una cruz y una equis con el mismo centro para formar una estrella de ocho rayos.",
+      "Escribe un deseo junto a la estrella. Cierra la hoja y decide si quieres mostrarlo.",
     ],
-    materials: ["Una hoja reutilizada", "Una superficie plana"],
+    materials: ["Una hoja reutilizada", "Lápiz o marcador", "Una superficie plana"],
     safety: "No usar tijeras ni grapas para esta versión; detenerse si el papel irrita la piel.",
   },
   {
@@ -39,8 +39,8 @@ export const M19_SKILLS = [
     description: "Convertir tres trazos simples en un personaje del universo Momentitos.",
     steps: [
       "Dibuja una forma redonda para el cuerpo, sin preocuparte por que sea perfecta.",
-      "Añade dos ojos y una expresión que diga cómo te sientes hoy.",
-      "Completa con una línea de movimiento: una bufanda, una cola o una estrella.",
+      "Con un segundo trazo dibuja dos ojos unidos, como unas gafas.",
+      "Dibuja una curva para la boca y dale la expresión que quieras.",
     ],
     materials: ["Lápiz, marcador o pantalla", "Papel opcional"],
     safety: "Usar una postura cómoda y parar si la mano, la vista o el cuerpo necesitan descanso.",
@@ -51,7 +51,7 @@ export const M19_SKILLS = [
     description: "Aprender un nudo sencillo para recordar una intención amable.",
     steps: [
       "Elige una cinta, cordón o tira de tela que no apriete y deja dos puntas visibles.",
-      "Cruza una punta sobre la otra y pasa la misma punta por debajo.",
+      "Forma un aro sobre la mesa, cruza una punta sobre la cinta y pásala por el aro.",
       "Ajusta solo hasta que quede firme; nombra una intención que quieras recordar.",
     ],
     materials: ["Cinta, cordón o tira de tela suave", "Un lugar despejado"],
@@ -92,6 +92,7 @@ export function getM19Skill(id: string): M19Skill | undefined {
 }
 
 export function toggleM19Step(completed: readonly number[], stepIndex: number): number[] {
+  if (!Number.isInteger(stepIndex) || stepIndex < 0 || stepIndex >= M19_SKILLS[0].steps.length) return [...completed];
   return completed.includes(stepIndex)
     ? completed.filter((index) => index !== stepIndex)
     : [...completed, stepIndex].sort((a, b) => a - b);
@@ -116,7 +117,8 @@ export function canCompleteM19(input: {
     input.skill &&
       input.consent &&
       input.phase === "practicing" &&
-      input.completedSteps.length === input.skill.steps.length,
+      input.completedSteps.length === input.skill.steps.length &&
+      input.skill.steps.every((_, index) => input.completedSteps.includes(index)),
   );
 }
 
@@ -143,12 +145,12 @@ export function getM19SemanticState(input: {
 export const m19Manifest: ModuleManifest = assertModuleManifest({
   id: "M19",
   title: "Te enseño mi pequeño superpoder",
-  status: "planned",
+  status: "ready",
   category: "Aprender",
   scene: "custom",
   copy: {
     promise: "Compartir una habilidad sin solemnidad.",
-    hint: "Elige si quieres enseñar o aprender, practica un paso y celebra el intento.",
+    hint: "Elige si quieres enseñar o aprender, practica los tres pasos y celebra el intento.",
   },
   palette: {
     accent: "#d88e52",
@@ -178,7 +180,7 @@ export const m19Manifest: ModuleManifest = assertModuleManifest({
     ingredients: [
       "Una habilidad sencilla que la persona quiera compartir",
       "Curiosidad y permiso para preguntar",
-      "Un pequeño tiempo sin prisa",
+      "Un rato sin prisa",
     ],
     materials: [
       "Papel reutilizado, lápiz o marcador",
@@ -192,8 +194,8 @@ export const m19Manifest: ModuleManifest = assertModuleManifest({
       "Reunir únicamente materiales seguros y acordar una señal para pausar.",
       "Hacer una demostración breve y dejar que cada persona adapte el ritmo.",
     ],
-    freeAlternative: "Usar papel usado, gestos o materiales que ya estén a mano; observar también cuenta como participación.",
-    economicAlternative: "Elegir una habilidad que no requiera comprar nada y reutilizar un objeto cotidiano como material.",
+    freeAlternative: "Ensayar los tres trazos en el aire o mirar cómo los hace la otra persona.",
+    economicAlternative: "Compartir un lápiz y usar el reverso de una hoja o aprovechar una cinta de regalo. Si un paso cuesta, repetirlo más despacio.",
     atHome: "Una mesa despejada o el suelo con buena iluminación y espacio para que ambas personas cambien de postura.",
     outdoors: "Un lugar permitido, tranquilo y con una superficie estable; guardar los materiales si cambia el clima.",
     remote: "Cada persona prepara sus materiales y sigue los tres pasos por el canal que ya utilice; no se graba ni se comparte la práctica desde aquí.",
@@ -208,7 +210,7 @@ export const m19Manifest: ModuleManifest = assertModuleManifest({
     "Momo y Pipo aparecen como personajes SVG con animación decorativa GSAP sobre refs, sin depender de WebGL ni de estado por frame.",
     "prefers-reduced-motion mantiene disponibles el texto, el progreso, los controles y la misma ruta de finalización.",
     "El planner incluye materiales, duración, preparación, alternativas gratis y económicas, casa, exterior, remoto, seguridad y consentimiento.",
-    "El módulo permanece planned y no crea cuentas, videollamadas, grabaciones, APIs, reservas ni envío de contenido.",
+    "M19 funciona como demo local sin redención real y no crea cuentas, videollamadas, grabaciones, APIs, reservas ni envío de contenido.",
   ],
 });
 

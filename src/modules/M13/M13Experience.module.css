@@ -1,8 +1,10 @@
 .module {
+  min-width: 0;
+  overflow-wrap: anywhere;
   --m13-ink: #30294a;
   --m13-cream: #fffaf1;
   --m13-surface: #f4efff;
-  --m13-accent: #8b78c9;
+  --m13-accent: #66509f;
   --m13-line: #30294a26;
   display: grid;
   gap: 1.25rem;
@@ -29,6 +31,7 @@
 .sectionHeading,
 .plannerHeader {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
@@ -68,7 +71,7 @@
 .statusPill,
 .localBadge,
 .duration {
-  flex: 0 0 auto;
+  max-width: 100%;
   border-radius: 999px;
   background: #8b78c933;
   padding: 0.55rem 0.7rem;
@@ -136,7 +139,7 @@
 
 .personCheek {
   fill: #df8b91;
-  opacity: 0.72;
+  opacity: 0.85;
 }
 
 .personShadow {
@@ -179,7 +182,7 @@
 
 .bubbleHint {
   font-size: 8px;
-  opacity: 0.6;
+  opacity: 0.85;
 }
 
 .sceneStatus,
@@ -207,6 +210,7 @@
 }
 
 .timerPanel {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -226,7 +230,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  opacity: 0.65;
+  opacity: 0.85;
 }
 
 .timerValue {
@@ -272,8 +276,9 @@
 
 .input,
 .textarea {
+  min-width: 0;
   width: 100%;
-  border: 1px solid var(--m13-line);
+  border: 1px solid #655d7c;
   border-radius: 0.8rem;
   background: var(--m13-cream);
   color: var(--m13-ink);
@@ -289,11 +294,12 @@
 
 .input::placeholder,
 .textarea::placeholder {
-  color: #655d7c99;
+  color: #655d7c;
 }
 
 .promptFieldset,
 .modeFieldset {
+  min-width: 0;
   display: grid;
   gap: 0.6rem;
   margin: 0;
@@ -351,7 +357,7 @@
   margin: 0.2rem 0 0;
   font-size: 0.72rem;
   line-height: 1.35;
-  opacity: 0.72;
+  opacity: 0.85;
 }
 
 .promptButton,
@@ -393,7 +399,7 @@
 .secondaryButton:disabled,
 .prepareButton:disabled {
   cursor: not-allowed;
-  opacity: 0.42;
+  opacity: 0.85;
 }
 
 .modeOption {
@@ -418,7 +424,7 @@
 .modeOption small {
   font-size: 0.7rem;
   line-height: 1.35;
-  opacity: 0.7;
+  opacity: 0.85;
 }
 
 .modeOptionSelected {
@@ -502,7 +508,7 @@
 
 .disclaimer {
   font-size: 0.68rem;
-  opacity: 0.72;
+  opacity: 0.85;
 }
 
 .primaryButton:focus-visible,
@@ -514,13 +520,13 @@
 .textarea:focus-visible,
 .modeOption input:focus-visible,
 .consent input:focus-visible {
-  outline: 3px solid #8b78c966;
+  outline: 3px solid var(--m13-accent);
   outline-offset: 2px;
 }
 
-@media (min-width: 760px) {
+@media (min-width: 980px) {
   .module {
-    grid-template-columns: minmax(18rem, 0.9fr) minmax(24rem, 1.1fr);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     align-items: start;
   }
 

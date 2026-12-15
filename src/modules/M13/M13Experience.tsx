@@ -38,7 +38,7 @@ function Person({ side, label }: { side: "left" | "right"; label: string }) {
       <path className={styles.personSmile} d={side === "left" ? "M111 125c9 8 20 8 29 0" : "M459 125c9 8 20 8 29 0"} />
       <circle className={styles.personCheek} cx={side === "left" ? 93 : 441} cy="120" r="7" />
       <circle className={styles.personCheek} cx={side === "left" ? 159 : 507} cy="120" r="7" />
-      <text className={styles.personLabel} x={side === "left" ? 126 : 474} y="296" textAnchor="middle">{label}</text>
+      <text className={styles.personLabel} x={side === "left" ? 126 : 474} y="296" textAnchor="middle">{label.length > 15 ? `${label.slice(0, 14)}…` : label}</text>
     </g>
   );
 }
@@ -57,7 +57,7 @@ function ConversationScene({
   timerArcRef: RefObject<SVGCircleElement | null>;
 }) {
   return (
-    <svg className={styles.sceneSvg} viewBox="0 0 600 330" role="img" aria-label={`Escena de conversación entre ${from || "dos personas"} y ${to || "alguien querido"}`}>
+    <svg className={styles.sceneSvg} viewBox="0 0 600 330" role="img" aria-label={`Escena de conversación entre ${from || "tú"} y ${to || "tu persona"}`}>
       <defs>
         <linearGradient id="m13-sky" x1="0" x2="1" y1="0" y2="1">
           <stop stopColor="#eee8ff" />
@@ -74,12 +74,13 @@ function ConversationScene({
       <Person side="right" label={to || "Tu persona"} />
       <g className={styles.clock} aria-hidden="true">
         <circle cx="300" cy="244" r="34" fill="#fffdf8" stroke="#30294a" strokeOpacity=".14" strokeWidth="3" />
-        <circle ref={timerArcRef} cx="300" cy="244" r="28" fill="none" stroke="url(#m13-clock)" strokeDasharray="176" strokeDashoffset={176 - Math.max(0, Math.min(176, (revealedCount / M13_CONVERSATION_PROMPTS.length) * 176))} strokeLinecap="round" strokeWidth="5" transform="rotate(-90 300 244)" />
+        <circle ref={timerArcRef} cx="300" cy="244" r="28" fill="none" stroke="url(#m13-clock)" strokeDasharray="176" strokeDashoffset={176} strokeLinecap="round" strokeWidth="5" transform="rotate(-90 300 244)" />
         <path d="M300 223v22l12 8" fill="none" stroke="#30294a" strokeLinecap="round" strokeWidth="3" />
       </g>
       {M13_CONVERSATION_PROMPTS.map((prompt, index) => (
         <g
           className={styles.bubble}
+          transform={index === 2 ? "translate(0 106)" : undefined}
           data-visible={index < revealedCount ? "true" : "false"}
           key={prompt.id}
           ref={(node) => { bubbleRefs.current[index] = node; }}
@@ -112,7 +113,7 @@ function LabeledInput({
   return (
     <label className={styles.fieldLabel} htmlFor={id}>
       <span>{label}</span>
-      <input id={id} className={styles.input} value={value} maxLength={maxLength} placeholder={placeholder} onChange={(event) => onChange(event.target.value)} />
+      <input id={id} className={styles.input} required minLength={2} value={value} maxLength={maxLength} placeholder={placeholder} onChange={(event) => onChange(event.target.value)} />
     </label>
   );
 }
@@ -127,7 +128,7 @@ export function M13Experience() {
   const [consent, setConsent] = useState(false);
   const [prepared, setPrepared] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [announcement, setAnnouncement] = useState("Escribe dos nombres para preparar el espacio.");
+  const [announcement, setAnnouncement] = useState("");
   const rootRef = useRef<HTMLElement>(null);
   const bubbleRefs = useRef<Array<SVGGElement | null>>([]);
   const timerArcRef = useRef<SVGCircleElement>(null);
@@ -136,7 +137,9 @@ export function M13Experience() {
   const plannerId = `${id}-planner`;
   const personalized = isM13Personalized(draft);
   const nextPrompt = getNextM13Prompt(revealed);
-  const conversationComplete = revealed.length === M13_CONVERSATION_PROMPTS.length;
+  const from = normalizeM13Text(draft.from, M13_FIELD_LIMITS.name);
+  const to = normalizeM13Text(draft.to, M13_FIELD_LIMITS.name);
+  const note = normalizeM13Text(draft.note, M13_FIELD_LIMITS.note);
   const semanticState = getM13SemanticState({
     personalized,
     active,
@@ -167,7 +170,7 @@ export function M13Experience() {
     if (remainingSeconds === 0 && active) {
       setActive(false);
       setPaused(false);
-      setAnnouncement("El tiempo suave llegó a cero. Pueden cerrar, continuar sin reloj o reiniciar cuando quieran.");
+      setAnnouncement("Se acabaron los 20 minutos. Pueden cerrar, continuar sin reloj o reiniciar cuando quieran.");
     }
   }, [active, remainingSeconds]);
 
@@ -183,23 +186,34 @@ export function M13Experience() {
           gsap.set(bubble, { autoAlpha: visible ? 1 : 0, y: visible ? 0 : 10 });
         }
       });
-      if (timerArcRef.current) {
-        const progress = 1 - remainingSeconds / M13_SESSION_SECONDS;
-        if (reducedMotion) gsap.set(timerArcRef.current, { strokeDashoffset: 176 - progress * 176 });
-        else gsap.to(timerArcRef.current, { strokeDashoffset: 176 - progress * 176, duration: 0.35, ease: "power2.out" });
-      }
     }, rootRef);
     return () => context.revert();
-  }, [reducedMotion, revealed.length, remainingSeconds]);
+  }, [reducedMotion, revealed.length]);
+
+  useEffect(() => {
+    const arc = timerArcRef.current;
+    if (!arc) return;
+    const offset = (remainingSeconds / M13_SESSION_SECONDS) * 176;
+    if (reducedMotion) {
+      gsap.set(arc, { strokeDashoffset: offset });
+      return;
+    }
+    const tween = gsap.to(arc, { strokeDashoffset: offset, duration: 0.35, ease: "power2.out" });
+    return () => { tween.kill(); };
+  }, [reducedMotion, remainingSeconds]);
 
   function updateDraft(key: keyof M13Draft, value: string) {
     const limit = key === "note" ? M13_FIELD_LIMITS.note : M13_FIELD_LIMITS.name;
-    setDraft((current) => ({ ...current, [key]: normalizeM13Text(value, limit) }));
+    const next = { ...draft, [key]: value.slice(0, limit) };
+    setDraft(next);
+    if (key !== "note" && (active || paused || revealed.length > 0)) resetRitual();
+    setAnnouncement("");
+    setConsent(false);
     setPrepared(false);
   }
 
   function startRitual() {
-    if (!personalized) return;
+    if (!personalized || paused || active) return;
     if (remainingSeconds === 0) setRemainingSeconds(M13_SESSION_SECONDS);
     setActive(true);
     setPaused(false);
@@ -208,11 +222,11 @@ export function M13Experience() {
   }
 
   function togglePause() {
-    if (!active && remainingSeconds <= 0) return;
+    if (!personalized || (!active && !paused)) return;
     setActive((current) => !current);
     setPaused(active);
     setPrepared(false);
-    setAnnouncement(active ? "El reloj quedó en pausa. La conversación también puede quedarse en silencio." : "El tiempo suave continúa cuando estén listos.");
+    setAnnouncement(active ? "El reloj quedó en pausa. La conversación también puede quedarse en silencio." : "El reloj sigue en marcha.");
   }
 
   function revealNextPrompt() {
@@ -223,7 +237,7 @@ export function M13Experience() {
     setRevealed(nextRevealed);
     setConsent(false);
     setPrepared(false);
-    setAnnouncement(nextRevealed.length === M13_CONVERSATION_PROMPTS.length ? "Las tres burbujas están abiertas. Pueden cerrar antes, quedarse en silencio o preparar una propuesta local." : `${prompt.label} abierta. ${prompt.invitation}`);
+    setAnnouncement(`${prompt.bubble} ${prompt.invitation}`);
   }
 
   function resetRitual() {
@@ -233,41 +247,45 @@ export function M13Experience() {
     setRevealed([]);
     setConsent(false);
     setPrepared(false);
-    setAnnouncement(personalized ? "El espacio volvió a estar en calma. Pueden comenzar cuando quieran." : "Escribe dos nombres para preparar el espacio.");
+    setAnnouncement("");
   }
 
   function prepareProposal() {
-    if (!personalized || !conversationComplete || !consent) return;
+    if (!personalized || !consent) return;
+    if (active) {
+      setActive(false);
+      setPaused(true);
+      setAnnouncement("El reloj quedó en pausa.");
+    }
     setPrepared(true);
-    setAnnouncement("La propuesta quedó lista solo en esta tarjeta; no se grabó ni se envió nada.");
   }
 
   return (
-    <section className={styles.module} data-reduced-motion={reducedMotion} ref={rootRef} aria-labelledby={titleId}>
+    <section className={styles.module} data-state={semanticState} data-reduced-motion={reducedMotion} ref={rootRef} aria-labelledby={titleId}>
       <div className={styles.scene}>
         <div className={styles.sceneHeader}>
           <div>
-            <p className={styles.eyebrow}>M13 · Conectar · módulo planificado</p>
-            <h2 className={styles.title} id={titleId}>Una llamada <em>sin mirar la hora.</em></h2>
+            <p className={styles.eyebrow}>M13 · Conectar · Demo local</p>
+            <h2 className={styles.title} id={titleId}>Una llamada <em>sin mirar la hora</em></h2>
             <p className={styles.lede}>{m13Manifest.copy.promise} Las burbujas son preguntas sugeridas, no mensajes enviados.</p>
           </div>
-          <span className={styles.statusPill}>planned</span>
+          <span className={styles.statusPill}>{active ? "En curso" : paused ? "En pausa" : "20 min"}</span>
         </div>
         <div className={styles.sceneCanvas}>
-          <ConversationScene from={draft.from} to={draft.to} revealedCount={revealed.length} bubbleRefs={bubbleRefs} timerArcRef={timerArcRef} />
+          <ConversationScene from={from} to={to} revealedCount={revealed.length} bubbleRefs={bubbleRefs} timerArcRef={timerArcRef} />
         </div>
         <div className={styles.sceneStatus} role="status" aria-live="polite">
-          <strong>Estado: {semanticState.replaceAll("-", " ")}.</strong> {announcement}
+          {announcement || (personalized ? "Ya pueden iniciar el reloj o preparar la invitación." : "Escribe dos nombres o apodos de al menos dos caracteres.")}
         </div>
-        <p className={styles.fallback}><strong>Ruta accesible:</strong> las preguntas aparecen como texto mediante botones y el reloj funciona con iniciar, pausar y reiniciar. {reducedMotion ? "Las animaciones están reducidas." : "La animación es decorativa."}</p>
-        <div className={styles.timerPanel} aria-label="Temporizador amable">
+        <p className={styles.fallback}>El reloj es opcional. Inícialo para abrir las preguntas en orden. Pueden pausar o cerrar sin responderlas todas.</p>
+        <div className={styles.timerPanel} role="group" aria-label="Temporizador amable">
           <div>
-            <span className={styles.timerLabel}>Tiempo suave restante</span>
-            <strong className={styles.timerValue} aria-live="off">{formatM13Timer(remainingSeconds)}</strong>
+            <span className={styles.timerLabel}>Tiempo restante</span>
+            <strong className={styles.timerValue} role="timer" aria-label="Tiempo restante">{formatM13Timer(remainingSeconds)}</strong>
           </div>
           <div className={styles.timerActions}>
-            <button className={styles.primaryButton} type="button" onClick={startRitual} disabled={!personalized || active}>{active ? "Espacio abierto" : "Comenzar el espacio"}</button>
-            <button className={styles.secondaryButton} type="button" onClick={togglePause} disabled={!active && !paused && (remainingSeconds === M13_SESSION_SECONDS || remainingSeconds === 0)}>{active ? "Pausar" : "Continuar"}</button>
+            <button className={styles.primaryButton} type="button" onClick={startRitual} disabled={!personalized || active || paused}>Iniciar reloj</button>
+            <button className={styles.secondaryButton} type="button" onClick={togglePause} disabled={!personalized || (!active && !paused)}>{active ? "Pausar" : "Continuar"}</button>
             <button className={styles.textButton} type="button" onClick={resetRitual}>Reiniciar</button>
           </div>
         </div>
@@ -281,7 +299,7 @@ export function M13Experience() {
           </div>
           <span className={styles.localBadge}>sin permisos · sin mensajes</span>
         </div>
-        <p className={styles.helper}>Esta tarjeta no abre una llamada, no usa micrófono ni cámara, no graba y no envía mensajes. Solo acompaña un rato que ustedes empiezan por su cuenta.</p>
+        <p className={styles.helper}>Esta tarjeta no abre una llamada, no usa micrófono ni cámara, no graba y no envía mensajes. Usa nombres o apodos de al menos dos caracteres. Cambiar un nombre reinicia el reloj y las preguntas.</p>
         <div className={styles.formGrid}>
           <LabeledInput id={`${id}-from`} label="De parte de" value={draft.from} maxLength={M13_FIELD_LIMITS.name} placeholder="Tu nombre" onChange={(value) => updateDraft("from", value)} />
           <LabeledInput id={`${id}-to`} label="Para" value={draft.to} maxLength={M13_FIELD_LIMITS.name} placeholder="Nombre de quien recibe" onChange={(value) => updateDraft("to", value)} />
@@ -301,7 +319,7 @@ export function M13Experience() {
                 <div className={classNames(styles.promptCard, isRevealed && styles.promptCardRevealed)} key={prompt.id}>
                   <span className={styles.promptNumber}>{isRevealed ? "✓" : index + 1}</span>
                   <div><strong>{prompt.label}</strong><p>{isRevealed ? prompt.bubble : "Una pregunta suave aparecerá aquí."}</p></div>
-                  <button className={styles.promptButton} type="button" onClick={revealNextPrompt} disabled={!active || !isNext} aria-label={`${isRevealed ? "Pregunta revelada" : isNext ? "Revelar" : "Esperar"}: ${prompt.label}`}>
+                  <button className={styles.promptButton} type="button" onClick={revealNextPrompt} disabled={!active || !isNext} aria-label={`${isRevealed ? "Abierta" : isNext ? "Revelar" : "Esperar"}: ${prompt.label}`}>
                     {isRevealed ? "Abierta" : isNext ? "Revelar" : "Esperar"}
                   </button>
                 </div>
@@ -315,7 +333,7 @@ export function M13Experience() {
           <div className={styles.modeGrid}>
             {(Object.keys(M13_MODE_COPY) as M13PlannerMode[]).map((option) => (
               <label className={classNames(styles.modeOption, mode === option && styles.modeOptionSelected)} key={option}>
-                <input type="radio" name={`${id}-mode`} value={option} checked={mode === option} onChange={() => { setMode(option); setPrepared(false); }} />
+                <input type="radio" name={`${id}-mode`} value={option} checked={mode === option} onChange={() => { setMode(option); setConsent(false); setPrepared(false); }} />
                 <span><strong>{M13_MODE_COPY[option].label}</strong><small>{M13_MODE_COPY[option].description}</small></span>
               </label>
             ))}
@@ -323,20 +341,20 @@ export function M13Experience() {
         </fieldset>
 
         <label className={styles.consent}>
-          <input type="checkbox" checked={consent} onChange={(event) => { setConsent(event.target.checked); setPrepared(false); }} />
-          <span>Confirmo que ambas personas pueden pausar, cambiar la pregunta, no responder o decir que no sin presión.</span>
+          <input type="checkbox" disabled={!personalized} checked={consent} onChange={(event) => { setConsent(event.target.checked); setPrepared(false); }} />
+          <span>Acepto esta invitación. Ambas personas podemos pausar, cambiar la pregunta, no responder o decir que no.</span>
         </label>
-        <button className={styles.prepareButton} type="button" onClick={prepareProposal} disabled={!personalized || !conversationComplete || !consent || prepared}>
-          {prepared ? "Propuesta preparada en esta tarjeta" : "Preparar propuesta local"}
+        <button className={styles.prepareButton} type="button" onClick={prepareProposal} disabled={!personalized || !consent || prepared}>
+          {prepared ? "Propuesta preparada en esta tarjeta" : "Preparar invitación"}
         </button>
         <p className={styles.proposalStatus} role="status" aria-live="polite">
-          {prepared ? "Listo para conversar: no se inició una llamada, no se grabó nada y no se envió ningún mensaje." : conversationComplete ? "Revisa el consentimiento para preparar una propuesta local." : "Completa las burbujas solo si les sirven; no es obligatorio llegar al final."}
+          {prepared ? <>{from} y {to} · {M13_MODE_COPY[mode].label}. {note} No se inició una llamada ni se grabó o envió nada.</> : !personalized ? "Completa los dos nombres." : consent ? "Ya puedes preparar la invitación." : "Confirma el acuerdo solo si ambas personas quieren hablar."}
         </p>
       </div>
 
       <aside className={styles.planner} id={plannerId} aria-labelledby={`${plannerId}-title`}>
         <div className={styles.plannerHeader}>
-          <div><p className={styles.eyebrow}>Planner completo</p><h3 id={`${plannerId}-title`}>Que hablar también sea descansar.</h3></div>
+          <div><p className={styles.eyebrow}>Antes de hablar</p><h3 id={`${plannerId}-title`}>Que hablar también sea descansar.</h3></div>
           <span className={styles.duration}>{m13Manifest.planner.duration}</span>
         </div>
         <p className={styles.modePanel} role="status"><strong>{M13_MODE_COPY[mode].label}:</strong> {M13_MODE_COPY[mode].description}</p>
@@ -348,7 +366,7 @@ export function M13Experience() {
           <section className={styles.plannerCard} aria-labelledby={`${plannerId}-contexts`}><h4 id={`${plannerId}-contexts`}>Modalidades</h4><p><strong>Casa:</strong> {m13Manifest.planner.atHome}</p><p><strong>Exterior:</strong> {m13Manifest.planner.outdoors}</p><p><strong>Remoto:</strong> {m13Manifest.planner.remote}</p></section>
           <section className={classNames(styles.plannerCard, styles.plannerCardSafety)} aria-labelledby={`${plannerId}-care`}><h4 id={`${plannerId}-care`}>Seguridad y consentimiento</h4><p>{m13Manifest.planner.safety}</p><p>{m13Manifest.planner.consent}</p></section>
         </div>
-        <p className={styles.disclaimer}>M13 está en estado planned. Es una guía local: no inicia llamadas, no solicita permisos, no graba, no envía mensajes y no confirma una redención real.</p>
+        <p className={styles.disclaimer}>La demo no inicia llamadas, solicita permisos, graba, envía mensajes ni confirma una redención real.</p>
       </aside>
     </section>
   );

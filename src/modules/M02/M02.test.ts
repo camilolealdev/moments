@@ -6,11 +6,11 @@ import { M02Experience, canRevealM02Coupon, m02PhaseLabels } from "./M02Experien
 import { m02Manifest } from "./manifest";
 
 describe("M02 — Modo avión para tus hombros", () => {
-  it("cumple el contrato declarativo sin marcarse ready antes de integrarse", () => {
+  it("declara la experiencia lista para la demo local", () => {
     const manifest = assertModuleManifest(m02Manifest);
 
     expect(manifest.id).toBe("M02");
-    expect(manifest.status).toBe("planned");
+    expect(manifest.status).toBe("ready");
     expect(manifest.scene).toBe("rest");
     expect(manifest.sceneContract.semanticStates).toEqual([
       "idle",
@@ -49,7 +49,9 @@ describe("M02 — Modo avión para tus hombros", () => {
     expect(markup).toContain("Exhala");
     expect(markup).toContain("4 s");
     expect(markup).toContain("6 s");
-    expect(markup).toContain("Ruta accesible");
+    expect(markup).toContain("desmarca la casilla para parar");
+    expect(markup).toContain("Simulación local");
+    expect(markup).not.toMatch(/backend|Estado de integración/i);
     expect(markup).toContain("Redención local simulada");
     expect(markup).toContain("aria-live=\"polite\"");
   });

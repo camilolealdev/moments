@@ -14,9 +14,10 @@ import {
 } from "./manifest";
 
 describe("M24 — No dejemos pasar otro año", () => {
-  it("expone un manifest planificado con doce unidades y estados verificables", () => {
+  it("queda listo para la demo local con doce unidades y estados verificables", () => {
     expect(m24Manifest.id).toBe("M24");
-    expect(m24Manifest.status).toBe("planned");
+    expect(m24Manifest.status).toBe("ready");
+    expect(m24Manifest.acceptance.join(" ")).toContain("demo local sin redención real");
     expect(m24Manifest.redemptionUnits).toBe(12);
     expect(m24Manifest.scene).toBe("custom");
     expect(m24Manifest.sceneContract.semanticStates).toContain("consent-pending");
@@ -42,11 +43,14 @@ describe("M24 — No dejemos pasar otro año", () => {
   it("sanitiza y limita las promesas adaptadas", () => {
     expect(sanitizeM24Promise("  Una\n tarde\u0000 sin prisa  ")).toBe("Una tarde sin prisa");
     expect(sanitizeM24Promise("x".repeat(220))).toHaveLength(180);
+    expect(sanitizeM24Promise("x".repeat(179) + "🎄")).toBe("x".repeat(179));
+    expect(getM24Promise(1, { 1: "   " })).toBe("");
     expect(getM24Promise(1, {})).toBe(M24_MOMENTS[0].promise);
     expect(getM24Promise(1, { 1: "  Una versión propia  " })).toBe("Una versión propia");
   });
 
   it("exige revisión y consentimiento para preparar el plan local", () => {
+    expect(canPrepareM24({ selectedMonthIds: [1], customPromises: { 1: " " }, reviewed: true, consent: true })).toBe(false);
     expect(canPrepareM24({ selectedMonthIds: [], customPromises: {}, reviewed: true, consent: true })).toBe(false);
     expect(canPrepareM24({ selectedMonthIds: [1, 12], customPromises: {}, reviewed: false, consent: true })).toBe(false);
     expect(canPrepareM24({ selectedMonthIds: [1, 12], customPromises: {}, reviewed: true, consent: false })).toBe(false);

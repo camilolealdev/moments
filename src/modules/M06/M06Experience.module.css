@@ -2,7 +2,7 @@
   --m06-ink: #3c2b24;
   --m06-cream: #fff8ef;
   --m06-surface: #fff4e8;
-  --m06-accent: #e39b49;
+  --m06-accent: #924b0f;
   --m06-line: #3c2b2426;
   display: grid;
   gap: 1.25rem;
@@ -221,7 +221,7 @@
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 0.55rem;
-  align-items: start;
+  align-items:flex-start;
   font-size: 0.74rem;
   font-weight: 650;
   line-height: 1.4;
@@ -276,7 +276,7 @@
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  align-items: start;
+  align-items:flex-start;
 }
 
 .plannerTitle {
@@ -338,7 +338,7 @@
 @media (min-width: 760px) {
   .module {
     grid-template-columns: minmax(18rem, 0.85fr) minmax(24rem, 1.15fr);
-    align-items: start;
+    align-items:flex-start;
   }
 
   .scene {

@@ -12,9 +12,9 @@ import {
 } from "./manifest";
 
 describe("M10 — Oficina temporal al aire libre", () => {
-  it("expone un manifest planificado con estados y criterios verificables", () => {
+  it("está listo para la demo local y cumple el contrato de la escena", () => {
     expect(m10Manifest.id).toBe("M10");
-    expect(m10Manifest.status).toBe("planned");
+    expect(m10Manifest.status).toBe("ready");
     expect(m10Manifest.scene).toBe("walk");
     expect(m10Manifest.sceneContract.semanticStates).toContain("reduced-motion");
     expect(m10Manifest.sceneContract.semanticStates).toContain("proposal-prepared-local-only");

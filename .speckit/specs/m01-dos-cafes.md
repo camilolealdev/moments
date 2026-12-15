@@ -13,7 +13,7 @@ Permitir que una persona configure una tarjeta con remitente, destinatario, dedi
 
 ## Criterios de aceptación
 
-1. Dado el catálogo, cuando se carga la página, aparecen exactamente 24 IDs estables y solo M01 se marca `ready`.
+1. El catálogo muestra 24 IDs estables y las 24 experiencias están disponibles para la demo local según [la ampliación del catálogo](coleccion-local.md).
 2. Dado el formulario, cuando se escriben remitente, destinatario y dedicatoria, la vista previa refleja los valores.
 3. Dado M01, cuando se pulsa `Revelar el momentito`, las tazas se acercan y aparece un vapor con forma de corazón; con reduced motion se revela inmediatamente.
 4. Dado el cupón, cuando se pulsa `Solicitar redención`, la interfaz muestra `simulación local` y no llama a un proveedor externo.

@@ -104,7 +104,7 @@ export function M21Experience() {
   const [consent, setConsent] = useState(false);
   const [consentRevoked, setConsentRevoked] = useState(false);
   const [prepared, setPrepared] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(true);
   const [plannerMode, setPlannerMode] = useState<M21Mode>("home");
   const [announcement, setAnnouncement] = useState("Elige una escena para comenzar.");
 
@@ -153,8 +153,8 @@ export function M21Experience() {
         return;
       }
 
-      gsap.to(momoRef.current, { y: -4, duration: 2.5, ease: "sine.inOut", repeat: -1, yoyo: true });
-      gsap.to(pipoRef.current, { y: -5, duration: 2.8, ease: "sine.inOut", repeat: -1, yoyo: true, delay: 0.2 });
+      gsap.to(momoRef.current, { y: -4, duration: 2.3, ease: "sine.inOut", repeat: 1, yoyo: true });
+      gsap.to(pipoRef.current, { y: -5, duration: 2.3, ease: "sine.inOut", repeat: 1, yoyo: true, delay: 0.2 });
       gsap.to(frameRef.current, { scale: prepared ? 1.018 : 1, opacity: prepared ? 1 : 0.9, duration: 0.55, ease: "back.out(1.5)" });
     }, rootRef);
 
@@ -168,39 +168,42 @@ export function M21Experience() {
   }
 
   function chooseScene(nextSceneId: M21SceneId) {
+    if (nextSceneId === sceneId) return;
     setSceneId(nextSceneId);
     resetConsent();
     const scene = getM21Scene(nextSceneId);
-    setAnnouncement(`${scene.label} elegida. Ahora decide el encuadre.`);
+    setAnnouncement(`${scene.label}. ${scene.cue}`);
   }
 
   function chooseFrame(nextFrameId: M21FrameId) {
+    if (nextFrameId === frameId) return;
     setFrameId(nextFrameId);
     resetConsent();
     const frame = getM21Frame(nextFrameId);
-    setAnnouncement(`${frame.label} elegido. Falta escoger una frase.`);
+    setAnnouncement(`${frame.label}. ${frame.description}`);
   }
 
   function choosePhrase(nextPhraseId: M21PhraseId) {
+    if (nextPhraseId === phraseId) return;
     setPhraseId(nextPhraseId);
     setCustomPhrase("");
     resetConsent();
     const phrase = M21_PHRASES.find((item) => item.id === nextPhraseId);
-    setAnnouncement(`${phrase?.label ?? "Frase"} elegida. Revisa el consentimiento cuando estés listo.`);
+    setAnnouncement(`Elegiste «${phrase?.label}».`);
   }
 
   function updateCustomPhrase(value: string) {
     setPhraseId(null);
     setCustomPhrase(value.slice(0, 140));
     resetConsent();
-    setAnnouncement(value.trim() ? "Frase propia actualizada. Puedes revisarla antes de preparar el cierre." : "La frase propia está vacía.");
+    setAnnouncement(value.trim() ? "Frase actualizada. Puedes revisarla en el marco." : "La frase propia está vacía.");
   }
 
   function updateConsent(nextConsent: boolean) {
     setConsent(nextConsent);
     setPrepared(false);
     setConsentRevoked(!nextConsent && consent);
-    setAnnouncement(nextConsent ? "Consentimiento recibido. El cierre seguirá siendo local." : "Consentimiento retirado. La intención ya no está lista.");
+    setAnnouncement(nextConsent ? "Ya puedes preparar el recuerdo en esta tarjeta." : "Consentimiento retirado. La intención ya no está lista.");
   }
 
   function prepareLocalClosure() {
@@ -211,6 +214,7 @@ export function M21Experience() {
 
   function resetExperience() {
     setSceneId(null);
+    setPlannerMode("home");
     setFrameId(null);
     setPhraseId(null);
     setCustomPhrase("");
@@ -230,10 +234,10 @@ export function M21Experience() {
   return (
     <section ref={rootRef} className={styles.root} data-state={semanticState} data-reduced-motion={reducedMotion} aria-labelledby={titleId}>
       <header className={styles.intro}>
-        <p className={styles.eyebrow}>M21 · Recuerdos · módulo planificado</p>
+        <p className={styles.eyebrow}>M21 · Recuerdos</p>
         <h2 id={titleId}>Una foto que todavía <em>no existe.</em></h2>
-        <p className={styles.lede}>{m21Manifest.copy.promise} No hace falta abrir la cámara: aquí se prepara la intención, no un archivo.</p>
-        <p className={styles.statusNote} role="note">Esta experiencia no pide cámara, no sube imágenes y no guarda fotografías. El cierre se queda en esta vista.</p>
+        <p className={styles.lede}>{m21Manifest.copy.promise} Elige la luz, el encuadre y las palabras que te gustaría recordar.</p>
+        <p className={styles.statusNote} role="note">Esta experiencia no pide cámara, no sube imágenes y no guarda fotografías. Tu idea se queda en esta tarjeta.</p>
       </header>
 
       <div className={styles.workspace}>
@@ -243,7 +247,7 @@ export function M21Experience() {
               <p className={styles.eyebrow}>Marco imaginario</p>
               <h3>{selectedScene?.label ?? "La foto espera una escena"}</h3>
             </div>
-            <span className={styles.stateBadge} data-state={semanticState}>{semanticState.replaceAll("-", " ")}</span>
+            <span className={styles.stateBadge} data-state={semanticState}>{prepared ? "Lista" : selectedFrame?.label ?? "Por encuadrar"}</span>
           </div>
 
           <figure className={styles.illustration}>
@@ -276,17 +280,17 @@ export function M21Experience() {
               </g>
               <rect ref={frameRef} className={styles.photoFrame} x={frameBox.x} y={frameBox.y} width={frameBox.width} height={frameBox.height} rx="20" />
               <path className={styles.frameCorner} d={`M${frameBox.x + 18} ${frameBox.y + 42}v-18h18M${frameBox.x + frameBox.width - 18} ${frameBox.y + 42}v-18h-18M${frameBox.x + 18} ${frameBox.y + frameBox.height - 42}v18h18M${frameBox.x + frameBox.width - 18} ${frameBox.y + frameBox.height - 42}v18h-18`} />
-              {phraseText && <text className={styles.photoPhrase} x="320" y="350">{phraseText.slice(0, 46)}</text>}
+              {phraseText && <text className={styles.photoPhrase} x="320" y="350">{phraseText.length > 46 ? `${phraseText.slice(0, 45).replace(/[\uD800-\uDBFF]$/, "")}…` : phraseText}</text>}
             </svg>
             <figcaption id={fallbackId} className={styles.fallback}>
-              <strong>Descripción accesible:</strong> {sceneDescription} {frameDescription} La frase es “{phraseDescription}”. {reducedMotion ? "La animación está reducida; las decisiones y el cierre siguen disponibles como texto." : "Momo y Pipo son decoración; el resumen textual contiene toda la intención."}
+              {sceneDescription} {frameDescription} {phraseText ? `“${phraseText}”` : phraseDescription}
             </figcaption>
           </figure>
 
           <p className={styles.liveStatus} role="status" aria-live="polite">{announcement}</p>
           {prepared && (
             <div className={styles.localClosure} role="status" aria-live="polite">
-              <p className={styles.eyebrow}>Cierre local preparado</p>
+              <p className={styles.eyebrow}>Recuerdo preparado</p>
               <h4>La intención ya tiene un marco.</h4>
               <p>“{phraseText}” · {selectedScene?.label} · {selectedFrame?.label}</p>
               <small>No se capturó, guardó ni envió ninguna imagen. Si cambias de idea, retira el consentimiento.</small>
@@ -326,7 +330,7 @@ export function M21Experience() {
             </div>
             <label className={styles.textLabel} htmlFor={phraseInputId}>O escribe una frase propia</label>
             <textarea id={phraseInputId} className={styles.textarea} value={customPhrase} maxLength={140} rows={2} onChange={(event) => updateCustomPhrase(event.target.value)} aria-describedby={`${phraseInputId}-hint`} placeholder="Una frase breve, solo para esta intención" />
-            <p id={`${phraseInputId}-hint`} className={styles.inputHint}>{customPhrase.length}/140 · Se limpia en esta vista y no se envía.</p>
+            <p id={`${phraseInputId}-hint`} className={styles.inputHint}>{customPhrase.length}/140 · Tu frase solo aparece en esta tarjeta.</p>
           </fieldset>
 
           <section className={styles.controlSection} aria-labelledby={`${titleId}-consent`}>
@@ -337,20 +341,20 @@ export function M21Experience() {
               <span>Acepto imaginar esta escena y, si alguna vez hacemos una foto, decidirlo entre las personas involucradas. Puedo retirar mi consentimiento sin explicaciones.</span>
             </label>
             <p className={styles.status} role="status" aria-live="polite">
-              {!sceneId || !frameId || !phraseText ? "Completa la escena, el encuadre y la frase para revisar el consentimiento." : consent ? "Consentimiento recibido; el cierre todavía es local." : consentRevoked ? "Consentimiento retirado. La intención no está lista." : "Falta confirmar el consentimiento para preparar el cierre."}
+              {!sceneId || !frameId || !phraseText ? "Completa la escena, el encuadre y la frase para revisar el consentimiento." : prepared ? "Recuerdo preparado. Puedes cambiarlo o retirar tu consentimiento." : consent ? "Ya puedes preparar el recuerdo." : consentRevoked ? "Consentimiento retirado. Puedes revisar tu idea." : "Si estás de acuerdo, marca la casilla."}
             </p>
             <div className={styles.actions}>
-              <button type="button" className={styles.primaryButton} onClick={prepareLocalClosure} disabled={!canPrepare}>Preparar cierre local</button>
+              <button type="button" className={styles.primaryButton} onClick={prepareLocalClosure} disabled={!canPrepare || prepared}>{prepared ? "Recuerdo preparado" : "Preparar recuerdo"}</button>
               <button type="button" className={styles.secondaryButton} onClick={resetExperience}>Empezar de nuevo</button>
             </div>
-            <p className={styles.fallback}><strong>Límite claro:</strong> no se abre la cámara, no se solicitan permisos, no se suben archivos, no se guarda una imagen y no se envían mensajes. Si hacen la foto más adelante, vuelvan a pedir permiso a quienes aparezcan.</p>
+            <p className={styles.fallback}>Si hacen la foto más adelante, vuelvan a pedir permiso a quienes aparezcan antes de tomarla y de compartirla.</p>
           </section>
         </div>
       </div>
 
       <aside className={styles.planner} id={plannerId} aria-labelledby={`${plannerId}-title`}>
         <div className={styles.plannerHeading}>
-          <div><p className={styles.eyebrow}>Planner completo</p><h3 id={`${plannerId}-title`}>La intención también se prepara.</h3></div>
+          <div><p className={styles.eyebrow}>Antes de la foto</p><h3 id={`${plannerId}-title`}>La intención también se prepara.</h3></div>
           <span className={styles.duration}>{m21Manifest.planner.duration}</span>
         </div>
         <div className={styles.modePicker} role="group" aria-label="Modalidad del momentito">
@@ -367,7 +371,7 @@ export function M21Experience() {
           <section className={styles.plannerCard}><h4>Modalidades</h4><p><strong>Casa:</strong> {m21Manifest.planner.atHome}</p><p><strong>Exterior:</strong> {m21Manifest.planner.outdoors}</p><p><strong>Remoto:</strong> {m21Manifest.planner.remote}</p></section>
           <section className={classNames(styles.plannerCard, styles.plannerCardSafety)}><h4>Seguridad y consentimiento</h4><p><strong>Seguridad:</strong> {m21Manifest.planner.safety}</p><p><strong>Consentimiento:</strong> {m21Manifest.planner.consent}</p></section>
         </div>
-        <p className={styles.localNote}>Propuesta local: no hay cámara, carga de archivos, almacenamiento de imágenes, cuentas, proveedores ni mensajes automáticos.</p>
+        <p className={styles.localNote}>No necesitas una cuenta. La tarjeta funciona sin acceso a la cámara y no sube archivos ni envía mensajes.</p>
       </aside>
     </section>
   );

@@ -27,7 +27,7 @@ export const M10_CHECKLIST_STEPS = [
     id: "set-boundary",
     label: "Acordar cuándo parar",
     shortLabel: "Parar",
-    instruction: "Elige un límite de descanso y una señal para cerrar o hacer una pausa sin justificarte.",
+    instruction: "Acuerden una señal para cerrar o hacer una pausa sin justificarte.",
   },
 ] as const;
 
@@ -43,7 +43,7 @@ export const M10_MODE_COPY: Record<
   outdoors: {
     label: "Al aire libre",
     description: "Elijan un espacio permitido y revisen directamente sus reglas, clima, sombra, conectividad y seguridad.",
-    cue: "El paisaje acompaña el trabajo; el lugar se confirma por cuenta de ustedes.",
+    cue: "Si no hay conexión, elijan una tarea en papel. Si llueve, vuelvan a casa.",
   },
   remote: {
     label: "A distancia",
@@ -73,7 +73,7 @@ export const M10_REST_BOUNDARIES = [
 export const m10Manifest: ModuleManifest = assertModuleManifest({
   id: "M10",
   title: "Oficina temporal al aire libre",
-  status: "planned",
+  status: "ready",
   category: "Afuera",
   scene: "walk",
   copy: {
@@ -85,7 +85,7 @@ export const m10Manifest: ModuleManifest = assertModuleManifest({
     surface: "#eef5e9",
     ink: "#263b34",
   },
-  interaction: "Un escritorio se transforma en picnic de trabajo al completar un checklist de cuatro pasos y elegir un límite de descanso.",
+  interaction: "Un escritorio se transforma en picnic de trabajo al completar una lista de cuatro pasos y elegir un límite de descanso.",
   redemptionUnits: 1,
   sceneContract: {
     semanticStates: [
@@ -105,7 +105,7 @@ export const m10Manifest: ModuleManifest = assertModuleManifest({
     ingredients: [
       "Una tarea creativa o de trabajo que quepa en un bloque acotado",
       "Agua, café o bebida que ya tengan disponible",
-      "Un snack opcional que puedan consumir con seguridad",
+      "Una merienda opcional que puedan consumir con seguridad",
       "Una señal compartida para pedir pausa o cerrar",
     ],
     materials: [
@@ -118,7 +118,7 @@ export const m10Manifest: ModuleManifest = assertModuleManifest({
     preparation: [
       "Elegir una tarea concreta y pequeña; no convertir el momentito en una jornada completa.",
       "Revisar qué superficie, conexión, sombra y materiales están realmente disponibles.",
-      "Completar el checklist y elegir un límite de descanso antes de comenzar.",
+      "Seguir los cuatro pasos y elegir un límite de descanso antes de comenzar.",
       "Acordar cómo pedir una pausa, cambiar el plan o terminar sin presión.",
     ],
     freeAlternative: "Usar una hoja, lápiz y una bebida de casa; el picnic puede ser una pausa creativa sin pantalla.",
@@ -130,14 +130,14 @@ export const m10Manifest: ModuleManifest = assertModuleManifest({
     consent: "Ambas personas acuerdan la tarea, el modo y el límite. Cualquiera puede pausar, cambiar de modalidad o decir que no sin explicar más.",
   },
   acceptance: [
-    "El manifiesto mantiene M10 como planned y no afirma que exista un lugar, permiso, precio, conexión o disponibilidad.",
-    "El checklist expone cuatro pasos distintos y solo permite avanzar en el orden definido.",
+    "M10 está listo para la demo local y no afirma que exista un lugar, permiso, precio, conexión o disponibilidad.",
+    "La lista incluye cuatro pasos distintos y solo permite avanzar en el orden definido.",
     "La escena muestra el escritorio y su transformación en picnic mediante SVG y animación GSAP sobre refs, sin actualizar transformaciones con setState por frame.",
     "Casa, exterior y remoto cambian el contexto visible y explican sus límites sin compartir datos con terceros.",
-    "El usuario puede escoger un límite de descanso explícito; no se crea un temporizador ni se promete una notificación automática.",
+    "Cambiar de modalidad o de límite requiere volver a confirmar el acuerdo. El usuario puede escoger un límite de descanso explícito; no se crea un temporizador ni se promete una notificación automática.",
     "El planner contiene ingredientes, materiales, duración, preparación, alternativas, casa, exterior, remoto, seguridad y consentimiento.",
     "La experiencia tiene fallback textual, estados semánticos, controles de teclado y una ruta equivalente con prefers-reduced-motion.",
-    "La propuesta final es local-only y no compra, reserva, contacta ni confirma una redención real.",
+    "La propuesta final solo se muestra en la tarjeta y no compra, reserva, contacta ni confirma una redención real.",
   ],
 });
 

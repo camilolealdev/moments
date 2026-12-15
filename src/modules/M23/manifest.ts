@@ -181,14 +181,7 @@ export function canPrepareM23(input: {
   selectedPlanId: string | null;
   consent: boolean;
 }): boolean {
-  return Boolean(
-    input.time &&
-      input.energy &&
-      input.budget &&
-      input.mode &&
-      input.selectedPlanId &&
-      input.consent,
-  );
+  return input.consent && getM23Recommendations(input).some((plan) => plan.id === input.selectedPlanId);
 }
 
 export function getM23SemanticState(input: {
@@ -212,7 +205,7 @@ export function getM23SemanticState(input: {
 export const m23Manifest: ModuleManifest = assertModuleManifest({
   id: "M23",
   title: "Tú eliges el plan",
-  status: "planned",
+  status: "ready",
   category: "Sorpresa",
   scene: "custom",
   copy: {
@@ -255,13 +248,14 @@ export const m23Manifest: ModuleManifest = assertModuleManifest({
     consent: "La selección es una propuesta, no una obligación. Cada persona puede cambiar condiciones, pasar, pausar o revocar el consentimiento sin explicar por qué.",
   },
   acceptance: [
+    "Solo se puede confirmar una recomendación compatible en la demo local sin redención real.",
     "La persona puede elegir tiempo disponible, energía, presupuesto y modo entre opciones cerradas y comprensibles.",
     "Las recomendaciones se calculan únicamente con esas cuatro elecciones y un catálogo local; no usan cuentas, APIs ni personalización invasiva.",
     "La persona puede revisar una recomendación, cambiar cualquier condición y reiniciar el constructor sin perder control sobre sus datos.",
     "El plan solo se prepara localmente con consentimiento explícito; revocarlo vuelve a abrir la propuesta y desmarca su estado listo.",
     "La escena usa Momo y Pipo vectorizados, estados semánticos, teclado, aria-live, reduced-motion y un fallback textual equivalente.",
     "El planner incluye ingredientes o materiales, duración, preparación, alternativas gratis y económicas, casa, exterior, remoto, seguridad y consentimiento.",
-    "El módulo permanece planned y no inventa precios, negocios, horarios, disponibilidad, reservas, contactos ni redención backend.",
+    "El plan se prepara localmente y no inventa precios, negocios, horarios, disponibilidad, reservas, contactos ni redención backend.",
   ],
 });
 

@@ -13,8 +13,9 @@ import {
 } from "./manifest";
 
 describe("M21 — Una foto que todavía no existe", () => {
-  it("expone un manifest planned con aceptación y estados semánticos", () => {
-    expect(m21Manifest.status).toBe("planned");
+  it("queda listo para la demo local con aceptación y estados semánticos", () => {
+    expect(m21Manifest.status).toBe("ready");
+    expect(m21Manifest.acceptance.join(" ")).toContain("demo local sin redención real");
     expect(m21Manifest.scene).toBe("custom");
     expect(m21Manifest.acceptance.length).toBeGreaterThanOrEqual(8);
     expect(m21Manifest.sceneContract.semanticStates).toContain("consent-revoked");
@@ -36,6 +37,7 @@ describe("M21 — Una foto que todavía no existe", () => {
     const clean = sanitizeM21Phrase(raw);
     expect(clean).not.toContain("\u0000");
     expect(clean).toMatch(/^Aquí estamos para guardar/);
+    expect(sanitizeM21Phrase("x".repeat(139) + "🎄")).toBe("x".repeat(139));
     expect(clean.length).toBeLessThanOrEqual(140);
     expect(sanitizeM21Phrase("   ")).toBe("");
   });

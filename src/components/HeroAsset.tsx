@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { MomoSvg } from "./MomoSvg";
 import styles from "./HeroAsset.module.css";
 
@@ -10,9 +11,12 @@ export function HeroAsset() {
   if (imageFailed) return <MomoSvg pose="happy" />;
 
   return (
-    <img
+    <Image
       className={styles.image}
-      src="./images/momentitos-hero.png"
+      width={1752}
+      height={897}
+      src="/images/momentitos-hero.png"
+      loading="eager"
       alt="Momo llevando un sobre junto a dos cafés, una manta y un regalo"
       decoding="async"
       fetchPriority="high"

@@ -10,3 +10,5 @@ coverage/
 !.env.example
 .superduperskills-source/
 .vercel/
+debug.log
+output/playwright/

@@ -8,8 +8,8 @@ import {
 } from "./manifest";
 
 describe("M12 — Una canción y dos pies izquierdos", () => {
-  it("expone un manifest planned con estados y criterios suficientes", () => {
-    expect(m12Manifest.status).toBe("planned");
+  it("está listo para la demo local y cumple el contrato de la escena", () => {
+    expect(m12Manifest.status).toBe("ready");
     expect(m12Manifest.sceneContract.semanticStates).toContain("stepping");
     expect(m12Manifest.sceneContract.semanticStates).toContain("reduced-motion");
     expect(m12Manifest.acceptance.length).toBeGreaterThanOrEqual(6);

@@ -85,7 +85,7 @@ export function getM09TicketCopy(draft: Pick<M09TicketDraft, "from" | "to" | "ti
 export const m09Manifest: ModuleManifest = assertModuleManifest({
   id: "M09",
   title: "Nos vemos en los créditos",
-  status: "planned",
+  status: "ready",
   category: "Tiempo compartido",
   scene: "custom",
   copy: {
@@ -139,7 +139,7 @@ export const m09Manifest: ModuleManifest = assertModuleManifest({
     "El botón de preparación exige personalización, cortinas abiertas y consentimiento explícito; la redención permanece simulada y local.",
     "El planner muestra ingredientes, materiales, duración, preparación, alternativas, casa, exterior, remoto, seguridad y consentimiento.",
     "La escena tiene fallback textual visible, estados semánticos anunciados y una ruta equivalente con prefers-reduced-motion.",
-    "El módulo permanece planned hasta integrarse al catálogo y a una frontera de redención real.",
+    "La invitación se prepara localmente sin confirmar una reserva.",
   ],
 });
 

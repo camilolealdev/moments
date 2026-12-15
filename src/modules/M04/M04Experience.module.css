@@ -1,9 +1,10 @@
 .module {
+  overflow-wrap: anywhere;
   --m04-cream: #fff5e5;
   --m04-surface: #fffaf3;
   --m04-ink: #253d33;
   --m04-accent: #e9838c;
-  --m04-accent-dark: #b74f67;
+  --m04-accent-dark: #93354e;
   --m04-gold: #f0b45b;
   --m04-line: #253d3330;
   display: grid;
@@ -47,7 +48,7 @@
   font-weight: 900;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  opacity: 0.58;
+  opacity: 0.86;
 }
 
 .sceneTitle {
@@ -116,8 +117,10 @@
 }
 
 .button:focus-visible,
-.checkbox:focus-visible + .checkLabel {
-  outline: 3px solid #f0b45b;
+.checkbox:focus-visible,
+.resetButton:focus-visible,
+.plannerDetails summary:focus-visible {
+  outline: 3px solid var(--m04-accent-dark);
   outline-offset: 3px;
 }
 
@@ -127,6 +130,7 @@
 }
 
 .resetButton {
+  min-height: 2rem;
   border: 0;
   padding: 0.2rem;
   color: var(--m04-ink);
@@ -179,6 +183,7 @@
 }
 
 .consentList {
+  min-width: 0;
   display: grid;
   gap: 0.7rem;
   margin: 0;
@@ -221,7 +226,7 @@
   margin: 0;
   font-size: 0.72rem;
   line-height: 1.45;
-  opacity: 0.7;
+  opacity: 0.86;
 }
 
 .plannerCard {
@@ -270,6 +275,7 @@
   text-transform: uppercase;
 }
 
+.plannerGrid ol,
 .plannerGrid ul,
 .plannerGrid p {
   margin: 0;
@@ -277,6 +283,7 @@
   line-height: 1.5;
 }
 
+.plannerGrid ol,
 .plannerGrid ul {
   padding-left: 1.1rem;
 }
@@ -291,6 +298,7 @@
 }
 
 .plannerDetails summary {
+  min-height: 1.75rem;
   cursor: pointer;
   font-size: 0.77rem;
   font-weight: 900;

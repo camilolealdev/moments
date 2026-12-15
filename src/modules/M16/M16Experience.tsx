@@ -5,11 +5,9 @@ import { gsap } from "gsap";
 import {
   canPrepareM16,
   getM16SemanticState,
-  M16_CONTEXT_COPY,
   M16_MODES,
   M16_PHRASES,
   m16Manifest,
-  type M16ContextMode,
   type M16Mode,
   type M16Phase,
   type M16Phrase,
@@ -92,7 +90,6 @@ export function M16Experience() {
   const [consent, setConsent] = useState(false);
   const [prepared, setPrepared] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [contextMode, setContextMode] = useState<M16ContextMode>("home");
   const [supportMode, setSupportMode] = useState<"free" | "economic">("free");
   const sceneRef = useRef<HTMLDivElement>(null);
   const momoRef = useRef<SVGGElement>(null);

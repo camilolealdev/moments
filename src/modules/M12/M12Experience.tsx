@@ -83,7 +83,7 @@ export function M12Experience() {
   const [completed, setCompleted] = useState(false);
   const [consent, setConsent] = useState(false);
   const [prepared, setPrepared] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(true);
   const [mode, setMode] = useState<M12PlannerMode>("home");
   const [announcement, setAnnouncement] = useState("Escoge un ritmo para comenzar.");
   const titleId = useId();
@@ -158,6 +158,7 @@ export function M12Experience() {
   }, [isPlaying, reducedMotion, rhythm]);
 
   function chooseRhythm(nextRhythmId: M12RhythmId) {
+    if (isPlaying && nextRhythmId === rhythmId) return;
     const nextRhythm = getM12Rhythm(nextRhythmId);
     timelineRef.current?.kill();
     setRhythmId(nextRhythmId);
@@ -170,7 +171,8 @@ export function M12Experience() {
   }
 
   function replayRhythm() {
-    if (!rhythm) return;
+    if (!rhythm || isPlaying) return;
+    setConsent(false);
     timelineRef.current?.kill();
     setActiveStep(0);
     setCompleted(false);
@@ -182,6 +184,7 @@ export function M12Experience() {
   function resetExperience() {
     timelineRef.current?.kill();
     setRhythmId(null);
+    setMode("home");
     setActiveStep(0);
     setCompleted(false);
     setConsent(false);
@@ -195,25 +198,25 @@ export function M12Experience() {
   function prepareProposal() {
     if (!rhythm || !completed || !consent) return;
     setPrepared(true);
-    setAnnouncement("Propuesta preparada solo en esta tarjeta; no se reprodujo audio, no se enviaron datos y nadie fue contactado.");
+    setAnnouncement(`Cuatro pasos al ritmo de «${rhythm.label}».`);
   }
 
   return (
     <section className={styles.root} data-reduced-motion={reducedMotion} aria-labelledby={`${titleId}-title`}>
       <div className={styles.intro}>
-        <p className={styles.eyebrow}>M12 · Disfrute · módulo planificado</p>
-        <h2 className={styles.title} id={`${titleId}-title`}>Una canción y <em>dos pies izquierdos.</em></h2>
+        <p className={styles.eyebrow}>M12 · Disfrute · Demo local</p>
+        <h2 className={styles.title} id={`${titleId}-title`}>Una canción y <em>dos pies izquierdos</em></h2>
         <p className={styles.lede}>Bailar no tiene que verse bien. Escoge un ritmo y deja que una secuencia visual de cuatro pasos les dé una excusa para moverse, reírse o simplemente acompañarse.</p>
-        <p className={styles.statusNote} role="note">M12 está en estado <strong>planned</strong>: esta tarjeta no reproduce audio ni solicita permisos de dispositivo.</p>
+        <p className={styles.statusNote} role="note">Esta tarjeta no reproduce audio ni solicita permisos de dispositivo.</p>
       </div>
 
       <div className={styles.workspace}>
-        <div className={styles.scene} aria-label="Escena visual de Momo y Pipo">
+        <div className={styles.scene}>
           <div className={styles.sceneTopline}>
             <span>Dos pies izquierdos</span>
-            <span className={styles.stateBadge} data-state={semanticState}>{semanticState}</span>
+            <span className={styles.stateBadge} data-state={semanticState}>{rhythm?.label ?? "Sin ritmo"}</span>
           </div>
-          <div className={styles.illustration} aria-live="polite">
+          <div className={styles.illustration}>
             <DancingPair leftDancerRef={leftDancerRef} rightDancerRef={rightDancerRef} sparkRef={sparkRef} complete={completed} />
             <div className={styles.stepCard}>
               <span className={styles.stepCount}>{rhythm ? `${Math.min(activeStep, rhythm.steps.length)}/${rhythm.steps.length}` : "—"}</span>
@@ -221,13 +224,13 @@ export function M12Experience() {
             </div>
           </div>
           <p className={styles.liveStatus} role="status" aria-live="polite">{announcement}</p>
-          <p className={styles.fallback}><strong>Ruta accesible:</strong> elige un ritmo y lee sus cuatro pasos en la lista. La animación es decorativa; no necesitas audio, cámara, micrófono ni permisos. {reducedMotion ? "Tu preferencia de movimiento reducido está activa." : "Puedes seguirla, adaptarla o hacerla sentado."}</p>
+          <p className={styles.fallback}>Sigue los cuatro pasos de la lista a tu ritmo. Puedes hacerlos en una silla o marcar el pulso con las manos. No necesitas cámara ni micrófono.</p>
         </div>
 
         <div className={styles.controls}>
           <div className={styles.sectionHeading}>
             <div>
-              <p className={styles.eyebrow}>Interacción principal</p>
+              <p className={styles.eyebrow}>A tu ritmo</p>
               <h3>Elige el pulso</h3>
             </div>
             <button className={styles.resetButton} type="button" onClick={resetExperience}>Empezar de nuevo</button>
@@ -253,18 +256,22 @@ export function M12Experience() {
             </div>
           </fieldset>
 
-          <div className={styles.sequence} aria-labelledby={`${titleId}-sequence-title`}>
+          <div className={styles.sequence} role="group" aria-labelledby={`${titleId}-sequence-title`}>
             <div className={styles.sequenceHeading}>
               <h4 id={`${titleId}-sequence-title`}>Cuatro pasos, cero presión</h4>
               <button className={styles.replayButton} type="button" onClick={replayRhythm} disabled={!rhythm || isPlaying}>Repetir pasos</button>
             </div>
             <ol className={styles.stepList} aria-label={rhythm ? `Pasos del ritmo ${rhythm.label}` : "Pasos del ritmo"}>
-              {(rhythm?.steps ?? ["Elige un ritmo", "Lee el paso", "Muévete como quieras", "Celebra la pose"]).map((step, index) => (
-                <li className={styles.stepItem} data-state={index < activeStep ? "done" : index === activeStep && isPlaying ? "active" : "waiting"} key={step}>
-                  <span className={styles.stepNumber}>{index < activeStep ? "✓" : index + 1}</span>
-                  <span>{step}</span>
-                </li>
-              ))}
+              {(rhythm?.steps ?? ["Elige un ritmo", "Lee el paso", "Muévete como quieras", "Celebra la pose"]).map((step, index) => {
+                const current = isPlaying && index + 1 === activeStep;
+                const done = completed || index + 1 < activeStep;
+                return (
+                  <li className={styles.stepItem} data-state={done ? "done" : current ? "active" : "waiting"} aria-current={current ? "step" : undefined} key={step}>
+                    <span className={styles.stepNumber} aria-hidden="true">{done ? "✓" : index + 1}</span>
+                    <span>{step}</span>
+                  </li>
+                );
+              })}
             </ol>
           </div>
         </div>
@@ -273,8 +280,8 @@ export function M12Experience() {
       <div className={styles.planner}>
         <div className={styles.plannerHeading}>
           <div>
-            <p className={styles.eyebrow}>Planner completo</p>
-            <h3>Que moverse juntos sea una invitación, no una prueba.</h3>
+            <p className={styles.eyebrow}>Antes de bailar</p>
+            <h3>Una invitación a moverse juntos</h3>
           </div>
           <span className={styles.duration}>{m12Manifest.planner.duration}</span>
         </div>
@@ -286,7 +293,12 @@ export function M12Experience() {
               key={option}
               type="button"
               aria-pressed={mode === option}
-              onClick={() => setMode(option)}
+              onClick={() => {
+                if (mode === option) return;
+                setMode(option);
+                setPrepared(false);
+                setConsent(false);
+              }}
             >
               {M12_MODE_COPY[option].label}
             </button>
@@ -326,14 +338,14 @@ export function M12Experience() {
         </div>
 
         <label className={styles.consent}>
-          <input type="checkbox" checked={consent} onChange={(event) => { setConsent(event.target.checked); setPrepared(false); }} />
-          <span>Confirmo que esta es una invitación flexible: ambas personas pueden bailar, adaptar los pasos, apagar la cámara o decir que no.</span>
+          <input type="checkbox" disabled={!completed} checked={consent} onChange={(event) => { setConsent(event.target.checked); setPrepared(false); }} />
+          <span>Acepto este ritmo y esta modalidad. Podemos adaptar los pasos, apagar la cámara o decir que no.</span>
         </label>
         <button className={styles.proposalButton} type="button" onClick={prepareProposal} disabled={!rhythm || !completed || !consent || prepared}>
-          {prepared ? "Propuesta preparada en esta tarjeta" : "Preparar propuesta local"}
+          {prepared ? "Propuesta preparada en esta tarjeta" : "Preparar propuesta"}
         </button>
         <p className={styles.proposalStatus} role="status" aria-live="polite">
-          {prepared ? "Listo para conversar: no se reprodujo audio, no se enviaron datos, no se solicitaron permisos y no se hizo una reserva." : "Para preparar la propuesta elige un ritmo, completa sus pasos y confirma el consentimiento."}
+          {prepared ? `Propuesta lista. ${rhythm?.label} · ${M12_MODE_COPY[mode].label}. Sin audio, permisos, envíos ni reservas.` : "Para preparar la propuesta elige un ritmo, completa sus pasos y confirma el consentimiento."}
         </p>
       </div>
     </section>

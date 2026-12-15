@@ -74,7 +74,7 @@ export const M14_MODE_COPY: Record<M14PlannerMode, { label: string; description:
 export const m14Manifest: ModuleManifest = assertModuleManifest({
   id: "M14",
   title: "Algo que nunca te dije",
-  status: "planned",
+  status: "ready",
   category: "Palabras",
   scene: "letter",
   copy: {

@@ -10,8 +10,8 @@ import {
 } from "./manifest";
 
 describe("M08 — Mi cocina, tu plato favorito", () => {
-  it("expone un manifest planned con estados y criterios suficientes", () => {
-    expect(m08Manifest.status).toBe("planned");
+  it("declara la experiencia lista para la demo local", () => {
+    expect(m08Manifest.status).toBe("ready");
     expect(m08Manifest.sceneContract.semanticStates).toContain("assembled");
     expect(m08Manifest.sceneContract.semanticStates).toContain("reduced-motion");
     expect(m08Manifest.acceptance.length).toBeGreaterThanOrEqual(5);

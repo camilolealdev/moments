@@ -1,14 +1,9 @@
 import type { ModuleManifest } from "@/modules/types";
 
-/**
- * M04 stays planned until a host route and the real redemption flow can consume
- * this manifest. The module itself is intentionally integration-ready without
- * inventing people, places, prices, availability, or an external provider.
- */
 export const m04Manifest: ModuleManifest = {
   id: "M04",
   title: "Abrir en caso de necesitar un abrazo",
-  status: "planned",
+  status: "ready",
   category: "Cuidado",
   scene: "hug",
   copy: {
@@ -38,9 +33,9 @@ export const m04Manifest: ModuleManifest = {
       "Ropa que permita moverse con libertad",
       "Temporizador, opcional, para acordar una pausa",
     ],
-    duration: "5–15 minutos o el tiempo que ambas personas acuerden",
+    duration: "5–15 minutos de compañía, con un abrazo tan breve como quieran",
     preparation: [
-      "Preguntar si la otra persona quiere un abrazo ahora; no asumirlo.",
+      "Preguntar si ambas personas quieren un abrazo ahora. Si hay dudas, ofrecer compañía sin contacto o dejar espacio.",
       "Acordar duración, intensidad y una señal clara para detenerse.",
       "Dejar espacio para que cualquiera cambie de opinión sin explicaciones.",
     ],
@@ -57,7 +52,7 @@ export const m04Manifest: ModuleManifest = {
     "La interacción muestra dos personajes vectoriales que se acercan y forman un corazón; la acción es operable con controles nativos de teclado.",
     "Con prefers-reduced-motion activo, la misma acción termina sin animación y conserva una explicación textual accesible.",
     "El planner incluye ingredientes, materiales, duración, preparación, alternativas, casa, exterior, remoto, seguridad y consentimiento.",
-    "El módulo no inventa disponibilidad, negocios, precios ni datos personales y conserva status planned hasta su integración real.",
+    "Retirar un acuerdo separa a los personajes y oculta el corazón, incluso durante el acercamiento. La escena es solo una simulación local.",
     "La prueba del módulo verifica el manifiesto, el bloqueo por consentimiento y la finalización de la ruta reduced-motion.",
   ],
 };

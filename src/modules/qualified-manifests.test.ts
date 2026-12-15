@@ -31,7 +31,18 @@ describe("delegated module manifests", () => {
     expect(new Set(qualifiedManifests.map((module) => module.id)).size).toBe(23);
   });
 
-  it("resolves a module without exposing planned modules as ready", () => {
-    expect(getQualifiedManifest("M05")?.status).toBe("planned");
+  it.each(qualifiedManifests)("$id offers a practical plan and accessible local interaction", (item) => {
+    expect(getQualifiedManifest(item.id)?.status).toBe("ready");
+    expect(item.acceptance.length).toBeGreaterThanOrEqual(3);
+    const { planner, sceneContract } = item;
+    for (const items of [planner.ingredients, planner.materials, planner.preparation, sceneContract.semanticStates]) {
+      expect(items.length).toBeGreaterThan(0);
+      expect(items.every((text) => text.trim().length > 0)).toBe(true);
+    }
+    for (const text of [planner.duration, planner.freeAlternative, planner.economicAlternative,
+      planner.atHome, planner.outdoors, planner.safety, planner.consent,
+      sceneContract.primaryInteraction, sceneContract.reducedMotionFallback]) {
+      expect(text.trim()).not.toBe("");
+    }
   });
 });

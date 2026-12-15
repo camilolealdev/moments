@@ -15,7 +15,7 @@ export type M02Phase =
   | "coupon-revealed";
 
 export const m02PhaseLabels: Record<M02Phase, string> = {
-  idle: "Lista para comenzar",
+  idle: "Cuando quieras, podemos empezar",
   "blanket-ready": "Nubi prepara la manta",
   breathing: "Pausa manual",
   inhaling: "Inhala lentamente · 4 segundos",
@@ -93,7 +93,7 @@ export function M02Experience() {
   const [phase, setPhase] = useState<M02Phase>("idle");
   const [consent, setConsent] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [couponRevealed, setCouponRevealed] = useState(false);
+  const couponRevealed = phase === "coupon-revealed";
   const sceneRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<SVGGElement>(null);
   const blanketRef = useRef<SVGGElement>(null);
@@ -125,12 +125,23 @@ export function M02Experience() {
     };
   }, []);
 
+  const changeConsent = (checked: boolean) => {
+    setConsent(checked);
+    if (checked) return;
+    timelineRef.current?.kill();
+    if (couponRef.current) gsap.killTweensOf(couponRef.current);
+    if (blanketRef.current) gsap.set(blanketRef.current, { opacity: 0, y: 22, scale: 0.94 });
+    if (bodyRef.current) gsap.set(bodyRef.current, { scale: 1 });
+    if (breathRef.current) gsap.set(breathRef.current, { scale: 0.82 });
+    setPhase("idle");
+  };
+
   const startPause = () => {
     if (!consent || phase !== "idle") return;
 
     setPhase("blanket-ready");
     if (!blanketRef.current || !bodyRef.current || !breathRef.current) {
-      setPhase("breathing-complete");
+      setPhase("breathing");
       return;
     }
 
@@ -165,7 +176,6 @@ export function M02Experience() {
 
   const revealCoupon = () => {
     if (!canRevealM02Coupon(phase) || phase === "coupon-revealed") return;
-    setCouponRevealed(true);
     setPhase("coupon-revealed");
     if (!couponRef.current || reducedMotion) {
       if (couponRef.current) gsap.set(couponRef.current, { opacity: 1, y: 0, rotation: 0 });
@@ -179,48 +189,52 @@ export function M02Experience() {
   };
 
   const isBreathing = phase === "blanket-ready" || phase === "inhaling" || phase === "exhaling";
-  const startDisabled = !consent || phase !== "idle";
-  const canReveal = canRevealM02Coupon(phase) && !couponRevealed;
+  const action = () => {
+    if (isBreathing) return { label: "Detener pausa", run: () => changeConsent(false) };
+    if (phase === "breathing") return { label: "Marcar pausa como hecha", run: completeReducedMotionPause };
+    if (phase === "breathing-complete") return { label: "Revelar cupón de descanso", run: revealCoupon };
+    return { label: couponRevealed ? "Cupón revelado" : "Empezar pausa", run: startPause };
+  };
+  const { label, run } = action();
 
   return (
     <section className={styles.root} aria-labelledby="m02-title" data-phase={phase}>
       <div className={styles.stage} ref={sceneRef}>
         <header className={styles.stageHeader}>
           <div>
-            <p className={styles.eyebrow}>M02 · Cuidado · 1 unidad</p>
+            <p className={styles.eyebrow}>M02 · Cuidado</p>
             <h2 className={styles.title} id="m02-title">Modo avión para <em>tus hombros.</em></h2>
           </div>
           <span className={styles.stateBadge}>{m02PhaseLabels[phase]}</span>
         </header>
 
         <div className={styles.stageBody}>
-          <div className={styles.scene} aria-hidden="true">
+          <div className={styles.scene}>
             <Nubi bodyRef={bodyRef} blanketRef={blanketRef} breathRef={breathRef} />
             <p className={styles.sceneCaption}>Nubi baja el volumen del día contigo.</p>
           </div>
 
           <div className={styles.guide}>
-            <p className={styles.guideIntro}>Una pausa pequeña también cuenta. Sigue a Nubi sin forzar nada: inhala suave y deja que la exhalación dure un poco más.</p>
+            <p className={styles.guideIntro}>Una pausa pequeña también cuenta. Sigue a Nubi durante dos respiraciones, sin forzar el ritmo. Si te incomoda, desmarca la casilla para parar.</p>
             <ol className={styles.breathSteps} aria-label="Guía textual de respiración">
               <li className={styles.breathStep}><strong>Inhala</strong><span>4 s</span></li>
               <li className={styles.breathStep}><strong>Exhala</strong><span>6 s</span></li>
             </ol>
             <label className={styles.consent}>
-              <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} />
+              <input type="checkbox" checked={consent} onChange={(event) => changeConsent(event.target.checked)} />
               <span>Quiero hacer esta pausa y entiendo que puedo detenerla, cambiar de postura o no usar el cupón en cualquier momento.</span>
             </label>
             <p className={styles.status} role="status" aria-live="polite">{m02PhaseLabels[phase]}</p>
-            <p className={styles.fallbackText}>Ruta accesible: si las animaciones no se reproducen, lee la guía de 4 segundos al inhalar y 6 al exhalar; en modo de movimiento reducido podrás marcar la pausa como hecha.</p>
+            <p className={styles.fallbackText}>{reducedMotion ? "Sigue la guía a tu ritmo y marca la pausa como hecha cuando termines." : "Puedes seguir los tiempos de la guía sin mirar la animación."}</p>
             <div className={styles.actions}>
-              <button className={styles.button} type="button" onClick={startPause} disabled={startDisabled}>
-                {phase === "idle" ? "Empezar pausa" : "Pausa en curso"}
+              <button
+                className={phase === "idle" ? styles.button : `${styles.button} ${styles.buttonSecondary}`}
+                type="button"
+                onClick={run}
+                disabled={!consent || couponRevealed}
+              >
+                {label}
               </button>
-              {reducedMotion && phase === "breathing" && (
-                <button className={`${styles.button} ${styles.buttonSecondary}`} type="button" onClick={completeReducedMotionPause}>Marcar pausa como hecha</button>
-              )}
-              {canReveal && (
-                <button className={`${styles.button} ${styles.buttonSecondary}`} type="button" onClick={revealCoupon}>Revelar cupón de descanso</button>
-              )}
             </div>
           </div>
         </div>
@@ -229,14 +243,14 @@ export function M02Experience() {
           <span className={styles.couponLabel}>Cupón de descanso · M02</span>
           <h3 className={styles.couponTitle}>20 minutos sin explicaciones.</h3>
           <p className={styles.couponCopy}>Una pausa elegida por quien la recibe: manta, silencio, respiración o simplemente no hacer nada.</p>
-          <p className={styles.couponNote}>Redención local simulada: coordinen fecha y forma entre ustedes. No se realizó ningún contacto externo.</p>
+          <p className={styles.couponNote}>Redención local simulada. Coordinen la fecha y la forma de la pausa entre ustedes.</p>
         </article>
       </div>
 
       <section className={styles.planner} aria-labelledby="m02-planner-title">
         <header className={styles.plannerHeader}>
           <div>
-            <p className={styles.eyebrow}>Planner del momentito</p>
+            <p className={styles.eyebrow}>Tu plan de descanso</p>
             <h3 className={styles.plannerTitle} id="m02-planner-title">Que descansar sea fácil.</h3>
           </div>
           <span className={styles.duration}>{planner.duration}</span>
@@ -254,7 +268,7 @@ export function M02Experience() {
           <p><strong>Seguridad</strong>{planner.safety}</p>
           <p><strong>Consentimiento</strong>{planner.consent}</p>
         </div>
-        <p className={styles.simulatedNote}><strong>Estado de integración:</strong> este módulo conserva el cupón como simulación local hasta conectar backend. No presupone proveedores, precios, horarios ni disponibilidad.</p>
+        <p className={styles.simulatedNote}><strong>Simulación local.</strong> Elijan juntos cuándo descansar. Esta tarjeta no envía mensajes ni hace reservas.</p>
       </section>
     </section>
   );

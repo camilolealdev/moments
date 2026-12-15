@@ -10,9 +10,9 @@ import {
 } from "./manifest";
 
 describe("M13 — Una llamada sin mirar la hora", () => {
-  it("expone un manifiesto planned con planner completo y ruta accesible", () => {
+  it("está listo para la demo local y cumple el contrato de la escena", () => {
     expect(m13Manifest.id).toBe("M13");
-    expect(m13Manifest.status).toBe("planned");
+    expect(m13Manifest.status).toBe("ready");
     expect(m13Manifest.sceneContract.semanticStates).toContain("timer-running");
     expect(m13Manifest.sceneContract.semanticStates).toContain("reduced-motion");
     expect(m13Manifest.sceneContract.reducedMotionFallback).toMatch(/texto|controles/i);
@@ -39,6 +39,7 @@ describe("M13 — Una llamada sin mirar la hora", () => {
     expect(normalizeM13Text("  Ana   <3  ", 40)).toBe("Ana 3");
     expect(normalizeM13Text("abcdefghij", 5)).toBe("abcde");
     expect(formatM13Timer(20 * 60)).toBe("20:00");
+    expect(getM13SemanticState({ personalized: true, active: false, paused: true, revealedCount: 0, promptCount: 3, consent: false, prepared: false })).toBe("timer-paused");
     expect(formatM13Timer(61)).toBe("1:01");
     expect(formatM13Timer(-1)).toBe("0:00");
     expect(getM13SemanticState({ personalized: false, active: false, paused: false, revealedCount: 0, promptCount: 3, consent: false, prepared: false })).toBe("idle");
@@ -49,7 +50,7 @@ describe("M13 — Una llamada sin mirar la hora", () => {
     expect(getM13SemanticState({ personalized: true, active: false, paused: false, revealedCount: 3, promptCount: 3, consent: true, prepared: true })).toBe("ready-local-only");
   });
 
-  it("mantiene límites claros: no grava ni envía y el consentimiento es revocable", () => {
+  it("mantiene límites claros: no graba ni envía y el consentimiento es revocable", () => {
     expect(m13Manifest.acceptance.join(" ")).toMatch(/no graba/i);
     expect(m13Manifest.acceptance.join(" ")).toMatch(/no envía mensajes/i);
     expect(m13Manifest.planner.consent).toMatch(/pausar|cambiar/i);

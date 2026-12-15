@@ -17,12 +17,6 @@ import {
 } from "./manifest";
 import styles from "./M14Experience.module.css";
 
-function prefersReducedMotion(): boolean {
-  return typeof window !== "undefined" && typeof window.matchMedia === "function"
-    ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    : false;
-}
-
 function PlannerList({ title, items, ordered = false }: { title: string; items: string[]; ordered?: boolean }) {
   const List = ordered ? "ol" : "ul";
   return (

@@ -9,9 +9,9 @@ import {
 } from "./manifest";
 
 describe("M05 — Desayuno en cámara lenta", () => {
-  it("mantiene el módulo planificado hasta que exista integración real", () => {
+  it("declara la experiencia lista para la demo local", () => {
     expect(m05Manifest.id).toBe("M05");
-    expect(m05Manifest.status).toBe("planned");
+    expect(m05Manifest.status).toBe("ready");
     expect(m05Manifest.sceneContract.semanticStates).toContain("table-complete");
     expect(m05Manifest.acceptance.length).toBeGreaterThanOrEqual(3);
   });

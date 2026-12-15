@@ -1,4 +1,5 @@
 .root {
+  overflow-wrap: anywhere;
   --m05-cream: #fff7e8;
   --m05-surface: #fffdf7;
   --m05-ink: #253d33;
@@ -31,7 +32,7 @@
 .eyebrow,
 .sceneKicker {
   margin: 0;
-  color: color-mix(in srgb, var(--m05-ink) 63%, transparent);
+  color: #40574b;
   font-size: 0.68rem;
   font-weight: 900;
   letter-spacing: 0.12em;
@@ -55,7 +56,6 @@
 .lede,
 .helperText,
 .statusNote,
-.reducedMotionNote,
 .proposalStatus {
   margin: 0;
   line-height: 1.55;
@@ -67,9 +67,8 @@
 }
 
 .statusNote,
-.reducedMotionNote,
 .proposalStatus {
-  color: color-mix(in srgb, var(--m05-ink) 72%, transparent);
+  color: #40574b;
   font-size: 0.78rem;
 }
 
@@ -102,6 +101,7 @@
 .stepsHeading,
 .plannerHeading {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
@@ -109,7 +109,7 @@
 
 .sceneState,
 .duration {
-  flex: 0 0 auto;
+  max-width: 100%;
   padding: 0.45rem 0.65rem;
   border-radius: 999px;
   background: rgb(240 180 91 / 28%);
@@ -119,6 +119,7 @@
 
 .tableIllustration {
   position: relative;
+  padding-top: 2rem;
   min-height: 18rem;
   margin-top: 0.75rem;
 }
@@ -134,10 +135,12 @@
 }
 
 .tableTop {
-  position: absolute;
-  right: 3%;
-  bottom: 1.5rem;
-  left: 3%;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin: 0 3% 2.5rem;
+  padding: 5.5rem 4% 1rem;
   min-height: 11rem;
   border: 2px solid var(--m05-ink);
   border-radius: 50% 50% 1.25rem 1.25rem;
@@ -162,7 +165,7 @@
   display: grid;
   justify-items: center;
   gap: 0.25rem;
-  width: 5rem;
+  width: 25%;
 }
 
 .placeSetting:first-child {
@@ -222,38 +225,18 @@
 }
 
 .tableElement {
-  position: absolute;
+  position: relative;
   z-index: 1;
   display: grid;
   place-items: center;
-  width: 5rem;
+  min-width: 0;
   min-height: 2.7rem;
   padding: 0.25rem;
   border: 1px dashed rgb(37 61 51 / 34%);
   border-radius: 0.8rem;
-  color: color-mix(in srgb, var(--m05-ink) 56%, transparent);
+  color: #40574b;
   text-align: center;
-  opacity: 0.6;
-}
-
-.tableElement[data-slot="base"] {
-  bottom: 2.8rem;
-  left: 23%;
-}
-
-.tableElement[data-slot="fruit"] {
-  right: 24%;
-  bottom: 2.8rem;
-}
-
-.tableElement[data-slot="drink"] {
-  top: 5.3rem;
-  left: 40%;
-}
-
-.tableElement[data-slot="detail"] {
-  right: 7%;
-  bottom: 6.4rem;
+  background: var(--m05-cream);
 }
 
 .tableElementVisible {
@@ -269,8 +252,7 @@
 }
 
 .tableElement small {
-  max-width: 8ch;
-  font-size: 0.52rem;
+  font-size: 0.7rem;
   line-height: 1.1;
 }
 
@@ -298,6 +280,7 @@
 }
 
 .resetButton {
+  min-height: 2rem;
   border: 0;
   border-bottom: 1px solid currentColor;
   padding: 0.2rem 0;
@@ -310,7 +293,7 @@
 
 .helperText {
   max-width: 36rem;
-  color: color-mix(in srgb, var(--m05-ink) 75%, transparent);
+  color: #40574b;
   font-size: 0.82rem;
 }
 
@@ -345,7 +328,7 @@
 .proposalButton:focus-visible,
 .resetButton:focus-visible,
 .consent input:focus-visible {
-  outline: 3px solid var(--m05-coral);
+  outline: 3px solid var(--m05-ink);
   outline-offset: 3px;
 }
 
@@ -362,7 +345,7 @@
 
 .stepButton:disabled {
   cursor: default;
-  opacity: 0.65;
+  opacity: 1;
 }
 
 .stepNumber {
@@ -389,7 +372,7 @@
 
 .stepButton small {
   margin-top: 0.15rem;
-  color: color-mix(in srgb, var(--m05-ink) 65%, transparent);
+  color: #40574b;
   font-size: 0.67rem;
 }
 
@@ -490,7 +473,7 @@
   width: 1rem;
   height: 1rem;
   margin-top: 0.1rem;
-  accent-color: var(--m05-coral);
+  accent-color: var(--m05-ink);
 }
 
 .proposalButton {
@@ -520,7 +503,7 @@
   clip-path: inset(50%);
 }
 
-@media (min-width: 760px) {
+@media (min-width: 1150px) {
   .sceneAndSteps {
     grid-template-columns: minmax(0, 1.1fr) minmax(19rem, 0.9fr);
     align-items: start;
@@ -540,7 +523,7 @@
   }
 }
 
-@media (min-width: 1080px) {
+@media (min-width: 1300px) {
   .plannerGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
