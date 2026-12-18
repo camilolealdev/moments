@@ -1,0 +1,156 @@
+{
+  "version": "1.0.0",
+  "date": "2026-12-18",
+  "viewBox": "0 0 180 180",
+  "styles": [
+    "Bubble Doodle",
+    "3D Cartoon",
+    "Rubber Hose",
+    "Soft Clay"
+  ],
+  "characters": [
+    {
+      "id": "momo",
+      "name": "Momo",
+      "role": "mensajero",
+      "color": "#FFF5E5",
+      "status": "runtime-reference",
+      "source": "src/components/characters/Momo.tsx",
+      "poses": [
+        "momo/idle.svg",
+        "momo/curious.svg",
+        "momo/happy.svg",
+        "momo/deliver.svg"
+      ],
+      "prompt": "momo/prompt.md",
+      "suggestedModules": [
+        "M01",
+        "M09",
+        "M14",
+        "M23"
+      ]
+    },
+    {
+      "id": "nubi",
+      "name": "Nubi",
+      "role": "calma",
+      "color": "#CBB9EA",
+      "status": "runtime-reference",
+      "source": "src/components/characters/Nubi.tsx",
+      "poses": [
+        "nubi/idle.svg",
+        "nubi/curious.svg",
+        "nubi/happy.svg",
+        "nubi/deliver.svg"
+      ],
+      "prompt": "nubi/prompt.md",
+      "suggestedModules": [
+        "M02",
+        "M16"
+      ]
+    },
+    {
+      "id": "miga",
+      "name": "Miga",
+      "role": "antojos",
+      "color": "#FFC46E",
+      "status": "runtime-reference",
+      "source": "src/components/characters/Miga.tsx",
+      "poses": [
+        "miga/idle.svg",
+        "miga/curious.svg",
+        "miga/happy.svg",
+        "miga/deliver.svg"
+      ],
+      "prompt": "miga/prompt.md",
+      "suggestedModules": [
+        "M05",
+        "M06",
+        "M07",
+        "M08"
+      ]
+    },
+    {
+      "id": "pipo",
+      "name": "Pipo",
+      "role": "aventura",
+      "color": "#BAD578",
+      "status": "runtime-reference",
+      "source": "src/components/characters/Pipo.tsx",
+      "poses": [
+        "pipo/idle.svg",
+        "pipo/curious.svg",
+        "pipo/happy.svg",
+        "pipo/deliver.svg"
+      ],
+      "prompt": "pipo/prompt.md",
+      "suggestedModules": [
+        "M03",
+        "M10",
+        "M19",
+        "M22"
+      ]
+    },
+    {
+      "id": "lulu",
+      "name": "Lulu",
+      "role": "conexión y afecto",
+      "color": "#FFC6D7",
+      "status": "draft",
+      "source": null,
+      "poses": [
+        "lulu/idle.svg",
+        "lulu/curious.svg",
+        "lulu/happy.svg",
+        "lulu/deliver.svg"
+      ],
+      "prompt": "lulu/prompt.md",
+      "suggestedModules": [
+        "M04",
+        "M11",
+        "M12",
+        "M13"
+      ]
+    },
+    {
+      "id": "toto",
+      "name": "Toto",
+      "role": "ayuda",
+      "color": "#F5C6A8",
+      "status": "draft",
+      "source": null,
+      "poses": [
+        "toto/idle.svg",
+        "toto/curious.svg",
+        "toto/happy.svg",
+        "toto/deliver.svg"
+      ],
+      "prompt": "toto/prompt.md",
+      "suggestedModules": [
+        "M17",
+        "M18",
+        "M20"
+      ]
+    },
+    {
+      "id": "lumi",
+      "name": "Lumi",
+      "role": "deseos",
+      "color": "#FBE39A",
+      "status": "draft",
+      "source": null,
+      "poses": [
+        "lumi/idle.svg",
+        "lumi/curious.svg",
+        "lumi/happy.svg",
+        "lumi/deliver.svg"
+      ],
+      "prompt": "lumi/prompt.md",
+      "suggestedModules": [
+        "M15",
+        "M21",
+        "M24"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Toto, ayuda (propuesta) — deliver" fill="#f5c6a8" stroke="#253d33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<title>Toto — deliver</title>
+<ellipse cx="90" cy="163" rx="49" ry="7" fill="#253d33" opacity=".12" stroke="none"/>
+<g transform="rotate(0 90 90)">
+<ellipse cx="64" cy="147" rx="16" ry="12" transform="rotate(-18 64 147)"/><ellipse cx="116" cy="147" rx="16" ry="12" transform="rotate(18 116 147)"/>
+<path d="M90 46c10-33 50-28 56 2 25 2 29 42 7 58 4 32-37 48-63 27-26 21-67 5-63-27-22-16-18-56 7-58 6-30 46-35 56-2Z"/><path d="M49 48q9-15 22-12" fill="none" stroke="#ffe9d7" stroke-width="7"/><path d="M42 116q20 22 48 17 28 5 48-17-16 33-48 17-32 16-48-17Z" fill="#dc9e7c" stroke="none"/><rect x="74" y="112" width="32" height="19" rx="7" fill="#e98979" stroke-width="3"/><path d="M84 116v5m12-5v5" fill="none" stroke="#fff5e5" stroke-width="2.5"/>
+<g stroke="none" fill="#242424" data-expression="wink"><g fill="#f5a994"><ellipse cx="56" cy="99" rx="10" ry="7"/><ellipse cx="124" cy="99" rx="10" ry="7"/></g><g><ellipse cx="70" cy="84" rx="6" ry="10"/><circle cx="72" cy="80" r="2" fill="white"/><path d="M102 86q8-13 16 0" fill="none" stroke="#242424" stroke-width="5"/></g><path d="M81 98q9 11 18 0" fill="none" stroke="#242424"/></g>
+<path d="M43 108Q16 108 17 127M137 109Q160 108 155 82" fill="none" stroke-width="18"/><path d="M43 108Q16 108 17 127M137 109Q160 108 155 82" fill="none" stroke="#f5c6a8" stroke-width="10"/>
+<g transform="rotate(13 149 65)" stroke-width="3.5"><rect x="125" y="47" width="48" height="35" rx="6" fill="#fff5e5"/><path d="m128 51 21 16 21-16" fill="none"/><path d="M149 75c-19-11-6-22 0-13 6-9 19 2 0 13Z" fill="#e74749" stroke="none"/></g>
+</g>
+</svg>

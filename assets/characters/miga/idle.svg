@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Miga, un panecito dorado con pepitas — idle" fill="#ffc46e" stroke="#253d33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<title>Miga — idle</title>
+<ellipse cx="90" cy="163" rx="49" ry="7" fill="#253d33" opacity=".12" stroke="none"/>
+<g transform="rotate(0 90 90)">
+<ellipse cx="64" cy="147" rx="16" ry="12" transform="rotate(-18 64 147)"/><ellipse cx="116" cy="147" rx="16" ry="12" transform="rotate(18 116 147)"/>
+<path d="M43 62c-3-21 17-33 32-27 14-20 43-13 48 5 16-5 33 10 30 28 24 14 12 47-3 49-2 30-39 42-60 29-20 13-57 4-60-30C6 106 9 69 43 62Z" />
+      <path d="M42 116q13 28 48 18 27 11 49-18-5 29-49 26-39 6-48-26Z" fill="#e49c48" stroke="none" />
+      <path d="M55 56q2-10 13-11m18-7q8-6 18-1" fill="none" stroke="#ffe5aa" stroke-width="7" />
+      <path d="m82 54 5-2m20-4 4 3m16 10 5-2" stroke="#985031" stroke-width="6" />
+      <path d="M90 130c-16-8-6-19 0-12 6-7 16 4 0 12Z" fill="#fff5e5" stroke="none" />
+      <path d="m21 37 7 6m-15 6 10 3m123-23 6-9m3 16 9-4" stroke="#dd6941" stroke-width="5" />
+<g stroke="none" fill="#242424" data-expression="smile"><g fill="#f5a994"><ellipse cx="56" cy="99" rx="10" ry="7"/><ellipse cx="124" cy="99" rx="10" ry="7"/></g><g><ellipse cx="70" cy="84" rx="6" ry="10"/><circle cx="72" cy="80" r="2" fill="white"/><ellipse cx="110" cy="84" rx="6" ry="10"/><circle cx="112" cy="80" r="2" fill="white"/></g><path d="M81 98q9 11 18 0" fill="none" stroke="#242424"/></g>
+<path d="M42 108Q16 112 20 127M138 108Q164 112 160 127" fill="none" stroke-width="18"/><path d="M42 108Q16 112 20 127M138 108Q164 112 160 127" fill="none" stroke="#ffc46e" stroke-width="10"/>
+
+</g>
+</svg>

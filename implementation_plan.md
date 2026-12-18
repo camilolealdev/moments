@@ -27,3 +27,13 @@ Las pruebas automatizadas y sus límites se documentan en [verificación](docs/v
 - [x] Enlaces distintos para regalar y administrar.
 - [x] Solicitud, aprobación y cierre persistentes bajo [los criterios de canje](.speckit/specs/tarjeta-privada.md).
 - [x] Pruebas automatizadas de permisos y de dos navegadores.
+
+## Auditoría y biblioteca (18/12/2026)
+
+- [x] Inventariar 24 módulos, recorrido privado y material gráfico.
+- [x] Añadir biblioteca de siete identidades, SVG estáticos y prompts; tres identidades en estado propuesta.
+- [x] Documentar brechas y mapa editorial de personajes.
+- [ ] Aprobar e integrar Lulu/Toto/Lumi, unificar fuentes y asignaciones.
+- [ ] Cerrar brechas de lanzamiento y validar staging con Neon y usuarios.
+
+Ver [backlog](docs/gap-audit-2026-12-18.md). Los checks históricos no confirman un nuevo resultado de CI.

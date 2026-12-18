@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Pipo, un brote verde con bufanda de paseo — happy" fill="#bad578" stroke="#253d33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<title>Pipo — happy</title>
+<ellipse cx="90" cy="163" rx="49" ry="7" fill="#253d33" opacity=".12" stroke="none"/>
+<g transform="rotate(5 90 90)">
+<ellipse cx="64" cy="147" rx="16" ry="12" transform="rotate(-18 64 147)"/><ellipse cx="116" cy="147" rx="16" ry="12" transform="rotate(18 116 147)"/>
+<path d="M88 49Q54 50 49 17q34-8 39 32ZM89 48q0-42 45-37-2 37-45 37Z" fill="#79b674" />
+      <path d="M67 28q13 6 22 21 9-18 25-25" fill="none" stroke-width="3" />
+      <path d="M90 43c35 0 58 20 58 55s-25 52-58 52-58-20-58-52 23-55 58-55Z" />
+      <path d="M48 74q5-12 21-17" fill="none" stroke="#e7f3b7" stroke-width="7" />
+      <path d="M47 119q37 24 87-2-6 28-44 29-35 1-43-27Z" stroke="none" fill="#96bd68" />
+      <g fill="#4f9f70">
+        <path d="M62 126q-10 13-31 10l4 17q22 3 38-17Z" />
+        <path d="M47 111q43 17 86 0c14-5 17 14 6 18q-51 19-99-1c-11-5-5-22 7-17Z" />
+      </g>
+      <path d="M46 140v10m9-12 3 8" stroke="#fff5e5" stroke-width="3" />
+      <circle cx="69" cy="126" r="6" fill="#f7bf61" stroke-width="3" />
+<g stroke="none" fill="#242424" data-expression="happy"><g fill="#f5a994"><ellipse cx="56" cy="99" rx="10" ry="7"/><ellipse cx="124" cy="99" rx="10" ry="7"/></g><path d="M61 88q9-17 18 0m22 0q9-17 18 0" fill="none" stroke="#242424" stroke-width="5"/><path d="M78 96q12 4 24 0c0 20-24 20-24 0Z"/><path fill="#f5a994" d="M84 106q6-6 12 0q-6 6-12 0Z"/></g>
+<path d="M43 109Q15 110 14 80M137 109Q165 110 166 80" fill="none" stroke-width="18"/><path d="M43 109Q15 110 14 80M137 109Q165 110 166 80" fill="none" stroke="#bad578" stroke-width="10"/>
+
+</g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Momo, la estrella mensajera con bufanda cereza — curious" fill="#fff5e5" stroke="#253d33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<title>Momo — curious</title>
+<ellipse cx="90" cy="163" rx="49" ry="7" fill="#253d33" opacity=".12" stroke="none"/>
+<g transform="rotate(-7 90 90)">
+<ellipse cx="64" cy="147" rx="16" ry="12" transform="rotate(-18 64 147)"/><ellipse cx="116" cy="147" rx="16" ry="12" transform="rotate(18 116 147)"/>
+<path d="M90 15c16 0 19 22 31 28 12 6 35-2 40 12 6 15-14 24-16 36-2 12 11 30-1 41-12 10-30-1-42 8-9 7-12 15-22 13-12-2-12-16-27-20-12-3-24 4-30-9-6-13 10-26 8-38-2-11-17-19-11-33 6-13 26-6 37-12C68 35 74 15 90 15Z" />
+      <path d="M27 64q-5-11 11-12l18-2m22-14 7-8" fill="none" stroke="white" stroke-width="7" />
+      <path d="M41 111q46 25 101-5l-2 15q-47 29-99 4Z" stroke="none" fill="#f4d7af" />
+      <g fill="#e74749">
+        <path d="M116 128q15 11 33 10l-6 19q-23-2-36-22Z" />
+        <path d="M48 113q39 15 82-2c14-6 21 13 8 20-22 12-71 15-97 1-11-6-5-24 7-19Z" />
+      </g>
+      <path d="M47 120q12 5 26 6" fill="none" stroke="#ff9a85" />
+      <path d="m32 14 3 10 10 3-10 3-3 10-3-10-10-3 10-3Zm106 5 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#e74749" stroke="none" />
+<g stroke="none" fill="#242424" data-expression="curious"><g fill="#f5a994"><ellipse cx="56" cy="99" rx="10" ry="7"/><ellipse cx="124" cy="99" rx="10" ry="7"/></g><g transform="translate(4 -3)"><ellipse cx="70" cy="84" rx="6" ry="10"/><circle cx="72" cy="80" r="2" fill="white"/><ellipse cx="110" cy="84" rx="6" ry="10"/><circle cx="112" cy="80" r="2" fill="white"/><path d="M103 66q7-5 14 0" stroke="#242424" fill="none"/></g><ellipse cx="93" cy="100" rx="4" ry="5"/></g>
+<path d="M43 107Q15 112 23 131M138 108Q162 132 122 122" fill="none" stroke-width="18"/><path d="M43 107Q15 112 23 131M138 108Q162 132 122 122" fill="none" stroke="#fff5e5" stroke-width="10"/>
+
+</g>
+</svg>

@@ -1,5 +1,7 @@
 # Prompts adaptados — Momentitos
 
+> Documento histórico de la fase M01. Actualmente las 24 escenas están disponibles para demo y existe canje privado persistente. Para la producción actual de personajes, consultar [kit y prompts individuales](../assets/characters/README.md); para arquitectura ver [estado actual](architecture.md).
+
 Este documento transforma la mecánica del material de referencia de Kilnhouse a Momentitos. La intención se conserva —director de escenas, rig, preloader, personajes, partículas y performance— pero el producto, los assets y los contratos son propios de las tarjetas emocionales.
 
 ## Prompt maestro adaptado

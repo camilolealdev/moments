@@ -2,7 +2,7 @@
 
 ## Objetivo activo
 
-Construir Momentitos: 24 tarjetas navideñas digitales interactivas y redimibles. La vertical ejecutable actual es `M01 — Dos cafés, cero afán`.
+Construir Momentitos: 24 tarjetas navideñas digitales interactivas y redimibles. La colección tiene 24 escenas de demo local y un recorrido privado persistente M01–M24.
 
 ## Core activado
 
@@ -17,7 +17,7 @@ El proyecto usa el protocolo Core de SuperDuperSkills documentado en `.agents/AC
 - URLs externas solo mediante constructores allowlisted y `encodeURIComponent`.
 - No guardar secretos. No desplegar ni enviar mensajes externos sin autorización.
 - Una feature no está terminada sin test automatizado o evidencia manual reproducible.
-- El estado de redención M01 es una simulación explícita hasta integrar backend.
+- Los cupones del laboratorio son simulaciones explícitas; el recorrido privado usa backend y roles. No confundirlos ni enviar mensajes automáticamente.
 
 ## Comandos
 
@@ -32,3 +32,7 @@ npm run test:e2e
 ## Fases
 
 Consultar `ROADMAP.md`, `.speckit/` y `implementation_plan.md`. Al añadir una feature, actualizar criterios de aceptación y ADR si cambia una decisión arquitectónica.
+
+## Continuidad visual
+
+Consultar [biblioteca de personajes](assets/characters/README.md) y [auditoría de brechas](docs/gap-audit-2026-12-18.md). Los SVG editoriales de los cuatro personajes existentes derivan del runtime; Lulu/Toto/Lumi son propuestas no aprobadas. No integrar automáticamente ni cambiar la identidad visual sin validar. Ejecutar `node scripts/check-character-assets.mjs` al editar el kit.
