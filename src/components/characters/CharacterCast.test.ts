@@ -36,12 +36,15 @@ describe("Personajes de Momentitos", () => {
     expect(svg.getAttribute("data-pose")).toBe("deliver");
   });
 
-  it("presenta los cuatro nombres como texto, sin gráficos redundantes ni focos adicionales", () => {
+  it("presenta siete nombres y un botón por personaje sin gráficos ni focos redundantes", () => {
     const container = document.createElement("div");
     container.innerHTML = renderToStaticMarkup(createElement(CharacterCast));
     const names = Array.from(container.querySelectorAll("li strong"), (item) => item.textContent);
-    expect(names).toEqual(Object.keys(cast));
-    expect(container.querySelectorAll('li svg[aria-hidden="true"]')).toHaveLength(4);
-    expect(container.querySelector("svg[aria-label], [tabindex], [href], img, image, animate")).toBeNull();
+    expect(names).toEqual([...Object.keys(cast), "Lulu", "Toto", "Lumi"]);
+    expect(container.querySelectorAll('li button[type="button"] img[aria-hidden="true"][alt=""]')).toHaveLength(7);
+    expect(container.querySelector("[tabindex], li [href], img[aria-label], animate")).toBeNull();
+    for (const button of container.querySelectorAll("button")) {
+      expect(button.getAttribute("aria-label")).toBe(`Saludar a ${button.textContent}`);
+    }
   });
 });

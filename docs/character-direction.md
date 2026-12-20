@@ -1,8 +1,8 @@
 # Dirección de personajes y mapa de colección
 
-Este mapa es una propuesta editorial, no una modificación del comportamiento de la app. El sistema actual usa Momo en todas las previsualizaciones excepto M01 (hero) y alterna Momo/Miga/Nubi/Pipo por índice en la tarjeta privada. Esto rompe continuidad (por ejemplo, M02 tiene Nubi en el laboratorio pero Miga en la tarjeta privada). El siguiente cambio debe usar un registro común por ID en vista previa, tarjeta privada y escena, con Momo como fallback para personajes aún no aprobados.
+El [manifiesto](../assets/characters/manifest.json) registra siete diseños aprobados el 20/12/2026. Las columnas de referencia del 18/12 documentan el punto de partida de la [auditoría](gap-audit-2026-12-18.md). Para revisar la integración, comparar el personaje objetivo con la vista previa y los dos accesos privados. Por ejemplo, M02 debe mostrar a Nubi incluso si cambia el orden del catálogo.
 
-| ID | Experiencia | Personaje propuesto | Actual en tarjeta privada | Estado de destino |
+| ID | Experiencia | Personaje objetivo | Privada al 18/12 | Situación al 18/12 |
 |---|---|---|---|---|
 | M01 | Dos cafés, cero afán | Momo | Momo | disponible en React |
 | M02 | Modo avión para tus hombros | Nubi | Miga | disponible en React |
@@ -29,15 +29,15 @@ Este mapa es una propuesta editorial, no una modificación del comportamiento de
 | M23 | Tú eliges el plan | Momo | Nubi | disponible en React |
 | M24 | No dejemos pasar otro año | Lumi | Pipo | requiere aprobación / Momo temporal |
 
-No todos los módulos requieren una mascota en la escena. Los motivos narrativos se conservan; la propuesta asigna un personaje representativo en la tarjeta. Las escenas que tienen SVG propios (p. ej. Nubi en M02) requieren revisión de silueta y compatibilidad con GSAP antes de migrar. No reemplazar los SVG locales a ciegas.
+La asignación corresponde a la tarjeta. Las escenas pueden conservar sus propios motivos narrativos. Antes de migrar un SVG local como Nubi en M02, revisar su silueta y la compatibilidad con GSAP.
 
-## Criterios de aceptación de integración (pendiente)
+## Criterios de aceptación de integración
 
-- 24 IDs exactamente una vez en un registro tipado, sin aritmética por índice.
-- Vista previa y privado muestran el mismo personaje para el mismo ID; fallback claro durante aprobación.
+- Cada ID aparece una vez en `src/registries/characters.ts`. La selección de `Mascot` depende del ID, nunca de la posición.
+- Vista previa y privado conservan el mismo personaje. Si falla la imagen, el título, el plan y las acciones permanecen disponibles.
 - M02 muestra Nubi, M03 Pipo, M06 y M07 Miga; no cambiar interacción ni planner.
 - Nombres y descripciones accesibles; si decorativo, `aria-hidden` y sin foco.
 - Las cuatro poses y cinco expresiones de Character siguen disponibles; GSAP respeta reduced motion.
 - Tests de cobertura para 24 IDs, render de tres nuevos personajes y regresión visual por escenas.
 
-Ver [biblioteca](../assets/characters/README.md).
+Ver [biblioteca](../assets/characters/README.md) y [criterios del sprint](../.speckit/specs/coleccion-visual.md).

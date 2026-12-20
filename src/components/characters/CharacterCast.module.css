@@ -3,12 +3,8 @@
   width: 100%;
 }
 
-.cast {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem 0.5rem;
-  list-style: none;
-  max-width: 48rem;
+.panel {
+  max-width: 72rem;
   margin: 0 auto;
   padding: 1rem 0.5rem;
   background: var(--cream, #fff5e5);
@@ -17,17 +13,49 @@
   border-radius: 1.5rem;
 }
 
-.cast li {
+.panel p {
+  margin: 0 0 1rem;
+  font-weight: 700;
+}
+
+.cast {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.25rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cast li {
+  flex: 0 0 calc((100% - 0.5rem) / 2);
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
-.cast svg {
-  width: min(100%, 7rem);
+.cast button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 1rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cast button:is(:hover, :focus-visible, :active) {
+  background: #fff;
+}
+
+.cast button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
 }
 
 .cast strong {
@@ -44,7 +72,13 @@
 }
 
 @container (min-width: 35rem) {
-  .cast {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .cast li {
+    flex-basis: calc((100% - 1.5rem) / 4);
+  }
+}
+
+@container (min-width: 61rem) {
+  .cast li {
+    flex-basis: calc((100% - 3rem) / 7);
   }
 }

@@ -14,7 +14,7 @@ test("M01 can be personalized and requested locally", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Momentito revelado" })).toBeVisible();
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: "Solicitar redención" }).click();
-  await expect(page.getByRole("status")).toContainText("Simulación local");
+  await expect(page.locator("#m01").getByRole("status")).toContainText("Simulación local");
   await page.getByRole("textbox", { name: "Dedicatoria", exact: true }).fill("Una mañana juntos");
   await page.getByRole("link", { name: /Enviar por enlace privado/ }).click();
   await expect(page.getByLabel("Tu nombre", { exact: true })).toHaveValue("Ana");

@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   async headers() {
-    return ["/tarjeta/:path*", "/api/cards/:path*"].map(source => ({
+    return ["/tarjeta/:path*", "/recuperar/:path*", "/api/cards/:path*"].map(source => ({
       source,
       headers: [
         { key: "Referrer-Policy", value: "no-referrer" },

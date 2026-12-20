@@ -33,7 +33,12 @@ Las pruebas automatizadas y sus límites se documentan en [verificación](docs/v
 - [x] Inventariar 24 módulos, recorrido privado y material gráfico.
 - [x] Añadir biblioteca de siete identidades, SVG estáticos y prompts; tres identidades en estado propuesta.
 - [x] Documentar brechas y mapa editorial de personajes.
-- [ ] Aprobar e integrar Lulu/Toto/Lumi, unificar fuentes y asignaciones.
-- [ ] Cerrar brechas de lanzamiento y validar staging con Neon y usuarios.
 
-Ver [backlog](docs/gap-audit-2026-12-18.md). Los checks históricos no confirman un nuevo resultado de CI.
+## Fases 4–14 del 20/12
+
+- [x] 4–6. Producir siete maestros, cuatro vistas, ocho expresiones y seis poses por identidad en PNG y WebP.
+- [x] 7–9. Integrar registro, respaldo SVG y mapa único para 24 tarjetas.
+- [x] 10–11. Añadir los gestos GSAP, el vídeo Remotion y las 24 miniaturas.
+- [x] 12. Implementar cuotas, caducidad, eliminación, revocación, recuperación y protección de reintentos.
+- [x] 13–14. Añadir regresiones automatizadas, inventario y [ficha de verificación](docs/release-fases-4-14.md).
+- [ ] Validar con participantes y equipos físicos. Mantener separada esta evidencia de los navegadores emulados.

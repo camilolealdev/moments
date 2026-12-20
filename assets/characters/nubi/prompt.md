@@ -21,4 +21,4 @@ No texto, logos, marcas de terceros, otros personajes, manos humanas, dedos real
 
 ## Registro de generación
 
-Antes de importar un render: registrar archivo, referencia, prompt exacto, proveedor/modelo, versión o fecha, seed si existe, dimensiones, transparencia, fecha y resultado de revisión visual. No hay render 3D individual generado ni seed verificada en este paquete; marcar el resultado como pendiente hasta la revisión humana.
+20/12/2026 · Fuente geométrica local `idle.svg`. Generador determinista [render-clay.mjs](../../../scripts/render-clay.mjs), sin modelo externo ni semilla. Maestro de 720 × 720 y 18 variantes de 480 × 480, con canal alfa. Los archivos de [prompts](prompts/) describen las variantes para futuras iteraciones. La aprobación del diseño base se distingue de la revisión humana del render.

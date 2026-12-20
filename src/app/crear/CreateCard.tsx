@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Momo } from "@/components/characters/Momo";
+import { Postcard } from "@/components/ExperienceCard";
 import { tokenPattern } from "@/lib/cards";
+import { openManagement } from "@/lib/recovery";
 import { giftPlan } from "@/lib/gift-plans";
 import styles from "./page.module.css";
 
@@ -37,24 +37,15 @@ function Preview({ card, draft }: { card: Choice; draft: Draft }) {
   return (
     <section className={styles.preview} id="vista-previa" aria-labelledby="preview-title" tabIndex={-1}>
       <h2 id="preview-title" className={styles.caption}>Vista previa</h2>
-      <article className={styles.postcard} style={{ borderColor: card.accent }}>
-        <div className={styles.stamp} aria-hidden="true">✦ &nbsp; Navidad · {card.id} &nbsp; ✦</div>
-        <div className={styles.art}>
-          {card.id === "M01" ? (
-            <Image src="/images/momentitos-hero.png" width={1752} height={897} alt="" priority />
-          ) : (
-            <Momo pose="deliver" size={150} decorative />
-          )}
-        </div>
-        <h3>{card.title}</h3>
-        <p className={styles.to}>Para {draft.recipient.trim() || "alguien especial"}</p>
-        <p className={styles.message}>{draft.message.trim() || "Aquí va tu dedicatoria."}</p>
-        <p className={styles.signature}>Con cariño, {draft.sender.trim() || "tu nombre"}</p>
-        <div className={styles.plan}>
-          <strong className={styles.caption}>Nuestro plan</strong>
-          <p>{draft.plan.trim() || "Un momento para compartir."}</p>
-        </div>
-      </article>
+      <Postcard
+        heading="h3"
+        id={card.id}
+        title={card.title}
+        recipient={draft.recipient.trim() || "alguien especial"}
+        message={draft.message.trim() || "Aquí va tu dedicatoria."}
+        sender={draft.sender.trim() || "tu nombre"}
+        plan={draft.plan.trim() || "Un momento para compartir."}
+      />
       <a className={styles.jump} href="#dedicatoria">Volver a editar ↑</a>
     </section>
   );
@@ -68,6 +59,7 @@ export function CreateCard({ cards }: { cards: Choice[] }) {
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
   const submitting = useRef(false);
+  const attempt = useRef<{ body: string; key: string } | null>(null);
 
   useEffect(() => {
     setError("");
@@ -113,18 +105,27 @@ export function CreateCard({ cards }: { cards: Choice[] }) {
     setPending(true);
     setError("");
     try {
+      const body = JSON.stringify(payload);
+      if (attempt.current?.body !== body) attempt.current = { body, key: crypto.randomUUID() };
       const response = await fetch("/api/cards/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, idempotencyKey: attempt.current.key }),
       });
+      if (response.status === 429) {
+        submitting.current = false;
+        setPending(false);
+        setError("Llegaste al límite de creación. Espera un minuto para volver a intentarlo.");
+        return;
+      }
       if (response.status !== 201) throw new Error();
       const result: unknown = await response.json();
       if (!result || typeof result !== "object" || !("senderToken" in result) ||
           typeof result.senderToken !== "string" || !tokenPattern.test(result.senderToken)) {
         throw new Error();
       }
-      window.location.assign("/tarjeta/#" + result.senderToken);
+      if (!("recoveryCode" in result) || typeof result.recoveryCode !== "string") throw new Error();
+      openManagement(result.senderToken, result.recoveryCode);
     } catch {
       submitting.current = false;
       setPending(false);
@@ -141,7 +142,7 @@ export function CreateCard({ cards }: { cards: Choice[] }) {
       <form className={styles.layout} onSubmit={create} aria-busy={pending}>
         <div className={styles.editor}>
           <h1>Crea tu <em>tarjeta.</em></h1>
-          <p>Todos los campos son obligatorios. Al crear la tarjeta se guardan en el servidor. Quien tenga el enlace de regalo podrá leerlos. Evita incluir datos sensibles.</p>
+          <p>Todos los campos son obligatorios. Tu tarjeta estará disponible durante 365 días. Quien tenga el enlace de regalo podrá leerla. Evita incluir datos sensibles. <Link href="/privacidad/" target="_blank">Cómo cuidamos tus datos ↗</Link></p>
           <fieldset disabled={pending} className={styles.fields}>
             <legend className={styles.caption}>Personaliza tu momentito</legend>
             <label>
@@ -169,14 +170,15 @@ export function CreateCard({ cards }: { cards: Choice[] }) {
             <div className={styles.longField}>
               <label htmlFor="plan">Plan</label>
               <span id="plan-count">{draft.plan.length} / {limits.plan}</span>
-              <textarea key={card.id} {...field("plan")} id="plan" rows={4} aria-describedby="plan-count" />
+              <small id="plan-hint">Adapta la propuesta a lo que quieras regalar.</small>
+              <textarea key={card.id} {...field("plan")} id="plan" rows={5} aria-describedby="plan-hint plan-count" />
             </div>
           </fieldset>
           <a className={styles.jump} href="#vista-previa">Ver vista previa ↓</a>
         </div>
         <Preview card={card} draft={draft} />
         <div className={styles.actions}>
-          <p>El canje es personal y de un solo uso. Quien recibe la tarjeta lo solicita, tú lo apruebas y lo marcas como cumplido.</p>
+          <p>Recibirás dos enlaces. Guarda tu acceso personal y comparte solo el enlace de regalo. El canje es único, aunque el plan incluya varios encuentros.</p>
           {error && <p className={styles.error} role="alert">{error}</p>}
           <button type="submit" disabled={pending}>
             {pending ? "Creando tarjeta…" : "Crear tarjeta privada"}

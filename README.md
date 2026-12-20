@@ -4,7 +4,7 @@
 
 ## Instalación
 
-Usa Node 24 y `npm ci`. Aplica [el esquema](db/001_cards.sql) a una base de PostgreSQL de Neon y configura `DATABASE_URL` en el entorno del servidor. Para desarrollo usa una base separada y `npm run dev`. Para producción ejecuta `npm run build` y `npm start` con la configuración de Next.js. Si falta la conexión, las rutas de tarjetas devuelven 503.
+Usa Node 24 y `npm ci`. Aplica [el esquema](db/001_cards.sql) y [la ampliación de seguridad](db/002_card_security.sql) en ese orden a una base de PostgreSQL de Neon y configura `DATABASE_URL` en el entorno del servidor. Para desarrollo usa una base separada y `npm run dev`. Para producción ejecuta `npm run build` y `npm start` con la configuración de Next.js. Si falta la conexión, las rutas de tarjetas devuelven 503.
 
 ## Pruebas
 
@@ -14,9 +14,14 @@ Consulta [el modelo de acceso y sus límites](docs/adr/0003-tarjetas-privadas.md
 
 ## Documentación y arte
 
-- [Auditoría actual y backlog priorizado](docs/gap-audit-2026-12-18.md)
+- [Fases 4–14 · criterios de aceptación](.speckit/specs/coleccion-visual.md) · [Guía de verificación](docs/release-fases-4-14.md)
+- [Auditoría del 18/12 y backlog priorizado](docs/gap-audit-2026-12-18.md)
 - [Biblioteca de siete personajes: SVG, fichas y prompts](assets/characters/README.md)
 - [Mapa editorial de las 24 experiencias](docs/character-direction.md)
 - [Arquitectura](docs/architecture.md) · [Inventario](docs/assets-inventory.md) · [Roadmap](ROADMAP.md)
 
-La biblioteca distingue componentes existentes de propuestas visuales. El canje privado persistente y las pruebas locales son flujos distintos; no hay compras, reservas ni envío automático. Antes de publicar para uso masivo, revisar las brechas P0 del backlog.
+El [manifiesto](assets/characters/manifest.json) registra siete diseños aprobados. La verificación de los archivos y de su integración sigue el inventario del sprint. El laboratorio simula el canje y el recorrido privado guarda los cambios por rol. No hay compras, reservas ni envío automático. La gestión permite revocar enlaces, reemplazarlos y eliminar la tarjeta. Guarda el código de recuperación una sola vez y separado del enlace de regalo. La tarjeta caduca a los 365 días. Consulta [el contrato de seguridad](db/card-security.md).
+
+## Recursos
+
+Ejecuta `npm run assets:check` para contrastar las exportaciones con los diseños. `npm run assets:characters` y `npm run assets:thumbnails` regeneran los retratos y las escenas, en ese orden. `npm run video` produce la pieza vertical con Remotion. Estos pasos están separados de la compilación del sitio.

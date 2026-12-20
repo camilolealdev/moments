@@ -46,27 +46,16 @@ function Nubi({
   return (
     <svg className={styles.sceneSvg} viewBox="0 0 420 300" role="img" aria-label="Nubi acompaña una pausa respiratoria bajo una manta suave">
       <defs>
-        <linearGradient id="m02NubiBody" x1="0" x2="1" y1="0" y2="1">
-          <stop stopColor="#a99bd5" />
-          <stop offset="1" stopColor="#806db6" />
-        </linearGradient>
         <linearGradient id="m02Blanket" x1="0" x2="1">
-          <stop stopColor="#d8cff1" />
-          <stop offset="1" stopColor="#aa9bd4" />
+          <stop stopColor="#fff5e5" />
+          <stop offset="1" stopColor="#cbb9ea" />
         </linearGradient>
       </defs>
       <ellipse cx="210" cy="260" rx="124" ry="15" fill="#253d3318" />
-      <path d="M92 223c-25-22-35-55-16-71 17-15 36 4 49 28" fill="none" stroke="#8e7cc366" strokeWidth="13" strokeLinecap="round" />
-      <path d="M328 223c25-22 35-55 16-71-17-15-36 4-49 28" fill="none" stroke="#8e7cc366" strokeWidth="13" strokeLinecap="round" />
       <g ref={bodyRef} className={styles.nubiBody}>
-        <path d="M210 47c38 0 66 19 78 53 10 28 12 73-11 99-17 19-42 25-67 25s-50-6-67-25c-23-26-21-71-11-99 12-34 40-53 78-53Z" fill="url(#m02NubiBody)" stroke="#253d33" strokeWidth="5" strokeLinejoin="round" />
-        <path d="M158 128q12-13 24 0M238 128q12-13 24 0" fill="none" stroke="#253d33" strokeWidth="5" strokeLinecap="round" />
-        <path d="M190 158q20 16 40 0" fill="none" stroke="#253d33" strokeWidth="5" strokeLinecap="round" />
-        <circle cx="157" cy="160" r="9" fill="#f5a994" opacity=".82" />
-        <circle cx="263" cy="160" r="9" fill="#f5a994" opacity=".82" />
-        <path d="M188 78q22-19 44 0" fill="none" stroke="#fff5e5" strokeWidth="8" strokeLinecap="round" opacity=".72" />
+        <image href="/images/characters/nubi.svg" x="76" y="0" width="268" height="268" />
       </g>
-      <circle ref={breathRef} className={styles.breathOrb} cx="210" cy="90" r="20" fill="#fff5e5" opacity=".65" />
+      <circle ref={breathRef} className={styles.breathOrb} cx="210" cy="80" r="20" fill="#fff5e5" opacity=".65" />
       <g ref={blanketRef} className={styles.blanket}>
         <path d="M91 200q42-35 119-15 77-20 119 15l-15 47H106Z" fill="url(#m02Blanket)" stroke="#253d33" strokeWidth="5" strokeLinejoin="round" />
         <path d="M123 216q18 18 36 0M185 213q18 18 36 0M247 216q18 18 36 0" fill="none" stroke="#fff5e5" strokeWidth="5" strokeLinecap="round" opacity=".82" />

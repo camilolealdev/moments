@@ -6,10 +6,11 @@
 
 .nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 22px 0;
+  padding: 12px 0;
   border-bottom: 1px solid var(--line);
   font-size: .85rem;
   font-weight: 750;
@@ -29,7 +30,13 @@
   line-height: 1;
 }
 
-.editor em, .to, .jump, .error, .nav a:hover {
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.editor em, .jump, .error, .nav a:hover {
   color: var(--accent);
 }
 
@@ -49,7 +56,7 @@
   border: 0;
 }
 
-.caption, .stamp {
+.caption {
   font-size: .7rem;
   line-height: 1.5;
   font-weight: 850;
@@ -115,12 +122,19 @@
   font-variant-numeric: tabular-nums;
 }
 
-.longField textarea {
+.longField small, .longField textarea {
   grid-column: 1 / -1;
 }
 
+.longField small {
+  line-height: 1.5;
+  font-size: .875rem;
+}
+
 .jump {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   margin-top: 10px;
   padding-block: 10px;
   font-size: .875rem;
@@ -132,64 +146,12 @@
 .preview {
   text-align: center;
   scroll-margin-top: 16px;
+  width: min(100%, 34rem);
+  justify-self: center;
 }
 
 .preview h2 {
   margin: 0 0 14px;
-}
-
-.postcard {
-  padding: 24px clamp(18px, 4vw, 38px) 30px;
-  border: 2px solid;
-  border-radius: 26px;
-  background: #fffaf1;
-  box-shadow: 0 7px 0 #f3debf, var(--shadow);
-  overflow-wrap: anywhere;
-}
-
-.stamp {
-  color: var(--accent);
-}
-
-.art {
-  display: grid;
-  place-items: center;
-  margin: 8px auto;
-  background: radial-gradient(ellipse closest-side, #ffdfc3, transparent);
-}
-
-.art img {
-  width: 100%;
-  height: auto;
-}
-
-.postcard h3 {
-  font-size: clamp(1.85rem, 4vw, 2.6rem);
-  letter-spacing: -.06em;
-  line-height: 1;
-  text-wrap: balance;
-  margin: 0 auto 22px;
-}
-
-.postcard p {
-  margin: 8px 0 0;
-  line-height: 1.5;
-  white-space: pre-wrap;
-}
-
-.to, .signature {
-  font-weight: 750;
-}
-
-.message {
-  font: italic 1.2rem Georgia, serif;
-}
-
-.plan {
-  margin-top: 22px;
-  border-top: 1px dashed #87958c;
-  padding-top: 16px;
-  font-size: .93rem;
 }
 
 .actions p {

@@ -2,11 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Momo } from "@/components/characters/Momo";
-import { Nubi } from "@/components/characters/Nubi";
-import { Miga } from "@/components/characters/Miga";
-import { Pipo } from "@/components/characters/Pipo";
+import { Postcard } from "@/components/ExperienceCard";
 import { tokenPattern, type CardView, type Action } from "@/lib/cards";
 import styles from "./private.module.css";
+import Link from "next/link";
+import { takeCode } from "@/lib/recovery";
 
 const statusLabels = {
   sent: "Lista para compartir", requested: "Canje solicitado", approved: "Canje aprobado",
@@ -64,6 +64,8 @@ function Sharing({ token }: { token: string }) {
 
 export function PrivateCard() {
   const [data, setData] = useState<CardView>();
+  const [code, setCode] = useState("");
+  const [deleted, setDeleted] = useState(false);
   const [error, setError] = useState("");
   const [proposal, setProposal] = useState("");
   const [busy, setBusy] = useState(true);
@@ -82,8 +84,23 @@ export function PrivateCard() {
       });
       const result = await response.json();
       if (id !== sequence.current) return;
-      if (response.ok) setData(result);
-      else setError(result.error || "No pudimos abrir la tarjeta.");
+      if (!response.ok) {
+        if (response.status === 404 || response.status === 410) { setData(undefined); setCode(""); }
+        setError(result.error || "No pudimos abrir la tarjeta.");
+      } else if (action === "delete") {
+        setData(undefined);
+        setCode("");
+        setDeleted(true);
+        window.history.replaceState(null, "", "/tarjeta/");
+      } else if (action === "newRecoveryCode") {
+        setCode(result.recoveryCode);
+      } else {
+        if (result.role === "sender" && action === "view") {
+          const saved = takeCode(token);
+          if (saved) setCode(saved);
+        }
+        setData(result);
+      }
     } catch (e) {
       if (id === sequence.current) setError(!tokenPattern.test(token) && e instanceof Error ? e.message : "Revisa tu conexión y actualiza el estado.");
     } finally {
@@ -91,7 +108,7 @@ export function PrivateCard() {
     }
   }, []);
   useEffect(() => {
-    const open = () => { setData(undefined); setProposal(""); void run("view"); };
+    const open = () => { setData(undefined); setDeleted(false); setCode(""); setProposal(""); void run("view"); };
     open();
     window.addEventListener("hashchange", open);
     return () => { window.removeEventListener("hashchange", open); };
@@ -106,9 +123,11 @@ export function PrivateCard() {
   }, [run, data, busy, closed, error]);
 
   const refresh = <button disabled={busy} className="button button--ghost" onClick={() => run("view")}>Actualizar estado</button>;
+  if (deleted) return <section className={styles.empty}><h1>Tarjeta eliminada</h1><Link href="/">Volver a la colección</Link></section>;
   if (!data) return <section className={styles.empty}><Momo pose="curious" decorative />
     <h1>{busy ? "Abriendo tu tarjeta…" : "No pudimos abrir tu tarjeta"}</h1>
     <p role="alert">{error}</p>{!busy && refresh}
+    {!busy && <p><Link className="text-link" href="/recuperar/">Recuperar mi acceso personal</Link></p>}
   </section>;
   const { card, title, role, recipientToken } = data;
   const owner = role === "sender";
@@ -118,25 +137,37 @@ export function PrivateCard() {
       if ((name === "complete" || name === "decline" || name === "cancel") && !window.confirm(confirmations[name])) return;
       void run(name, name === "request" ? proposal : undefined);
     }}>{label}</button>;
-  const Character = [Momo, Miga, Nubi, Pipo][(Number(card.module.slice(1)) - 1) % 4];
   return <div className={styles.layout}>
-    <article className={styles.paper}>
-      <div className="eyebrow">Navidad · {card.module} / 24</div>
-      <Character decorative pose={status === "redeemed" ? "happy" : "deliver"} size={145} />
-      <p>Para <strong>{card.recipient}</strong></p>
-      <h1>{title}</h1>
-      <blockquote>{card.message}</blockquote>
-      <p>Con cariño, <strong>{card.sender}</strong></p>
-      <div className={styles.plan}><strong>Nuestro plan</strong><p>{card.plan}</p>
-        <a href={"/modulos/?module=" + card.module} target="_blank" rel="noreferrer">Explorar la escena y la guía ↗</a>
-      </div>
-    </article>
+    <Postcard
+      heading="h1"
+      id={card.module}
+      title={title}
+      recipient={card.recipient}
+      message={card.message}
+      sender={card.sender}
+      plan={card.plan}
+    >
+      <a href={"/modulos/?module=" + encodeURIComponent(card.module)} target="_blank" rel="noreferrer">
+        Explorar la escena y la guía <span aria-hidden="true">↗</span>
+      </a>
+      <small>Se abre en otra pestaña. El canje de la demo es una simulación.</small>
+    </Postcard>
     <section className={styles.panel} aria-label="Gestión de la tarjeta">
       <div className="eyebrow">{owner ? "Tu acceso personal · No compartir" : "Tu regalo privado"}</div>
-      <p role="status" className={styles.badge}>{status === "sent" && !owner ? "Disponible para canjear" : statusLabels[status]}</p>
-      {status === "sent" && owner && recipientToken && <Sharing token={recipientToken} />}
+      <p role="status" className={styles.badge}>{status === "sent" ? owner ? recipientToken ? "Lista para compartir" : "Acceso suspendido" : "Disponible para canjear" : statusLabels[status]}</p>
+      {owner && recipientToken && !closed && <Sharing key={recipientToken} token={recipientToken} />}
+      {owner && !recipientToken && <p role="status">Enlace de regalo revocado. Puedes generar uno nuevo en Privacidad y acceso.</p>}
+      {owner && code && <aside>
+        <strong>Guarda tu código de recuperación</strong>
+        <p>Permite recuperar tu tarjeta una vez. Guárdalo por separado y en privado. Al salir de esta página dejará de mostrarse.</p>
+        <label>Código de recuperación<input type="password" readOnly autoComplete="off" value={code} onFocus={e => e.target.select()} /></label>
+        <button className="button button--ink" onClick={async () => {
+          try { await navigator.clipboard.writeText(code); setCode(""); window.alert("Código copiado. Guárdalo en un lugar seguro."); }
+          catch { window.prompt("Copia el código y guárdalo en privado", code); }
+        }}>Copiar código de recuperación</button>
+      </aside>}
       {status === "sent" && !owner && <>
-        <h2>¿Cuándo nos vemos?</h2>
+        <h2>¿Cuándo te gustaría?</h2>
         <p>Pide el canje a {card.sender}. Guarda este enlace para consultar la respuesta o cambiar de idea.</p>
         <label>Propón una fecha o lugar (opcional)<input value={proposal} onChange={e => setProposal(e.target.value)} maxLength={160} placeholder="El sábado a las cuatro" /></label>
         {action("request", "Solicitar canje")}
@@ -147,7 +178,7 @@ export function PrivateCard() {
         {action("approve", "Aprobar canje")}
       </> : <p>Tu solicitud llegó a la tarjeta. Cuando {card.sender} la apruebe, verás la confirmación aquí.</p>)}
       {status === "approved" && <>
-        <p>¡Ya tienen plan! Cuando lo hayan disfrutado, {owner ? "confirma el canje aquí." : card.sender + " podrá marcarlo como cumplido."}</p>
+        <p>¡Ya tienen plan! Cuando hayan cumplido todo lo acordado, {owner ? "confirma el canje aquí." : card.sender + " podrá marcarlo como cumplido."}</p>
         {owner && action("complete", "Confirmar canje realizado")}
       </>}
       {closed && <><h2>{status === "redeemed" ? "¡Un recuerdo más!" : "Esta invitación se cerró"}</h2>
@@ -155,6 +186,26 @@ export function PrivateCard() {
       <ol>{[["Creación", card.created_at], ["Solicitud", card.requested_at], ["Aprobación", card.approved_at], [statusLabels[status], card.closed_at]]
         .map(([label, date]) => date && <li key={label}>{label} · {new Date(date).toLocaleString("es-CO", { dateStyle: "medium", timeStyle: "short" })}</li>)}</ol>
       {error && <p role="alert">{error}</p>}
+      {owner && <details>
+        <summary>Privacidad y acceso</summary>
+        <p>Al cambiar o revocar el enlace, el anterior dejará de funcionar. El estado del canje se conserva.</p>
+        <div className={styles.buttons}>
+          {recipientToken && <button className="button button--ghost" disabled={busy} onClick={() => {
+            if (window.confirm("¿Retirar el acceso de quien recibió el regalo?")) void run("revoke");
+          }}>Revocar enlace de regalo</button>}
+          {!closed && <button className="button button--ink" disabled={busy} onClick={() => {
+            if (window.confirm("¿Generar un enlace nuevo e invalidar el anterior?")) void run("regenerate");
+          }}>Generar nuevo enlace</button>}
+          <button className="button button--ghost" disabled={busy} onClick={() => {
+            if (window.confirm("¿Reemplazar tu código de recuperación?")) void run("newRecoveryCode");
+          }}>Crear otro código de recuperación</button>
+          <button className="button button--accent" disabled={busy} onClick={() => {
+            if (window.confirm("¿Eliminar definitivamente la tarjeta, los datos y el historial para ambos?")) void run("delete");
+          }}>Eliminar tarjeta</button>
+        </div>
+        <Link className="text-link" href="/recuperar/">Recuperar mi acceso personal</Link>
+      </details>}
+      <p>Disponible hasta el {new Date(card.expires_at).toLocaleDateString("es-CO")}. <Link href="/privacidad/">Privacidad</Link></p>
       {!closed && <div className={styles.buttons}>{refresh}{owner ? action("cancel", "Cancelar tarjeta", true) : action("decline", "Declinar invitación", true)}</div>}
       <small>El canje corresponde a una promesa personal entre ustedes. No incluye pagos ni reservas. {closed ? "" : "Esta página se actualiza cada 30 segundos."}</small>
     </section>

@@ -31,8 +31,8 @@ export function HomePage({ experiences }: { experiences: ExperienceManifest[] })
           <div className="eyebrow">Tarjetas navideñas para 2027</div>
           <h1>Hay regalos que <span>no caben</span> en una caja.</h1>
           <p className="hero__lead">
-            ¿A quién le debes un “a ver cuándo nos vemos”? Elige uno de los {experiences.length} planes
-            de Momo y regálale una tarde contigo.
+            ¿Con quién tienes pendiente un “a ver cuándo nos vemos”? Elige uno de los {experiences.length} planes
+            y regálale tiempo contigo, en persona o a distancia.
           </p>
           <div className="hero__actions momo-actions">
             <a className="button button--accent" href="/crear/">
@@ -61,19 +61,19 @@ export function HomePage({ experiences }: { experiences: ExperienceManifest[] })
         </div>
         <ol className="momo-steps">
           <li><strong>Crea tu tarjeta.</strong> Elige un momentito, escribe los dos nombres, tu dedicatoria y el plan.</li>
-          <li><strong>Reparte los enlaces.</strong> Guarda el tuyo en privado y comparte solo el de quien recibe la tarjeta.</li>
-          <li><strong>Pongan fecha.</strong> Quien recibe la tarjeta solicita el canje. Tú lo apruebas y acuerdan cuándo verse.</li>
-          <li><strong>Cuando hayan disfrutado el plan,</strong> abre tu enlace y márcalo como cumplido.</li>
+          <li><strong>Comparte el enlace de regalo.</strong> Guarda tu acceso personal en privado. Tú decides cuándo enviar la tarjeta.</li>
+          <li><strong>Pónganse de acuerdo.</strong> Quien recibe la tarjeta solicita el canje. Hablen de los detalles y apruébalo desde tu acceso personal.</li>
+          <li><strong>Cierren el plan.</strong> Cuando hayan disfrutado todo lo acordado, marca el canje como realizado.</li>
         </ol>
       </section>
       <CharacterCast />
-      <section className="catalog-section" id="catalogo" tabIndex={-1}>
+      <section className="catalog-section" id="catalogo" aria-labelledby="catalog-title" tabIndex={-1}>
         <div className="section-heading">
           <div>
             <div className="eyebrow">La colección · {experiences.length} ideas</div>
-            <h2>Pequeñas promesas,<br /><em>grandes ganas.</em></h2>
+            <h2 id="catalog-title">Pequeñas promesas,<br /><em>grandes ganas.</em></h2>
           </div>
-          <p>Abre una experiencia para jugar con la escena y ver la guía. Si ya encontraste el plan, elige “Crear tarjeta” para dedicarlo.</p>
+          <p>Elige <strong>Crear tarjeta</strong> para dedicar un plan en privado. En <strong>Abrir experiencia</strong> puedes probar la escena y consultar la guía. Allí el canje es simulado.</p>
         </div>
         <div className="category-row" role="group" aria-label="Filtrar por categoría">
           {categories.map((name) => (
@@ -100,7 +100,7 @@ export function HomePage({ experiences }: { experiences: ExperienceManifest[] })
         </div>
         <M01Experience inLaboratory />
       </section>
-      <footer className="site-footer"><div className="wordmark">momenti<span>tos</span></div><p>Pequeños momentos que sí se cumplen.</p><span className="footer-status">Colección 2027</span></footer>
+      <footer className="site-footer"><div className="wordmark">momenti<span>tos</span></div><a href="/recuperar/">Recuperar tarjeta</a><a href="/privacidad/">Privacidad</a><span className="footer-status">Colección 2027</span></footer>
     </main>
   );
 }
@@ -133,24 +133,6 @@ const homeStyles = `
   }
   .momo-steps li { padding: 12px 0 12px 8px; border-top: 1px dashed #fff3df55; }
   .momo-steps li::marker, #momo-guide { color: #f0b45b; font-weight: 900; }
-  .experience-card__actions {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    width: 100%;
-    margin-top: auto;
-    padding-top: 14px;
-    border-top: 1px dashed var(--line);
-    text-align: center;
-  }
-  .experience-card__actions .button, .experience-card__actions .text-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 6px 4px;
-    line-height: 1.5;
-  }
-  .experience-card__actions .button:hover { background: var(--accent); color: white; }
   @media (min-width: 541px) {
     .momo-actions .button { width: auto; }
   }

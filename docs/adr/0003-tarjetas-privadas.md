@@ -1,5 +1,7 @@
 # 0003 · Canje personal persistente
 
+> Actualización del 20/12/2026. El [contrato de seguridad](../../db/card-security.md) sustituye las limitaciones originales de recuperación, revocación, cuotas y retención descritas a continuación.
+
 Sustituimos la exportación estática por el servidor de Next.js para poder procesar la creación y el canje. Las escenas y borradores locales son independientes. El envío solo se inicia al crear una tarjeta y compartir su enlace.
 
 Usamos Neon PostgreSQL desde las rutas de servidor y SQL parametrizado para una tabla. Se conserva el estado y las fechas de creación, solicitud, aprobación y cierre. Una actualización condicional identifica la tarjeta y exige el estado anterior. El primer cambio gana. SQLite temporal permite repetir las pruebas en CI sin conectar a producción.

@@ -1,18 +1,16 @@
 # Roadmap
 
-## Disponible en el código (18/12/2026)
+## Integración del 20/12/2026
 
-- 24 experiencias `ready` para demo, con escenas, planners, registro, filtros y laboratorio local.
-- Flujo privado de 24 tarjetas: personalizar, generar dos enlaces, solicitar, aprobar y cerrar con persistencia y control por rol.
-- SVG React, fallback accesible, GSAP, hero, iconos y OG. Biblioteca editorial de siete personajes con 28 poses y prompts; cuatro existen en runtime, tres son propuestas.
-- CI configura lint, tipos, Vitest, build Next.js y Playwright. Ver [verificación](docs/verification.md) para evidencia histórica y alcance actual.
+- La colección de 24 tarjetas usa siete identidades aprobadas, 24 miniaturas originales y un registro común entre personalización y canje.
+- La biblioteca conserva 28 SVG e incluye 133 composiciones por formato y 42 combinaciones de gesto e identidad. Remotion genera un vídeo vertical desde la misma biblioteca.
+- El recorrido privado cubre creación, solicitud, aprobación, cierre, revocación, recuperación y eliminación. [Contrato y límites](db/card-security.md).
+- Las escenas siguen disponibles como laboratorio local. El canje persistente se inicia al crear y compartir la tarjeta.
 
-## Siguiente fase, en orden
+## Seguimiento
 
-1. **Preparación de lanzamiento:** política de retención y recuperación, revocación, límites de tráfico, idempotencia, privacidad, staging Neon y pruebas de errores/concurrencia.
-2. **Coherencia de producto:** aprobar tres identidades, unificar variantes de Momo/Nubi y registro visual de 24 IDs; conciliar duración M02 y revisar el resto de promesas/planners.
-3. **Validación humana:** sesiones voluntarias, lectores de pantalla, móviles físicos, consentimiento, comprensión del canje.
-4. **Kit de producción:** siete renders individuales, turnarounds, 24 miniaturas y piezas editoriales; registro de procedencia.
-5. **Opcional:** GLB, materiales Soft Clay, Remotion, cuentas o notificaciones; incorporar solo si hay requisito y decisión de producto.
+- Completar [pruebas con participantes](docs/pruebas-con-personas.md), dispositivos físicos, lector de pantalla y revisión humana de las variantes.
+- Validar restauración de copias en una instancia aislada y revisar la operativa de mantenimiento de datos vencidos.
+- Evaluar avisos opcionales y GLB solo si mejoran la experiencia.
 
-[Backlog con criterios de cierre](docs/gap-audit-2026-12-18.md) · [Biblioteca visual](assets/characters/README.md).
+[Inventario](docs/assets-inventory.md) · [Verificación](docs/release-fases-4-14.md) · [Auditoría inicial](docs/gap-audit-2026-12-18.md)
