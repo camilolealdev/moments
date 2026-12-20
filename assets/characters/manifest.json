@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "date": "2026-12-18",
+  "version": "1.1.0",
+  "date": "2026-12-20",
   "viewBox": "0 0 180 180",
   "styles": [
     "Bubble Doodle",
@@ -28,7 +28,9 @@
         "M09",
         "M14",
         "M23"
-      ]
+      ],
+      "designApproval": "approved",
+      "approvalDate": "2026-12-20"
     },
     {
       "id": "nubi",
@@ -47,7 +49,9 @@
       "suggestedModules": [
         "M02",
         "M16"
-      ]
+      ],
+      "designApproval": "approved",
+      "approvalDate": "2026-12-20"
     },
     {
       "id": "miga",
@@ -68,7 +72,9 @@
         "M06",
         "M07",
         "M08"
-      ]
+      ],
+      "designApproval": "approved",
+      "approvalDate": "2026-12-20"
     },
     {
       "id": "pipo",
@@ -89,14 +95,16 @@
         "M10",
         "M19",
         "M22"
-      ]
+      ],
+      "designApproval": "approved",
+      "approvalDate": "2026-12-20"
     },
     {
       "id": "lulu",
       "name": "Lulu",
       "role": "conexión y afecto",
       "color": "#FFC6D7",
-      "status": "draft",
+      "status": "approved-vector",
       "source": null,
       "poses": [
         "lulu/idle.svg",
@@ -110,14 +118,16 @@
         "M11",
         "M12",
         "M13"
-      ]
+      ],
+      "designApproval": "approved",
+      "approvalDate": "2026-12-20"
     },
     {
       "id": "toto",
       "name": "Toto",
       "role": "ayuda",
       "color": "#F5C6A8",
-      "status": "draft",
+      "status": "approved-vector",
       "source": null,
       "poses": [
         "toto/idle.svg",
@@ -130,14 +140,16 @@
         "M17",
         "M18",
         "M20"
-      ]
+      ],
+      "designApproval": "approved",
+      "approvalDate": "2026-12-20"
     },
     {
       "id": "lumi",
       "name": "Lumi",
       "role": "deseos",
       "color": "#FBE39A",
-      "status": "draft",
+      "status": "approved-vector",
       "source": null,
       "poses": [
         "lumi/idle.svg",
@@ -150,7 +162,9 @@
         "M15",
         "M21",
         "M24"
-      ]
+      ],
+      "designApproval": "approved",
+      "approvalDate": "2026-12-20"
     }
   ]
 }
