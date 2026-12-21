@@ -2,7 +2,7 @@
 
 ## Objetivo activo
 
-Construir Momentitos: 24 tarjetas navideñas digitales interactivas y redimibles. La colección tiene 24 escenas de demo local y un recorrido privado persistente M01–M24.
+Construir Momentitos: 24 tarjetas digitales interactivas y redimibles para regalar tiempo cualquier día del año. La colección tiene 24 escenas de demo local y un recorrido privado persistente M01–M24.
 
 ## Core activado
 

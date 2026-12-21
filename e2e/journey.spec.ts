@@ -4,11 +4,18 @@ import AxeBuilder from "@axe-core/playwright";
 test("de la colección al canje en dos navegadores", async ({ page, browser, baseURL }) => {
   test.setTimeout(120000);
   await page.goto("/");
+  await expect(page.getByText("Regala tiempo porque sí")).toBeVisible();
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /cualquier día del año/);
   await page.locator('.experience-card a[href*="crear"][href*="M01"]').click();
   await expect(page.getByRole("button", { name: /Crear tarjeta privada/i })).toBeVisible();
   await page.getByLabel("Tu nombre", { exact: true }).fill("Luna");
   await page.getByLabel("Para", { exact: true }).fill("Sol");
-  await page.getByLabel("Dedicatoria", { exact: true }).fill("Te invito a conversar.");
+  const message = page.getByLabel("Dedicatoria", { exact: true });
+  await page.getByRole("button", { name: "Porque sí" }).click();
+  await expect(message).toHaveValue(/Hoy me acordé de ti/);
+  await expect(page.locator(".momentito-postcard")).toContainText("Hoy me acordé de ti");
+  await message.fill("Te invito a conversar.");
+  await expect(page.getByRole("group", { name: "Ideas para tu dedicatoria" })).toHaveCount(0);
   await page.getByLabel("Plan", { exact: true }).fill("Café con galletas");
   await page.getByRole("button", { name: /Crear tarjeta privada/i }).click();
   await page.getByText("Ver enlace de regalo", { exact: true }).click();
@@ -21,6 +28,7 @@ test("de la colección al canje en dos navegadores", async ({ page, browser, bas
     await guest.goto(url);
     await expect(guest.getByText("Café con galletas")).toBeVisible();
     await expect(guest.getByText("Te invito a conversar.")).toBeVisible();
+    await expect(guest.locator(".momentito-postcard__stamp")).toContainText("Para ti");
     await expect(guest.getByText("Copiar mi acceso personal")).toHaveCount(0);
     for (const current of [page, guest]) {
       const { violations } = await new AxeBuilder({ page: current }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();

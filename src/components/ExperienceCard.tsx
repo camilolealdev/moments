@@ -32,7 +32,7 @@ export function Postcard({ id, title, recipient, message, sender, plan, heading:
     <article className="momentito-postcard">
       <Illustration id={id} />
       <div className="momentito-postcard__stamp">
-        <span>Navidad</span>
+        <span>Para ti</span>
         <Mascot id={characterForModule(id)} size={64} decorative />
         <span>{id} / 24</span>
       </div>

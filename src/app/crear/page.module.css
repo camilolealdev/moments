@@ -1,3 +1,27 @@
+.suggestions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.suggestions button {
+  border: 1px solid currentColor;
+  border-radius: 24px;
+  padding: 6px 12px;
+  background: transparent;
+  color: var(--accent);
+  min-height: 44px;
+  font-size: .85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.suggestions button:is(:hover, [aria-pressed="true"]) {
+  background: var(--accent);
+  color: white;
+}
+
 .page {
   max-width: 1120px;
   margin: auto;

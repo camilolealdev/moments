@@ -28,11 +28,11 @@ export function HomePage({ experiences }: { experiences: ExperienceManifest[] })
       </nav>
       <section className="hero" id="inicio">
         <div className="hero__copy">
-          <div className="eyebrow">Tarjetas navideñas para 2027</div>
+          <div className="eyebrow">Regala tiempo porque sí</div>
           <h1>Hay regalos que <span>no caben</span> en una caja.</h1>
           <p className="hero__lead">
-            ¿Con quién tienes pendiente un “a ver cuándo nos vemos”? Elige uno de los {experiences.length} planes
-            y regálale tiempo contigo, en persona o a distancia.
+            Un café, una caminata o una llamada larga. Elige uno de los {experiences.length} planes
+            y mándale una tarjeta a quien se te vino a la cabeza.
           </p>
           <div className="hero__actions momo-actions">
             <a className="button button--accent" href="/crear/">
@@ -100,7 +100,7 @@ export function HomePage({ experiences }: { experiences: ExperienceManifest[] })
         </div>
         <M01Experience inLaboratory />
       </section>
-      <footer className="site-footer"><div className="wordmark">momenti<span>tos</span></div><a href="/recuperar/">Recuperar tarjeta</a><a href="/privacidad/">Privacidad</a><span className="footer-status">Colección 2027</span></footer>
+      <footer className="site-footer"><div className="wordmark">momenti<span>tos</span></div><a href="/recuperar/">Recuperar tarjeta</a><a href="/privacidad/">Privacidad</a><span className="footer-status">Para cualquier día</span></footer>
     </main>
   );
 }

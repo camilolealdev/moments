@@ -12,7 +12,7 @@ const cherry = "#E74749";
 const cream = "#FFF5E5";
 const honey = "#F0B45B";
 
-function Ornament({ id, index, src }: { id: CharacterId; index: number; src: string }) {
+function Portrait({ id, index, src }: { id: CharacterId; index: number; src: string }) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { name, color } = characters[id];
@@ -28,13 +28,9 @@ function Ornament({ id, index, src }: { id: CharacterId; index: number; src: str
   return (
     <div style={{
       position: "absolute", left: x - diameter / 2, top: y - diameter / 2,
-      width: diameter, transformOrigin: "50% -30px",
+      width: diameter, transformOrigin: "50% 50%",
       transform: `rotate(${sway}deg) scale(${entrance})`,
     }}>
-      <div style={{
-        width: 38, height: 36, margin: "-30px auto -6px", borderRadius: "14px 14px 0 0",
-        background: honey, boxShadow: `inset 0 0 0 4px ${ink}`,
-      }} />
       <div style={{
         height: diameter, borderRadius: "50%", background: hero ? "#C8E4D1" : "#FFFCF6",
         boxShadow: `inset 0 0 0 5px ${ink}, inset 0 0 0 18px ${color}, 0 10px 0 #253D331A`,
@@ -61,14 +57,11 @@ function Postcard() {
   return (
     <AbsoluteFill style={{ background: cream, color: ink, textAlign: "center", fontFamily: "Arial, sans-serif" }}>
       <svg width="1080" height="1920" style={{ position: "absolute" }} aria-hidden="true">
-        <path d="M-40 0 Q540 160 1120 0" fill="none" stroke={ink} strokeWidth="5" />
-        {Array.from({ length: 13 }, (_, i) => {
-          const t = (i + 1) / 14;
-          return (
-            <circle key={i} cx={1160 * t - 40} cy={320 * t * (1 - t) + 12}
-              r="15" fill={[cherry, honey, "#83B198"][i % 3]} stroke={ink} strokeWidth="4" />
-          );
-        })}
+        {[95, 225, 370, 534, 690, 855, 977].map((x, i) => (
+          <path key={x} d="M-14 0 Q0 -17 14 0" fill="none" strokeWidth="12" strokeLinecap="round"
+            transform={`translate(${x} ${65 + 14 * Math.sin(i + frame / 18)}) rotate(${i * 53})`}
+            stroke={[cherry, honey, "#83B198"][i % 3]} />
+        ))}
         {[155, 285, 216, 925, 795, 864].map((x, i) => (
           <path key={x} fill={i % 2 ? cherry : honey}
             transform={`translate(${x} ${438 + (i % 3) * 145}) scale(${1 + 0.16 * Math.sin(frame / 12 + i)})`}
@@ -79,12 +72,12 @@ function Postcard() {
         momenti<span style={{ color: cherry }}>tos</span>
       </div>
       <div style={{ fontSize: 44, fontFamily: "Georgia, serif", fontStyle: "italic" }}>
-        Siete amigos y 24 planes para compartir
+        24 planes para regalar porque sí
       </div>
       {characterIds.map((id, index) => {
         const base = `images/characters/${id}`;
         const src = staticFile(files.has(`${base}.webp`) ? `${base}.webp` : `${base}.svg`);
-        return <Ornament key={id} id={id} src={src} index={index} />;
+        return <Portrait key={id} id={id} src={src} index={index} />;
       })}
       <div style={{
         position: "absolute", inset: "auto 0 0", height: 230, boxSizing: "border-box", paddingTop: 60,
@@ -92,7 +85,7 @@ function Postcard() {
         borderRadius: "50% 50% 0 0 / 36px 36px 0 0", opacity: closing,
         transform: `translateY(${(1 - closing) * 50}px)`,
       }}>
-        ¿A quién le regalas tiempo esta Navidad?
+        ¿A quién le regalas un rato hoy?
       </div>
     </AbsoluteFill>
   );

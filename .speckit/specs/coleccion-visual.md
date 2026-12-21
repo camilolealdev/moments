@@ -1,5 +1,7 @@
 # Colección visual M01–M24 · fases 4–14
 
+La portada, el sello del regalo, los metadatos y el vídeo deben funcionar todo el año. Las ideas de dedicatoria son opcionales y editables. Comprobar con `e2e/journey.spec.ts` que una frase personalizada llega al destinatario sin añadir una ocasión predeterminada.
+
 Quien elige un plan debe reconocerlo al personalizarlo y al abrir el regalo, incluso si las imágenes tardan o fallan. Estos criterios complementan la [colección local](coleccion-local.md) y las [tarjetas privadas](tarjeta-privada.md). La numeración organiza la revisión de este sprint y es independiente de los pasos del MVP.
 
 | Fase | Criterio de aceptación | Cómo comprobarlo |

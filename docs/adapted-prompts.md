@@ -7,11 +7,11 @@ Este documento transforma la mecánica del material de referencia de Kilnhouse a
 ## Prompt maestro adaptado
 
 ```text
-Construye Momentitos, una plataforma de 24 tarjetas navideñas digitales interactivas. Cada tarjeta contiene una promesa personal, una escena visual, planner, enlaces de búsqueda y un cupón redimible mediante confirmación futura del remitente.
+Construye Momentitos, una plataforma de 24 tarjetas digitales interactivas para regalar tiempo en cualquier ocasión, incluso porque sí. Cada tarjeta contiene una promesa personal, una escena visual, planner, enlaces de búsqueda y un cupón redimible mediante confirmación futura del remitente.
 
 Stack actual: Next App Router, React, TypeScript strict, GSAP, Zustand, Zod, Vitest y Playwright. Usa SVG/CSS como ruta base accesible. Usa R3F/Three, Remotion, Neon/Drizzle, Rive, Lenis o Howler solo cuando el módulo tenga un requerimiento verificable.
 
-Dirección: Christmas Minimalist Bubble Doodle + 3D Cartoon + Rubber Hose + Soft Clay. Momo es una estrella orgánica crema con ojos ovalados, mejillas rosadas, extremidades flexibles y bufanda cereza. Todos los personajes deben conservar silueta, paleta, proporciones y estados semánticos reutilizables.
+Dirección: Minimalist Bubble Doodle + 3D Cartoon + Rubber Hose + Soft Clay. Momo es una estrella orgánica crema con ojos ovalados, mejillas rosadas, extremidades flexibles y bufanda cereza. Todos los personajes deben conservar silueta, paleta, proporciones y estados semánticos reutilizables.
 
 Implementa primero M01 — Dos cafés, cero afán. La escena contiene dos tazas que se acercan, vapor con forma de corazón, una dedicatoria y un cupón de dos unidades. La redención actual debe ser una simulación claramente etiquetada.
 ```

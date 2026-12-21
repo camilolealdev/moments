@@ -1,6 +1,6 @@
 # Momentitos
 
-24 ideas para regalar tiempo. Elige un plan en la portada o en `/modulos/`, personalízalo en `/crear/` y guarda tu acceso personal. Comparte solo el enlace de regalo. La persona invitada solicita el canje y puede proponer una fecha. Regresa con tu acceso para aprobar y finalmente registrar que realizaron el plan.
+24 ideas para regalar tiempo cualquier día del año. Puedes empezar con una dedicatoria de ejemplo o escribir la tuya. Elige un plan en la portada o en `/modulos/`, personalízalo en `/crear/` y guarda tu acceso personal. Comparte solo el enlace de regalo. La persona invitada solicita el canje y puede proponer una fecha. Regresa con tu acceso para aprobar y finalmente registrar que realizaron el plan.
 
 ## Instalación
 

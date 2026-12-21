@@ -14,6 +14,11 @@ const limits = { sender: 60, recipient: 60, message: 500, plan: 1000 };
 type Field = keyof typeof limits;
 type Draft = Record<Field, string>;
 const fields = Object.keys(limits) as Field[];
+const suggestions = [
+  ["Porque sí", "Hoy me acordé de ti y me dieron ganas de compartir un rato contigo. ¿Te animas?"],
+  ["Te extraño", "Extraño nuestras charlas. ¿Hacemos un huequito para ponernos al día?"],
+  ["Gracias", "Gracias por estar ahí. Esta vez me toca a mí consentirte un poco."],
+];
 
 function readDraft(id: string): Draft {
   const draft = { sender: "", recipient: "", message: "", plan: giftPlan(id) };
@@ -59,6 +64,7 @@ export function CreateCard({ cards }: { cards: Choice[] }) {
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
   const submitting = useRef(false);
+  const messageInput = useRef<HTMLTextAreaElement>(null);
   const attempt = useRef<{ body: string; key: string } | null>(null);
 
   useEffect(() => {
@@ -164,8 +170,22 @@ export function CreateCard({ cards }: { cards: Choice[] }) {
             <div className={styles.longField}>
               <label htmlFor="dedicatoria">Dedicatoria</label>
               <span id="message-count">{draft.message.length} / {limits.message}</span>
-              <textarea key={card.id} {...field("message")} id="dedicatoria" rows={3}
-                aria-describedby="message-count" placeholder="Me hace ilusión compartir este momento contigo porque…" />
+              <textarea key={card.id} ref={messageInput} {...field("message")} id="dedicatoria" rows={3}
+                aria-describedby="message-count" placeholder="Hoy me acordé de ti y pensé que…" />
+              {(!draft.message.trim() || suggestions.some(([, text]) => text === draft.message)) && (
+                <div className={styles.suggestions} role="group" aria-label="Ideas para tu dedicatoria">
+                  {suggestions.map(([label, text]) => (
+                    <button key={label} type="button" aria-pressed={draft.message === text}
+                      onClick={() => {
+                        messageInput.current?.setCustomValidity("");
+                        setDrafts({ ...drafts, [card.id]: { ...draft, message: text } });
+                        messageInput.current?.focus();
+                      }}>
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
             <div className={styles.longField}>
               <label htmlFor="plan">Plan</label>
