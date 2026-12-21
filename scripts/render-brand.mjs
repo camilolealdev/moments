@@ -1,6 +1,7 @@
 // Run with node scripts/render-brand.mjs after updating the site artwork.
 import { readFile } from "node:fs/promises";
 import { chromium } from "@playwright/test";
+import "./render-hero.mjs";
 
 const browser = await chromium.launch();
 try {

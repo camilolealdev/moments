@@ -17,7 +17,7 @@ export function HeroAsset() {
       height={897}
       src="/images/momentitos-hero.png"
       loading="eager"
-      alt="Momo llevando un sobre junto a dos cafés, una manta y un regalo"
+      alt="Momo lleva un sobre con un corazón, acompañado por Nubi y Pipo"
       decoding="async"
       fetchPriority="high"
       onError={() => setImageFailed(true)}

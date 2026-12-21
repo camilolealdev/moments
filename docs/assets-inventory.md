@@ -29,7 +29,7 @@ Las 24 miniaturas de 800 × 500 usan la escenografía y objetos editables de `as
 | Momo, Nubi, Pipo y Miga | 4 componentes React existentes | elenco reutilizable, 4 poses y 5 expresiones; fuente de runtime |
 | `src/components/MomoSvg.tsx` | adaptador | reutiliza el componente de Momo |
 | [Biblioteca de personajes](../assets/characters/README.md) | 7 fichas, 28 SVG estáticos y 7 prompts base | 4 poses por ID, independientes de los SVG públicos |
-| `public/images/momentitos-hero.png` | integrado | hero de la colección; fallback Momo SVG |
+| `public/images/momentitos-hero.png` | integrado | Momo, Nubi y Pipo. Regenerar junto con la vista social con `node scripts/render-brand.mjs`. Respaldo de Momo en SVG. |
 | `public/images/momentitos-characters.png` | referencia visual de cuatro personajes | lámina familiar, no interacción |
 | `public/images/momentitos-card-background.png` | integrado | textura decorativa |
 | `public/images/og-image.png` | 1200 × 630 | vista previa social genérica |
