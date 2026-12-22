@@ -1,6 +1,6 @@
 # 0004 · Identidad visual por experiencia
 
-**Estado** · Decisión del sprint, pendiente de verificación integrada.
+**Estado** · Adoptada e integrada el 20/12/2026. Verificación automatizada consignada en `docs/release-fases-4-14.md`; revisión humana y staging independiente aún pendientes.
 
 La [auditoría del 18/12](../gap-audit-2026-12-18.md) identificó dos reglas distintas para elegir personaje. La vista previa y la tarjeta privada podían representar un mismo regalo con identidades diferentes.
 

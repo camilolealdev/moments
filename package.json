@@ -14,16 +14,23 @@
     "assets:characters": "node scripts/render-clay.mjs",
     "assets:thumbnails": "node scripts/render-thumbnails.mjs",
     "assets:check": "node scripts/check-character-assets.mjs",
-    "video": "remotion render src/remotion/index.tsx Momentitos assets/experiences/momentitos.mp4 --concurrency=2"
+    "video": "remotion render src/remotion/index.tsx Momentitos assets/experiences/momentitos.mp4 --concurrency=2",
+    "skills:check": "node scripts/verify-agent-skills.mjs"
   },
   "engines": {
     "node": "24.x"
   },
   "overrides": {
     "postcss": "8.5.35",
-    "@remotion/cli": { "semver": "7.8.6" },
-    "@remotion/studio": { "semver": "7.8.6" },
-    "@remotion/studio-server": { "semver": "7.8.6" }
+    "@remotion/cli": {
+      "semver": "7.8.6"
+    },
+    "@remotion/studio": {
+      "semver": "7.8.6"
+    },
+    "@remotion/studio-server": {
+      "semver": "7.8.6"
+    }
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

@@ -6,7 +6,7 @@ Construir Momentitos: 24 tarjetas digitales interactivas y redimibles para regal
 
 ## Core activado
 
-El proyecto usa el protocolo Core de SuperDuperSkills documentado en `.agents/ACTIVE-SKILLS.json`. Orden operativo: especificar → elegir la solución mínima → implementar → verificar con evidencia. El clon `.superduperskills-source/` solo es referencia de auditoría y no forma parte de la aplicación.
+El proyecto selecciona skills de SuperDuperSkills con el manifiesto `.agents/ACTIVE-SKILLS.json`. Las **11 skills repo-locales verificables** están en `.agents/skills/*/SKILL.md` y su selección acotada en `.Codex/.skills-selected.json`. El listado Core histórico no significa que las 30+ skills estén instaladas o cargadas. Usar `token-savings`, `token-efficiency` y `tokensaver` para reducir lecturas; `gsap` y `motion-design` para el elenco; `remotion` solo para el vídeo; `a11y-audit`, `vitest` y `playwright` para los gates correspondientes. Orden: especificar → solución mínima → implementar → verificar. El clon `.superduperskills-source/` es solo referencia, no runtime.
 
 ## Reglas no negociables
 
@@ -23,6 +23,7 @@ El proyecto usa el protocolo Core de SuperDuperSkills documentado en `.agents/AC
 
 ```bash
 npm install
+npm run skills:check
 npm run typecheck
 npm test
 npm run build
@@ -35,4 +36,8 @@ Consultar `ROADMAP.md`, `.speckit/` y `implementation_plan.md`. Al añadir una f
 
 ## Continuidad visual
 
-Consultar [biblioteca de personajes](assets/characters/README.md) y [auditoría de brechas](docs/gap-audit-2026-12-18.md). Los SVG editoriales de los cuatro personajes existentes derivan del runtime; Lulu/Toto/Lumi son propuestas no aprobadas. No integrar automáticamente ni cambiar la identidad visual sin validar. Ejecutar `node scripts/check-character-assets.mjs` al editar el kit.
+Consultar [biblioteca de personajes](assets/characters/README.md) y [auditoría de brechas](docs/gap-audit-2026-12-18.md). El manifiesto registra las siete identidades aprobadas el 20/12. Momo/Nubi/Miga/Pipo tienen componente React original; Lulu/Toto/Lumi se integran mediante recursos públicos y registro tipado. No cambiar las identidades sin nueva revisión. Ejecutar `node scripts/check-character-assets.mjs` al editar el kit.
+
+## Cierre de tareas
+
+No marcar como verificados los trabajos que requieran participantes, lector de pantalla, dispositivos físicos, backup restaurado o staging Neon independiente. Registrar evidencia y estado por separado en `docs/cierre-2026-12-22.md`.

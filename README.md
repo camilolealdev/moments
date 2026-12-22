@@ -8,7 +8,7 @@ Usa Node 24 y `npm ci`. Aplica [el esquema](db/001_cards.sql) y [la ampliación 
 
 ## Pruebas
 
-Ejecuta `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npx playwright install chromium` y `npm run test:e2e`. Las pruebas de navegador crean una base SQLite temporal y la eliminan al terminar. No compartas enlaces reales en trazas ni informes.
+Ejecuta `npm run skills:check`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npx playwright install chromium` y `npm run test:e2e`. Las pruebas de navegador crean una base SQLite temporal y la eliminan al terminar. No compartas enlaces reales en trazas ni informes.
 
 Consulta [el modelo de acceso y sus límites](docs/adr/0003-tarjetas-privadas.md) y [los criterios de aceptación](.speckit/specs/tarjeta-privada.md).
 
@@ -25,3 +25,7 @@ El [manifiesto](assets/characters/manifest.json) registra siete diseños aprobad
 ## Recursos
 
 Ejecuta `npm run assets:check` para contrastar las exportaciones con los diseños. `npm run assets:characters` y `npm run assets:thumbnails` regeneran los retratos y las escenas, en ese orden. `npm run video` produce la pieza vertical con Remotion. Estos pasos están separados de la compilación del sitio.
+
+## Skills de agentes y estado de cierre
+
+La selección local y verificada se documenta en [`.agents/ACTIVE-SKILLS.json`](.agents/ACTIVE-SKILLS.json) y [`.Codex/.skills-selected.json`](.Codex/.skills-selected.json). Las guías de token savings, GSAP, motion, Remotion, accesibilidad y pruebas viven en `.agents/skills/`. Ejecuta `npm run skills:check` para confirmar que la selección corresponde a archivos reales. No es una instalación global de skills en ChatGPT. Consulta el [cierre y pendientes reales](docs/cierre-2026-12-22.md).

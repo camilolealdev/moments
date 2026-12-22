@@ -1,0 +1,19 @@
+{
+  "project": "momentitos",
+  "selected": [
+    "token-savings",
+    "token-efficiency",
+    "tokensaver",
+    "caveman",
+    "ponytail",
+    "gsap",
+    "motion-design",
+    "remotion",
+    "a11y-audit",
+    "vitest",
+    "playwright"
+  ],
+  "confirmed_at": "2026-12-22",
+  "source": "Evidence from repository and user request; repo-local only",
+  "selection_root": ".agents/skills"
+}
